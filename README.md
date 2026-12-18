@@ -22,7 +22,9 @@ Open the deployed GitHub Pages site:
 | `source/NonoPilotChalk.tsx` | Remotion TSX composition source |
 | `source/captions.pt.ts` | Timed caption data used by the TSX |
 | `pilot_report.md` | Full pilot QA/pipeline report |
-| `index.html` | Static landing page (video player + captions + downloads) |
+| `index.html` | Static landing page (video player + captions + downloads + storyboard/art section) |
+| `storyboard/` | **Storyboard visual NONO**: 47 clean panels, 47 annotated panels, `storyboard.html` viewer, 4 contact sheets, SVGs, generators and notes |
+| `art/` | **Arte NONO**: `visual_elements/` (9 sheets + 6 clean SET plates in `sets/`), `styleframes/` (8 draft 1920×1080 frames), character/style notes |
 
 ## Pipeline
 
@@ -42,7 +44,14 @@ No campinho do bairro,
 
 ## Deploy
 
-Static site served from `main` branch root via GitHub Pages (`index.html`). No build step required.
+Static site served from `main` branch root via GitHub Pages (`index.html`). No build step required (`.nojekyll`).
+
+- Pilot: **https://aurora2freelance-collab.github.io/nono-pilot/**
+- Storyboard viewer: **https://aurora2freelance-collab.github.io/nono-pilot/storyboard/storyboard.html**
+- Visual elements: **https://aurora2freelance-collab.github.io/nono-pilot/art/visual_elements/**
+- Styleframes: **https://aurora2freelance-collab.github.io/nono-pilot/art/styleframes/**
+
+Deployed 18 Dec 2026: `storyboard/` and `art/` copied from `projects/NONO/` into this repo root so relative links in `storyboard.html` (`panels/…`, `../art/…`) resolve.
 
 ## License / content
 

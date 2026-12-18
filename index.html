@@ -52,6 +52,18 @@
     figure{margin:0;background:rgba(255,252,244,.72);border:1px solid rgba(42,33,26,.12);border-radius:10px;overflow:hidden}
     figure img{display:block;width:100%;height:auto}
     figcaption{font-size:12px;color:var(--muted);padding:7px 10px}
+
+    .feature{margin:18px 0 0;background:linear-gradient(135deg,rgba(255,252,244,.9),rgba(248,237,216,.88));border:1.5px solid rgba(42,33,26,.22);border-radius:16px;padding:20px 22px;box-shadow:0 8px 28px rgba(42,33,26,.08)}
+    .feature .top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+    .feature h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,3vw,34px);margin:2px 0 4px}
+    .feature p{margin:4px 0;color:var(--muted);max-width:760px}
+    .feature .cta{display:inline-flex;align-items:center;gap:8px;background:var(--terracotta);color:#FBF4E3;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;font-size:15px;box-shadow:0 3px 0 rgba(42,33,26,.25);white-space:nowrap}
+    .feature .cta:hover{filter:brightness(1.06)}
+    .preview{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+    @media(max-width:800px){.preview{grid-template-columns:1fr 1fr}}
+    .preview a{display:block;border:1px solid rgba(42,33,26,.16);border-radius:10px;overflow:hidden;background:#FBF4E3;text-decoration:none;color:var(--ink)}
+    .preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+    .preview span{display:block;padding:7px 9px;font-size:11.5px;font-weight:600;color:var(--muted)}
     footer{margin-top:28px;color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid rgba(42,33,26,.15);padding-top:14px}
     code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(42,33,26,.08);padding:1px 5px;border-radius:4px}
   </style>
@@ -82,6 +94,35 @@
       <div class="chip"><b>Áudio</b><span>-14,5 LUFS · -3,9 dBFS</span></div>
       <div class="chip"><b>Custo API</b><span>$0,00 · local</span></div>
     </div>
+
+
+    <section class="feature" aria-label="Storyboard e elementos visuais NONO">
+      <div class="top">
+        <div>
+          <div class="kicker">NONO · pré-visualização · 47 painéis · 4:27</div>
+          <h2>Storyboard completo &amp; elementos visuais</h2>
+          <p>47 painéis (limpos + anotados com notação de câmera, ação, prop e SFX), 9 pranchas de elementos visuais, 6 cenários e 8 styleframes 1920×1080. Draft local feito em código — $0 de API; o blueprint de estilo Saba ainda não foi aplicado.</p>
+        </div>
+        <a class="cta" href="storyboard/storyboard.html">Abrir storyboard interativo →</a>
+      </div>
+      <div class="preview">
+        <a href="storyboard/storyboard.html"><img src="art/styleframes/sf01_court_golden.jpg" alt="Styleframe do campinho ao entardecer" loading="lazy"><span>Storyboard · 47 painéis + anotações</span></a>
+        <a href="art/visual_elements/01_cast_lineup.jpg"><img src="art/visual_elements/01_cast_lineup.jpg" alt="Prancha de elenco e escala de altura" loading="lazy"><span>01 · Elenco &amp; escala</span></a>
+        <a href="art/visual_elements/04_props_sheet.jpg"><img src="art/visual_elements/04_props_sheet.jpg" alt="Prancha de props e estados" loading="lazy"><span>04 · Props &amp; estados</span></a>
+        <a href="art/visual_elements/08_route_map.jpg"><img src="art/visual_elements/08_route_map.jpg" alt="Mapa da rota do bairro" loading="lazy"><span>08 · Mapa da rota</span></a>
+      </div>
+      <div class="links" style="margin-top:12px">
+        <a href="storyboard/storyboard.html">Storyboard interativo</a>
+        <a class="alt" href="storyboard/contact_sheet_1.jpg">Contact sheet 1</a>
+        <a class="alt" href="storyboard/contact_sheet_2.jpg">Contact sheet 2</a>
+        <a class="alt" href="storyboard/contact_sheet_3.jpg">Contact sheet 3</a>
+        <a class="alt" href="storyboard/contact_sheet_4.jpg">Contact sheet 4</a>
+        <a class="alt" href="art/visual_elements/07_motif_flow.jpg">Motivos visuais</a>
+        <a class="alt" href="art/visual_elements/09_color_script.jpg">Color script</a>
+        <a class="alt" href="art/visual_elements/05_sets_sheet.jpg">Cenários</a>
+        <a class="alt" href="storyboard/README.md">Notas / README</a>
+      </div>
+    </section>
 
     <div class="grid">
       <div class="card">
