@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NONO — Cena Piloto · Listras de Giz</title>
+  <meta name="description" content="NONO — cena piloto animada (1920×1080, 8s). Pipeline local: Piper TTS + Remotion TSX. Listras de giz, campinho de bairro, São Paulo.">
+  <meta property="og:title" content="NONO — Cena Piloto · Listras de Giz">
+  <meta property="og:description" content="Cena piloto animada local: Piper TTS + Remotion TSX. 8s · 1920×1080 · 30fps · legendas PT-BR.">
+  <meta property="og:image" content="NonoPilotChalk_still.png">
+  <style>
+    :root{
+      --paper:#F2E6CE; --paper2:#F7EFDC; --ink:#2A211A; --muted:#625A4B;
+      --terracotta:#B85C38; --ochre:#D89A4A; --concrete:#9B978C;
+      --cobalt:#2F5D8A; --yellow:#E3B23C; --bottle:#3F6B4F; --chalk:#F8F3E7;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      background:
+        radial-gradient(1200px 600px at 85% -5%, rgba(216,154,74,.34), transparent 60%),
+        linear-gradient(180deg, var(--paper2), var(--paper) 45%, #E8D8B8);
+      color:var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height:1.55;
+      min-height:100vh;
+    }
+    main{max-width:1080px;margin:0 auto;padding:clamp(18px,4vw,54px)}
+    header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);font-weight:700}
+    h1{font-family: Georgia, "Times New Roman", serif;font-size:clamp(42px,7vw,84px);letter-spacing:.11em;margin:.18em 0 .08em;line-height:1}
+    .sub{font-family: Georgia, "Times New Roman", serif;font-size:clamp(17px,2.2vw,24px);color:var(--muted);margin:0}
+    .badge{font-size:12px;letter-spacing:.06em;padding:7px 11px;border-radius:999px;background:rgba(47,93,138,.13);color:var(--cobalt);border:1px solid rgba(47,93,138,.25);white-space:nowrap}
+    .player{background:#191512;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(42,33,26,.26);border:1px solid rgba(42,33,26,.18)}
+    video{display:block;width:100%;height:auto;background:#191512;aspect-ratio:16/9}
+    .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0 14px}
+    .chip{background:rgba(255,252,244,.62);border:1px solid rgba(42,33,26,.12);border-radius:10px;padding:10px 12px}
+    .chip b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
+    .chip span{font-size:15px;font-weight:600}
+    .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:18px}
+    @media (max-width:800px){.grid{grid-template-columns:1fr}}
+    .card{background:rgba(255,252,244,.66);border:1px solid rgba(42,33,26,.14);border-radius:14px;padding:18px 20px}
+    .card h2{font-family:Georgia,"Times New Roman",serif;font-size:21px;margin:0 0 8px}
+    .card p{margin:.4em 0}
+    .transcript{white-space:pre-line;font-size:15px;color:var(--ink);background:rgba(248,243,231,.55);border-left:4px solid var(--ochre);padding:10px 14px;border-radius:6px;margin-top:8px}
+    .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;padding:8px 11px;border-radius:8px;background:var(--cobalt);color:var(--chalk)}
+    .links a.alt{background:rgba(42,33,26,.08);color:var(--ink)}
+    .links a:hover{filter:brightness(1.07)}
+    .stills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    @media (max-width:620px){.stills{grid-template-columns:1fr}}
+    figure{margin:0;background:rgba(255,252,244,.72);border:1px solid rgba(42,33,26,.12);border-radius:10px;overflow:hidden}
+    figure img{display:block;width:100%;height:auto}
+    figcaption{font-size:12px;color:var(--muted);padding:7px 10px}
+    footer{margin-top:28px;color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid rgba(42,33,26,.15);padding-top:14px}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(42,33,26,.08);padding:1px 5px;border-radius:4px}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <div class="kicker">NONO · curta animado · cena piloto</div>
+        <h1>NONO</h1>
+        <p class="sub">Listras de Giz — cena piloto</p>
+      </div>
+      <div class="badge">Local TTS · Remotion TSX · 1920×1080 · 30fps · 8s</div>
+    </header>
+
+    <section class="player" aria-label="Vídeo piloto NONO">
+      <video controls playsinline preload="metadata" poster="NonoPilotChalk_still.png">
+        <source src="NonoPilotChalk.mp4" type="video/mp4">
+        <track kind="captions" src="captions.pt.vtt" srclang="pt-BR" label="Português (Brasil)" default>
+        Seu navegador não suporta vídeo HTML5. <a href="NonoPilotChalk.mp4">Baixar o MP4</a>.
+      </video>
+    </section>
+
+    <div class="meta">
+      <div class="chip"><b>Formato</b><span>1920×1080 · 16:9</span></div>
+      <div class="chip"><b>Duração</b><span>8,02 s · 30 fps</span></div>
+      <div class="chip"><b>Voz</b><span>Piper TTS local (pt_BR)</span></div>
+      <div class="chip"><b>Áudio</b><span>-14,5 LUFS · -3,9 dBFS</span></div>
+      <div class="chip"><b>Custo API</b><span>$0,00 · local</span></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Sobre a cena</h2>
+        <p>Nono é um menino de dez anos em um bairro de São Paulo que ama jogar futebol descalço no campinho de concreto. Antes de cada jogo, ele desenha duas listras de giz em cada pé — suas chuteiras imaginárias, as mais rápidas do bairro.</p>
+        <p>Esta é uma <strong>cena piloto</strong> de pipeline: narrativa visual, personagem em vetor simplificado, textura de papel/terracota, animação de giz e áudio de voz local. Não é o filme final nem o look pintado definitivo.</p>
+        <p><strong>Legenda (primeira chamada):</strong> “No campinho do bairro,” — 0,26s → 1,33s.</p>
+        <div class="transcript">No campinho do bairro,
+Nono desenha duas listras
+de giz em cada pé.
+
+São as chuteiras mais rápidas
+do bairro.</div>
+        <div class="links">
+          <a href="NonoPilotChalk.mp4" download>Baixar MP4</a>
+          <a class="alt" href="captions.pt.srt" download>Legendas SRT</a>
+          <a class="alt" href="captions.pt.vtt" download>Legendas VTT</a>
+          <a class="alt" href="captions.pt.json" download>Legendas JSON</a>
+          <a class="alt" href="pilot_report.md">Relatório do piloto</a>
+          <a class="alt" href="source/NonoPilotChalk.tsx">Código TSX</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Pipeline local</h2>
+        <p><strong>1.</strong> Texto em português → Piper TTS local (<code>pt_BR-faber-medium</code>)</p>
+        <p><strong>2.</strong> Normalização de loudness com <code>ffmpeg</code> (−14,5 LUFS)</p>
+        <p><strong>3.</strong> Animação em <code>Remotion TSX</code> (SVG/React, 1920×1080, 30fps)</p>
+        <p><strong>4.</strong> Legendas cronometradas PT-BR (estimadas por sílabas + silêncio)</p>
+        <p><strong>5.</strong> Render MP4 com áudio e QA visual/quadro — <strong>$0 API</strong></p>
+        <div class="links">
+          <a class="alt" href="source/NonoPilotChalk.tsx">NonoPilotChalk.tsx</a>
+          <a class="alt" href="source/captions.pt.ts">captions.pt.ts</a>
+          <a class="alt" href="pilot_report.md">pilot_report.md</a>
+        </div>
+      </div>
+    </div>
+
+    <details class="card" style="margin-top:18px">
+      <summary style="cursor:pointer;font-weight:600">Ver quadros do piloto</summary>
+      <div class="stills">
+        <figure><img src="first_caption_0.8s.png" alt="Quadro aos 0,8s mostrando a primeira legenda: No campinho do bairro," loading="lazy"><figcaption>0,8s — primeira legenda: “No campinho do bairro,”</figcaption></figure>
+        <figure><img src="frame_4s5_chalk.png" alt="Quadro aos 4,5s mostrando as listras de giz nos pés de Nono no campinho" loading="lazy"><figcaption>4,5s — listras de giz nos pés de Nono</figcaption></figure>
+        <figure><img src="NonoPilotChalk_still.png" alt="Still de capa do piloto NONO" loading="lazy"><figcaption>Still de capa</figcaption></figure>
+        <figure style="background:#191512;display:flex;align-items:center;justify-content:center;padding:18px"><div style="color:#F8F3E7;text-align:center"><div style="font-family:Georgia,serif;font-size:32px;letter-spacing:.1em">NONO</div><div style="font-size:12px;letter-spacing:.14em;margin-top:6px;opacity:.75">CENA PILOTO · LISTRAS DE GIZ</div></div></figure>
+      </div>
+    </details>
+
+    <footer>
+      <span>NONO · cena piloto · conteúdo original · PT-BR</span>
+      <span>Local pipeline: Piper TTS · Remotion · ffmpeg · <a href="https://github.com/aurora2freelance-collab/nono-pilot" style="color:inherit">GitHub</a></span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+# NONO — Local Pipeline Pilot Report (P7)
+
+**Date:** 18 Dec 2026  
+**Scope:** minimal local end-to-end pilot: Portuguese scratch text → local Piper TTS → ffmpeg loudness normalization → Remotion TSX animation → QA frame → MP4 render with embedded audio.  
+**Decision:** D010 — local TTS + Remotion/Three.js; no ElevenLabs/Gemini/fal, no paid API spend.
+
+## 1. Input & pipeline
+
+| Step | Detail | Result |
+|---|---|---|
+| Scratch line | Portuguese TTS test line (not final film narration; NONO final is visual-led/minimal dialogue) | `"No campinho do bairro, Nono desenha duas listras de giz em cada pé. São as chuteiras mais rápidas do bairro."` |
+| Local TTS | `faceless-shorts/tools/local_tts.py --voice pt_BR-faber-medium` (Piper `piper-tts 1.9.2`, `models/piper/pt_BR-faber-medium.onnx`) | `vo_pt_scratch.mp3` generated locally; raw ≈6.5s, 22.05 kHz mono |
+| Loudness prep | `ffmpeg -af loudnorm=I=-14:TP=-1:LRA=7 -ar 48000` (local ffmpeg) | normalized source ≈ -14.5 LUFS |
+| Visuals | `faceless-shorts/remotion/src/shots/nono-pilot/NonoPilotChalk.tsx` — code-drawn SVG/TSX 1920×1080 @30 fps, 8.0s: bairro rooftops, court lines, Nono (warm brown skin, dark curls, faded cobalt/yellow shirt, patched shorts, barefoot), ball roll, animated chalk white stripe pairs on each foot, chalk dust, paper grain | valid TSX; registered via `npm run gen` (`15 shots -> registry.gen.tsx`) |
+| Audio | Remotion `<Audio src={staticFile('projects/nono-pilot/vo_pt.mp3')} />` embedded | AAC stereo 48 kHz in final MP4 |
+| Render | `node scripts/render-all.mjs NonoPilotChalk --scale=1` (single shot render; Remotion bundler + Chromium headless) | **24.3 s wall time** at scale 1 |
+| QA still | `node scripts/render-all.mjs NonoPilotChalk --still --scale=1` inspected via image read; frame 4.5s extracted & inspected | Pass after 1 layout fix (below) |
+
+## 2. Outputs
+
+| Artifact | Path | Details |
+|---|---|---|
+| Final pilot MP4 | `projects/NONO/pilot/NonoPilotChalk.mp4` | 1920×1080, 30 fps, H.264 + AAC 48 kHz stereo, ~8.02s, ~12.4 MB |
+| Still (QA) | `projects/NONO/pilot/NonoPilotChalk_still.png` | 1920×1080 PNG |
+| Chalk motif frame (4.5s) | `projects/NONO/pilot/frame_4s5_chalk.png` | Feet with two chalk stripes visible above subtitle safe band |
+| Scratch TTS audio | `projects/NONO/pilot/vo_pt_scratch.mp3` | normalized scratch Portuguese TTS |
+| PT captions (SRT/VTT/JSON) | `projects/NONO/pilot/captions.pt.srt`, `.vtt`, `.json` | 3 timed cues; estimated from silencedetect + syllable counts; first caption verified at 0.8s frame |
+| First caption frame | `projects/NONO/pilot/first_caption_0.8s.png` | shows `No campinho do bairro,` in timed caption band |
+| Source copy | `projects/NONO/pilot/source/NonoPilotChalk.tsx` | canonical source also in `faceless-shorts/remotion/src/shots/nono-pilot/NonoPilotChalk.tsx` |
+
+**Measured checks:**
+- `ffprobe`: video `h264` 1920×1080 30fps; audio `aac` 48000 Hz stereo; duration 8.021s; size 12,441,239 bytes.
+- `ffmpeg ebur128`: integrated loudness **-14.5 LUFS**, true peak **-3.9 dBFS** (within project -14 LUFS / -1 dBTP target).
+- API/paid cost: **$0.00** (local TTS + local Remotion render; no provider keys used).
+- `budget_guard.py status`: $0.00 spent against local caps ($150/mo, $4/short, $150 fal/mo).
+
+## 3. QA issues found & fixed
+
+1. **Chalk stripes hidden under subtitle / below safe frame (original geometry):** first render put Nono's feet at y≈1026; bottom subtitle band covered the feet/chalk motif. **Fix:** moved Nono/feet up 110px into court safe area and moved chalk dust/circle marks up; gave subtitle a dark rounded backing plate. Re-rendered still/video; chalk stripes clearly visible on both feet above subtitle.
+2. **Raw TTS loudness -16.4 LUFS / true peak -3.0 dBFS:** normalized via local ffmpeg loudnorm to -14.5 LUFS / -3.9 dBFS embedded peak.
+3. **No word timestamps from Piper:** Piper supports phoneme alignments only when model exposes phoneme-id samples; `pt_BR-faber-medium` returned none. **Caption pipeline added (18 Dec 2026):** sentence boundaries detected with ffmpeg `silencedetect` (speech 0.26–3.62s, 4.39–6.16s) + syllable-proportional phrase/word estimate.
+   - First caption: `00:00:00,260 --> 00:00:01,330` — **"No campinho do bairro,"**
+   - Captions files: `captions.pt.srt`, `captions.pt.vtt`, `captions.pt.json` (cues + estimated word times)
+   - Remotion TSX updated to render timed PT-BR caption cues (was single static block); re-rendered MP4; frame at 0.8s verified showing first caption; source copy includes `captions.pt.ts`.
+   - Method caveat: estimated timing only — replace with forced alignment/local aligner for final film mix.
+
+## 4. What this proves
+
+- Local TTS → Remotion TSX → MP4 pipeline works end-to-end on this machine with **zero paid provider dependency**.
+- Remotion registry/render/still flow works after adding a new shot; render time ~24s for an 8s 1080p code-rendered scene at scale 1.
+- Palette/motif direction is implementable in code: warm paper/terracotta/ochre/concrete palette, cobalt-yellow Nono, court geometry, chalk stripe animation on bare feet, dust/grain.
+- QA loop catches layout/safe-frame issue before final render; file/audio specs verified.
+
+## 5. Limits & next steps
+
+- Pilot is a **simplified 2D vector test** (not final NONO painterly 2.5D look; character is schematic; no final sound design/score/foley; scratch narration not final dialogue policy).
+- Next: expand code-built look-dev (styleframes/SET layouts/character model & interaction assets — N6/N4/N9), test local TTS on NONO sample lines vs recorded Portuguese talent (N2), build white-clay blocking renders + animatic (N8/N10), then shots and full film.
+- Keep every future paid call gated by `budget_guard.py`; current path requires no paid keys.

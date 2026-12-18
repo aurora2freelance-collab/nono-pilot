@@ -1,0 +1,171 @@
+{
+  "language": "pt-BR",
+  "audio": "vo_pt_scratch.mp3",
+  "duration_s": 6.48,
+  "source_text": "No campinho do bairro, Nono desenha duas listras de giz em cada pé. São as chuteiras mais rápidas do bairro.",
+  "method": "Sentence boundaries from ffmpeg silencedetect (-38dB, 0.12s) + phrase/word timing estimated proportional to Portuguese syllable counts (Piper model returns no phoneme alignments). Estimate only; replace with forced alignment for final mix.",
+  "first_caption": {
+    "id": 1,
+    "start": 0.26,
+    "end": 1.33,
+    "lines": [
+      "No campinho do bairro,"
+    ],
+    "words": [
+      {
+        "w": "No",
+        "start": 0.26,
+        "end": 0.413
+      },
+      {
+        "w": "campinho",
+        "start": 0.413,
+        "end": 0.871
+      },
+      {
+        "w": "do",
+        "start": 0.871,
+        "end": 1.024
+      },
+      {
+        "w": "bairro,",
+        "start": 1.024,
+        "end": 1.33
+      }
+    ]
+  },
+  "cues": [
+    {
+      "id": 1,
+      "start": 0.26,
+      "end": 1.33,
+      "lines": [
+        "No campinho do bairro,"
+      ],
+      "words": [
+        {
+          "w": "No",
+          "start": 0.26,
+          "end": 0.413
+        },
+        {
+          "w": "campinho",
+          "start": 0.413,
+          "end": 0.871
+        },
+        {
+          "w": "do",
+          "start": 0.871,
+          "end": 1.024
+        },
+        {
+          "w": "bairro,",
+          "start": 1.024,
+          "end": 1.33
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 1.33,
+      "end": 3.62,
+      "lines": [
+        "Nono desenha duas listras",
+        "de giz em cada pé."
+      ],
+      "words": [
+        {
+          "w": "Nono",
+          "start": 1.33,
+          "end": 1.657
+        },
+        {
+          "w": "desenha",
+          "start": 1.657,
+          "end": 2.148
+        },
+        {
+          "w": "duas",
+          "start": 2.148,
+          "end": 2.311
+        },
+        {
+          "w": "listras",
+          "start": 2.311,
+          "end": 2.639
+        },
+        {
+          "w": "de",
+          "start": 2.639,
+          "end": 2.802
+        },
+        {
+          "w": "giz",
+          "start": 2.802,
+          "end": 2.966
+        },
+        {
+          "w": "em",
+          "start": 2.966,
+          "end": 3.129
+        },
+        {
+          "w": "cada",
+          "start": 3.129,
+          "end": 3.456
+        },
+        {
+          "w": "pé.",
+          "start": 3.456,
+          "end": 3.62
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 4.39,
+      "end": 6.3,
+      "lines": [
+        "São as chuteiras mais rápidas",
+        "do bairro."
+      ],
+      "words": [
+        {
+          "w": "São",
+          "start": 4.39,
+          "end": 4.549
+        },
+        {
+          "w": "as",
+          "start": 4.549,
+          "end": 4.708
+        },
+        {
+          "w": "chuteiras",
+          "start": 4.708,
+          "end": 5.186
+        },
+        {
+          "w": "mais",
+          "start": 5.186,
+          "end": 5.345
+        },
+        {
+          "w": "rápidas",
+          "start": 5.345,
+          "end": 5.822
+        },
+        {
+          "w": "do",
+          "start": 5.822,
+          "end": 5.982
+        },
+        {
+          "w": "bairro.",
+          "start": 5.982,
+          "end": 6.3
+        }
+      ]
+    }
+  ]
+}
