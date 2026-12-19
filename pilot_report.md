@@ -69,6 +69,16 @@ Porting the signed art (`storyboard/tools/stylekit.py`, `art/style_bible.md`) in
 
 **New master:** 1920×1080, 30 fps, 201 frames / 6.72 s, **4.57 MB**, I = −14.5 LUFS, sample peak −3.9 dBFS; 3 silence zones (0.31 s lead-in, 0.80 s inter-cue, 0.54 s tail).
 
+### Step-3 9:16 re-block (19 Dec 2026, zero-cost)
+
+A true vertical re-staging (not a crop — the AD measured that a naive 9:16 crop keeps x 0.34–0.66 while Nono's feet span x 0.27–0.48, cutting half the motif):
+
+- **Scene split:** palette/easings/caption lines and the chalk-macro insert moved to `source/shared.tsx`; the film file (`NonoPilotChalk.tsx`, 1920×1080) now imports them, and a new **`NonoPilotChalk916.tsx` (1080×1920 @30, 6.7 s)** re-blocks the same scene vertically: sky band on top (~30%), terracotta bairro band, court filling the lower two-thirds with a vertical trapezoid + centre ellipse, goal seated at floor depth, Nono re-staged at scale 1.35 with feet at y≈990 (above the caption zone), ball re-entered at y≈900, macro insert re-centred (`feet [415, 665]`, y 620, s 1.5).
+- **Captions** use the studio kit's Shorts position (`y=1280, size=58`, word pops + plate) — inside the `SAFE` zone, clear of both the Shorts UI overlay and the character.
+- **Same audio, same gates:** composed frame 0, prop-gated chrome, deterministic fonts, local Piper VO.
+
+**Masters:** film 4.57 MB / cut **5.36 MB**, both 201 frames / 6.72 s, −14.5 LUFS, −3.9 dB sample peak. Both render from one command: `npm run gen && node scripts/render-all.mjs NonoPilotChalk NonoPilotChalk916 --scale=1`.
+
 ## 4. What this proves
 
 - Local TTS → Remotion TSX → MP4 pipeline works end-to-end on this machine with **zero paid provider dependency**.

@@ -13,13 +13,16 @@ Open the deployed GitHub Pages site:
 
 | File | What it is |
 |---|---|
-| `NonoPilotChalk.mp4` | Pilot render: 1920×1080, 30fps, 6.72s, H.264 + AAC stereo, ~-14.5 LUFS, $0 API spend (step-2 art pass: signed golden sky/key, chalk macro insert, seated goal, directional shadows) |
+| `NonoPilotChalk.mp4` | Film master: 1920×1080, 30fps, 6.72s, H.264 + AAC stereo, ~-14.5 LUFS, $0 API spend (step-2 art pass: signed golden sky/key, chalk macro insert, seated goal, directional shadows) |
+| `NonoPilotChalk916.mp4` | **9:16 cut-down**: 1080×1920, 30fps, 6.72s, same audio (re-blocked vertical staging, kit captions at Shorts-safe position) |
 | `NonoPilotChalk_still.png` | Poster / cover still |
 | `first_caption_0.8s.png` | QA frame showing first caption at 0.8s |
 | `frame_4s5_chalk.png` | QA frame showing chalk stripes on feet |
 | `captions.pt.srt` / `.vtt` / `.json` | PT-BR captions (3 cues) + estimated word timing |
 | `vo_pt_scratch.mp3` | Scratch Portuguese TTS audio (local Piper `pt_BR-faber-medium`) |
-| `source/NonoPilotChalk.tsx` | Remotion TSX composition source |
+| `source/NonoPilotChalk.tsx` | Remotion TSX composition source (film master) |
+| `source/NonoPilotChalk916.tsx` | Remotion TSX source for the 9:16 cut |
+| `source/shared.tsx` | Shared palette/easings/captions + chalk-macro insert module |
 | `source/captions.pt.ts` | Timed caption data used by the TSX |
 | `pilot_report.md` | Full pilot QA/pipeline report |
 | `index.html` | Static landing page (video player + captions + downloads + storyboard/art section) |
