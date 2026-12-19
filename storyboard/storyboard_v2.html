@@ -1,0 +1,776 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NONO — Storyboard Rev 19 Dec (53 shots)</title>
+<style>
+:root{--paper:#F3E8D2;--card:#FBF4E3;--ink:#2A211A;--soft:#5E4C3C;--terra:#B85C38;--cobalt:#2F5D8A;--line:#CDB99A;--green:#3F6B4F}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+.wrap{max-width:1500px;margin:0 auto;padding:0 28px 80px}
+header.hero{background:linear-gradient(160deg,#F8EEDB 0%,#EFDDBC 55%,#E7C9A0 100%);border-bottom:3px solid var(--ink);position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#E9B07D 0%,rgba(233,176,125,0) 68%)}
+.hero-in{max-width:1500px;margin:0 auto;padding:38px 28px 30px;position:relative;z-index:1}
+.kicker{font-size:13px;letter-spacing:2.4px;font-weight:700;color:var(--terra);text-transform:uppercase}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,4.6vw,58px);margin:10px 0 8px;letter-spacing:-.5px}
+.lead{font-size:18px;max-width:980px;color:var(--soft)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 16px}
+.stat{background:rgba(251,244,227,.82);border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;min-width:120px}
+.stat b{display:block;font-size:22px;font-family:Georgia,serif} .stat span{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.8px}
+.note{background:#FBEFD7;border-left:5px solid var(--terra);padding:12px 16px;border-radius:0 10px 10px 0;max-width:1100px;font-size:14.5px;color:#4B3A2C}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 16px}
+.btn,.fbtn,.tog{font:inherit;cursor:pointer;border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13.5px}
+.btn:hover,.fbtn:hover{background:#F1DFC0} .fbtn.active{background:var(--ink);color:#F8F0E0}
+.section-title{font-family:Georgia,serif;font-size:28px;margin:30px 0 6px}
+.section-sub{color:var(--soft);margin:0 0 18px;font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(390px,1fr));gap:22px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 0 rgba(42,33,26,.12)}
+.frame{position:relative;background:#E5D5B8;cursor:pointer;aspect-ratio:16/9;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:10px;left:10px;background:rgba(42,33,26,.84);color:#F8F0E0;font-size:11px;letter-spacing:1px;padding:4px 8px;border-radius:5px;font-weight:700}
+.tog{position:absolute;right:10px;bottom:10px;background:rgba(251,244,227,.93);padding:5px 10px;font-size:11.5px}
+.meta{padding:12px 15px 14px}
+.line1{font-size:13px;color:var(--soft);margin-bottom:6px} .line1 b{color:var(--ink)}
+.visual{font-size:14.5px;margin:4px 0 8px} .notes{font-size:12.5px;color:#6B4A3A;margin:2px 0 8px;font-style:italic}
+.tech{font-size:12px;color:var(--soft);margin:2px 0}
+footer{margin-top:50px;border-top:2px solid var(--ink);padding-top:18px;color:var(--soft);font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="hero"><div class="hero-in">
+  <div class="kicker">NONO · Rev 19 Dec (D018/D019) · Storyboard panels_v2</div>
+  <h1>NONO — Storyboard · 53 Shots</h1>
+  <p class="lead">A ten-year-old boy in São Paulo who loves playing barefoot football collects cans and glass bottles to buy shoes — and learns he does not have to give up the game he loves to reach his goal. Visual-led, grounded, tactile gouache/colored-pencil animation.</p>
+  <div class="stats">
+    <div class="stat"><b>53</b><span>storyboard panels</span></div>
+    <div class="stat"><b>4:27</b><span>267 seconds · 16:9</span></div>
+    <div class="stat"><b>7</b><span>sequences A–G</span></div>
+    <div class="stat"><b>5</b><span>contact sheets_v2</span></div>
+    <div class="stat"><b>$0</b><span>local code-driven build</span></div>
+  </div>
+  <div class="note"><b>Rev 19 Dec (D018/D019):</b> 53 shots s01–s53, regenerated at <code>storyboard/panels_v2/</code> with <code>annotated_v2/</code> and <code>svg_v2/</code>. Barefoot sting (s04), dream stadium flash (s07), cheaper-pair offer/decline (s34–s35), waiting court (s27), and father at home (s50) are new code-drawn panels. The old Rev 18 Dec 47 panels in <code>panels/</code>, <code>annotated/</code>, <code>svg/</code> and <code>storyboard.html</code> remain untouched. Click any panel to toggle its color-coded annotated version (CAM / ACTION / PROP / SFX / cut).</div>
+</div></header>
+<div class="wrap">
+  <div class="toolbar"><a class="btn" href="contact_sheet_v2_1.jpg" target="_blank">Contact sheet 1</a><a class="btn" href="contact_sheet_v2_2.jpg" target="_blank">Contact sheet 2</a><a class="btn" href="contact_sheet_v2_3.jpg" target="_blank">Contact sheet 3</a><a class="btn" href="contact_sheet_v2_4.jpg" target="_blank">Contact sheet 4</a><a class="btn" href="contact_sheet_v2_5.jpg" target="_blank">Contact sheet 5</a><button class="btn" onclick="toggleAll()">Toggle all annotated</button><a class="btn" href="storyboard.html">Rev 18 Dec viewer (47)</a></div>
+
+  <h2 class="section-title">53-Shot Storyboard — Rev 19 Dec</h2>
+  <p class="section-sub">All 53 shots timed to 267s from <code>storyboard.json</code>. Each frame toggles clean ↔ motion-annotated. Regenerate with <code>python3 storyboard/tools/gen_storyboard.py panels_v2</code>.</p>
+  <div class="filters"><button class="fbtn active" onclick="filterSeq('ALL', this)">All 53</button><button class="fbtn" onclick="filterSeq('A', this)">A · The ritual &amp; the game (8)</button><button class="fbtn" onclick="filterSeq('B', this)">B · The shoes &amp; the father (6)</button><button class="fbtn" onclick="filterSeq('C', this)">C · The route &amp; the coins (7)</button><button class="fbtn" onclick="filterSeq('D', this)">D · The cost (9)</button><button class="fbtn" onclick="filterSeq('E', this)">E · Saturday — the choice (13)</button><button class="fbtn" onclick="filterSeq('F', this)">F · The cleanup game (3)</button><button class="fbtn" onclick="filterSeq('G', this)">G · Later — the different shoes (7)</button></div>
+  <div class="grid" id="grid"><article class="card" data-seq="A" data-id="s01">
+  <div class="frame" data-id="s01">
+    <img src="panels_v2/s01.jpg" data-clean="panels_v2/s01.jpg" data-annot="annotated_v2/s01_annot.jpg" alt="s01 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s01')">annotated ▾</button>
+    <span class="badge">S01 · A</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:00–0:05</b> · 5.0s · wide · still_parallax</div>
+    <p class="visual">Wide São Paulo bairro at golden hour: concrete court, faded lines, low-rise houses, power lines, mango tree; kids small in distance; a cracked radio on a sill, faint match-call crackle carries.</p>
+    <p class="notes">Radio thread begins here (dream motif)</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> push-in · <span style="color:#6B4A9A">ACTION</span> dust + laundry drift</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> warm wind, distant traffic, kids far laughter, radio crackle under · <span style="color:#6B4A9A">slow push-in; dust drifts; laundry sways</span></p>
+  </div>
+</article><article class="card" data-seq="A" data-id="s02">
+  <div class="frame" data-id="s02">
+    <img src="panels_v2/s02.jpg" data-clean="panels_v2/s02.jpg" data-annot="annotated_v2/s02_annot.jpg" alt="s02 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s02')">annotated ▾</button>
+    <span class="badge">S02 · A</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:05–0:09</b> · 4.5s · medium wide · cutout_anim</div>
+    <p class="visual">Kids play their &#x27;final do mundo&#x27; on the court in their own shirts; a faded yellow cloth flag hangs from the fence; the radio&#x27;s match call rises like a stadium.</p>
+    <p class="notes">Dream motif establishing — no real logos/likenesses</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> handheld drift · <span style="color:#6B4A9A">ACTION</span> kids play &#x27;final do mundo&#x27;; Nono dribbles → · <span style="color:#B8611E">PROP</span> faded yellow flag + radio on step</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> radio commentary swell, ball thuds, kids shouting · <span style="color:#6B4A9A">handheld energy; kids run; flag flaps</span></p>
+  </div>
+</article><article class="card" data-seq="A" data-id="s03">
+  <div class="frame" data-id="s03">
+    <img src="panels_v2/s03.jpg" data-clean="panels_v2/s03.jpg" data-annot="annotated_v2/s03_annot.jpg" alt="s03 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s03')">annotated ▾</button>
+    <span class="badge">S03 · A</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:09–0:14</b> · 4.5s · low close · cutout_anim</div>
+    <p class="visual">Friends call Nono onto their team: &#x27;Nono, no nosso time! Com o Nono a gente ganha!&#x27; Nono barefoot, faded cobalt/yellow shirt, quick feet past a friend; dust kicked; confident half-smile.</p>
+    <p class="notes">Friends&#x27; stake line 1 — he is the one who makes them win</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> handheld drift · <span style="color:#6B4A9A">ACTION</span> Nono dribbles → · <span style="color:#B8611E">PROP</span> ball rolls</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> kids chatter (PT), ball slaps, quick feet · <span style="color:#6B4A9A">quick footwork past defender; dust puffs</span></p>
+  </div>
+</article><article class="card" data-seq="A" data-id="s04">
+  <div class="frame" data-id="s04">
+    <img src="panels_v2/s04.jpg" data-clean="panels_v2/s04.jpg" data-annot="annotated_v2/s04_annot.jpg" alt="s04 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s04')">annotated ▾</button>
+    <span class="badge">S04 · A</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:14–0:17</b> · 3.5s · low close · cutout_anim</div>
+    <p class="visual">Mid-tackle Nono&#x27;s bare sole scrapes rough concrete — a wince, a hop on one foot, then he shakes it off and keeps going (the sting: why he wants shoes).</p>
+    <p class="notes">S1 motivation sting — no narration explains it</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> low close · <span style="color:#6B4A9A">ACTION</span> sole scrapes concrete → wince → hop · <span style="color:#B8611E">PROP</span> bare foot + grit/dust</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> harsh sole scrape, small &#x27;ai!&#x27;, ball rolls on · <span style="color:#6B4A9A">tackle → scrape → wince hop → continues</span></p>
+  </div>
+</article><article class="card" data-seq="A" data-id="s05">
+  <div class="frame" data-id="s05">
+    <img src="panels_v2/s05.jpg" data-clean="panels_v2/s05.jpg" data-annot="annotated_v2/s05_annot.jpg" alt="s05 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s05')">annotated ▾</button>
+    <span class="badge">S05 · A</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:17–0:21</b> · 4.0s · macro close · code_macro</div>
+    <p class="visual">Nono&#x27;s hands draw two rough chalk white stripes on each foot; chalk dust; cracked concrete beneath.</p>
+    <p class="notes">Hero close-up 1/4 — code-drawn macro (no AI video, D019); motif anchor</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> gentle hand move · <span style="color:#6B4A9A">ACTION</span> chalk scrape · <span style="color:#B8611E">PROP</span> 2 stripes each foot</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> chalk scraping on skin, quiet breath, distant play · <span style="color:#6B4A9A">chalk stroke down each foot; dust motes</span></p>
+  </div>
+</article><article class="card" data-seq="A" data-id="s06">
+  <div class="frame" data-id="s06">
+    <img src="panels_v2/s06.jpg" data-clean="panels_v2/s06.jpg" data-annot="annotated_v2/s06_annot.jpg" alt="s06 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s06')">annotated ▾</button>
+    <span class="badge">S06 · A</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:21–0:25</b> · 3.5s · medium group · cutout_anim</div>
+    <p class="visual">Friends point and laugh warmly at Nono&#x27;s chalked feet — &#x27;as chuteiras mais rápidas do bairro!&#x27;; Nono grins, bouncing on the balls of his feet.</p>
+    <p class="notes">&#x27;Fastest shoes in the neighborhood&#x27; line from brief</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> small gestures · <span style="color:#6B4A9A">ACTION</span> friends point / laugh · <span style="color:#B8611E">PROP</span> striped feet</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> kids laughter (PT), claps · <span style="color:#6B4A9A">friends gather round; Nono bounces</span></p>
+  </div>
+</article><article class="card" data-seq="A" data-id="s07">
+  <div class="frame" data-id="s07">
+    <img src="panels_v2/s07.jpg" data-clean="panels_v2/s07.jpg" data-annot="annotated_v2/s07_annot.jpg" alt="s07 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s07')">annotated ▾</button>
+    <span class="badge">S07 · A</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:25–0:28</b> · 3.0s · low close · cutout_anim</div>
+    <p class="visual">DREAM FLASH #1 — for one beat the court becomes a stadium: stands of neighbors, yellow cloth flags, dust in the light; Nono small in the glow, ball at his feet; hard cut back on a bounce.</p>
+    <p class="notes">DREAM FLASH 1/2 ONLY (style bible: no magical realism beyond the two flashes); no real faces, crests or broadcaster audio</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> 1s dream flash · <span style="color:#6B4A9A">ACTION</span> court becomes stadium; Nono small in glow · <span style="color:#B8611E">PROP</span> yellow cloth flags, ball at feet</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> radio commentary peaks like a goal call; sudden echo; real bounce cuts it · <span style="color:#6B4A9A">1s transform to fantasy stadium and back; hard cut</span></p>
+  </div>
+</article><article class="card" data-seq="A" data-id="s08">
+  <div class="frame" data-id="s08">
+    <img src="panels_v2/s08.jpg" data-clean="panels_v2/s08.jpg" data-annot="annotated_v2/s08_annot.jpg" alt="s08 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s08')">annotated ▾</button>
+    <span class="badge">S08 · A</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:28–0:35</b> · 7.0s · medium wide · cutout_anim</div>
+    <p class="visual">Game action: quick pass, Nono receives and returns the ball; group rhythm; joy; the yellow cloth flag flaps at the fence edge.</p>
+    <p class="notes">Seq A closes on joy (guitar enters with play rhythm)</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> pan with play · <span style="color:#6B4A9A">ACTION</span> pass Nono ↔ Friend B · <span style="color:#B8611E">PROP</span> ball arc</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> ball pass, feet, laughter, guitar groove settles · <span style="color:#6B4A9A">tracking with the pass; group rhythm</span></p>
+  </div>
+</article><article class="card" data-seq="B" data-id="s09">
+  <div class="frame" data-id="s09">
+    <img src="panels_v2/s09.jpg" data-clean="panels_v2/s09.jpg" data-annot="annotated_v2/s09_annot.jpg" alt="s09 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s09')">annotated ▾</button>
+    <span class="badge">S09 · B</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:35–0:40</b> · 5.0s · medium · still_parallax</div>
+    <p class="visual">Secondhand stall under worn blue tarp; boxes, plastic stool, shoes lined on wooden board; Seu Manoel behind; the held pair sits apart on the counter.</p>
+    <p class="notes">Seu Manoel — fair, kind stall seller</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> slow drift · <span style="color:#6B4A9A">ACTION</span> tarp flaps softly · <span style="color:#B8611E">PROP</span> shoes line on board</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> tarp flaps, street noise, radio from a doorway · <span style="color:#6B4A9A">slow drift across the board of shoes</span></p>
+  </div>
+</article><article class="card" data-seq="B" data-id="s10">
+  <div class="frame" data-id="s10">
+    <img src="panels_v2/s10.jpg" data-clean="panels_v2/s10.jpg" data-annot="annotated_v2/s10_annot.jpg" alt="s10 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s10')">annotated ▾</button>
+    <span class="badge">S10 · B</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:40–0:44</b> · 4.5s · medium close · cutout_anim</div>
+    <p class="visual">Nono stops; eyes land on the used leather football shoes; his hand hovers near them; Seu Manoel notices and smiles.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> small push-in · <span style="color:#6B4A9A">ACTION</span> Nono still → leans in · <span style="color:#B8611E">PROP</span> shoes on board</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> street noise dips; breath · <span style="color:#6B4A9A">push-in on Nono&#x27;s eyes; hand hovers</span></p>
+  </div>
+</article><article class="card" data-seq="B" data-id="s11">
+  <div class="frame" data-id="s11">
+    <img src="panels_v2/s11.jpg" data-clean="panels_v2/s11.jpg" data-annot="annotated_v2/s11_annot.jpg" alt="s11 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s11')">annotated ▾</button>
+    <span class="badge">S11 · B</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:44–0:48</b> · 4.0s · macro close · code_macro</div>
+    <p class="visual">Used brown leather football shoes on the board — cracked soles made for concrete, worn laces. DREAM FLASH #2: for a beat he sees himself in these shoes on this court; stadium sound swells and fades.</p>
+    <p class="notes">Hero close-up 2/4 — code-drawn macro; DREAM FLASH 2/2 ONLY</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> slow rack focus · <span style="color:#6B4A9A">ACTION</span> light shifts on leather · <span style="color:#B8611E">PROP</span> laces → cracked sole</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> radio stadium swell and fade; cloth rustle · <span style="color:#6B4A9A">slow macro orbit; 1-beat stadium sound flash</span></p>
+  </div>
+</article><article class="card" data-seq="B" data-id="s12">
+  <div class="frame" data-id="s12">
+    <img src="panels_v2/s12.jpg" data-clean="panels_v2/s12.jpg" data-annot="annotated_v2/s12_annot.jpg" alt="s12 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s12')">annotated ▾</button>
+    <span class="badge">S12 · B</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:48–0:53</b> · 4.5s · medium two-shot · cutout_anim</div>
+    <p class="visual">Seu Manoel gestures kindly: he&#x27;ll hold them until Saturday; Nono listens closely, eyes bright.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> seller nods → · <span style="color:#6B4A9A">ACTION</span> Nono small nod · <span style="color:#B8611E">PROP</span> shoes held until Sat.</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> seu Manoel hums agreement; street noise · <span style="color:#6B4A9A">small nod; hand near shoes</span></p>
+  </div>
+</article><article class="card" data-seq="B" data-id="s13">
+  <div class="frame" data-id="s13">
+    <img src="panels_v2/s13.jpg" data-clean="panels_v2/s13.jpg" data-annot="annotated_v2/s13_annot.jpg" alt="s13 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s13')">annotated ▾</button>
+    <span class="badge">S13 · B</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>0:53–1:00</b> · 7.0s · medium interior · cutout_anim</div>
+    <p class="visual">Home at the table: Sr. Paulo — no fixed job — sits with bills under a saucer and a low radio listing job openings; a toolbox by the door. Always thinking, quiet, sad. Nono sets down the sack and mimes his plan (cans, bottles, the stall).</p>
+    <p class="notes">Father Sr. Paulo introduced — care through presence; never a villain, never mocked</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> still tableau · <span style="color:#6B4A9A">ACTION</span> father&#x27;s tired eyes lift; Nono mimes plan · <span style="color:#B8611E">PROP</span> bills under saucer, low radio, toolbox</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> low radio job listings, clock, chair creak · <span style="color:#6B4A9A">still tableau; father&#x27;s tired eyes lift; small mime from Nono</span></p>
+  </div>
+</article><article class="card" data-seq="B" data-id="s14">
+  <div class="frame" data-id="s14">
+    <img src="panels_v2/s14.jpg" data-clean="panels_v2/s14.jpg" data-annot="annotated_v2/s14_annot.jpg" alt="s14 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s14')">annotated ▾</button>
+    <span class="badge">S14 · B</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>1:00–1:05</b> · 5.0s · close · cutout_anim</div>
+    <p class="visual">Father doesn&#x27;t take Nono&#x27;s coins; he finds the collector&#x27;s number, mends the sack with needle and thread, sets it by the door, rests a hand on Nono&#x27;s head. Nono looks at the bills, then his chalked feet: this one he earns himself.</p>
+    <p class="notes">Father care gesture = mended sack (added 19 Dec)</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> quick nod · <span style="color:#6B4A9A">ACTION</span> eyes brighten</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> thread pull, cloth rip, soft radio hum · <span style="color:#6B4A9A">needle stitch close-up; hand on head; Nono&#x27;s resolve</span></p>
+  </div>
+</article><article class="card" data-seq="C" data-id="s15">
+  <div class="frame" data-id="s15">
+    <img src="panels_v2/s15.jpg" data-clean="panels_v2/s15.jpg" data-annot="annotated_v2/s15_annot.jpg" alt="s15 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s15')">annotated ▾</button>
+    <span class="badge">S15 · C</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>1:05–1:10</b> · 5.0s · medium wide · cutout_anim</div>
+    <p class="visual">Nono leaves home barefoot with the mended sack over his shoulder and the borrowed crate; route begins.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> walking · <span style="color:#6B4A9A">ACTION</span> sack sways · <span style="color:#B8611E">PROP</span> sack + borrowed crate</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> door, sack rustle, street waking · <span style="color:#6B4A9A">steps out; door creak; sack swings</span></p>
+  </div>
+</article><article class="card" data-seq="C" data-id="s16">
+  <div class="frame" data-id="s16">
+    <img src="panels_v2/s16.jpg" data-clean="panels_v2/s16.jpg" data-annot="annotated_v2/s16_annot.jpg" alt="s16 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s16')">annotated ▾</button>
+    <span class="badge">S16 · C</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>1:10–1:16</b> · 6.0s · medium wide · still_parallax</div>
+    <p class="visual">Snack stand after lunch: cans and returnable bottles collected; the vendor hands items over the counter.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> lazy drift · <span style="color:#6B4A9A">ACTION</span> vendor hands over · <span style="color:#B8611E">PROP</span> cans + returnable bottles</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> fryer sizzle, can drops, vendor greeting · <span style="color:#6B4A9A">vendor hands over cans; Nono bags them</span></p>
+  </div>
+</article><article class="card" data-seq="C" data-id="s17">
+  <div class="frame" data-id="s17">
+    <img src="panels_v2/s17.jpg" data-clean="panels_v2/s17.jpg" data-annot="annotated_v2/s17_annot.jpg" alt="s17 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s17')">annotated ▾</button>
+    <span class="badge">S17 · C</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>1:16–1:22</b> · 6.0s · medium close · cutout_anim</div>
+    <p class="visual">Dona Cida at her window saves bottles; hands pass upright green bottles into the borrowed crate.</p>
+    <p class="notes">Dona Cida bottles neighbor</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> careful placement · <span style="color:#6B4A9A">ACTION</span> neighbor → Nono · <span style="color:#B8611E">PROP</span> bottle → crate</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> glass clinks, window latch, friendly word · <span style="color:#6B4A9A">bottles passed two-by-two; crate fills</span></p>
+  </div>
+</article><article class="card" data-seq="C" data-id="s18">
+  <div class="frame" data-id="s18">
+    <img src="panels_v2/s18.jpg" data-clean="panels_v2/s18.jpg" data-annot="annotated_v2/s18_annot.jpg" alt="s18 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s18')">annotated ▾</button>
+    <span class="badge">S18 · C</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>1:22–1:27</b> · 5.0s · insert · still_parallax</div>
+    <p class="visual">Bottles upright in the borrowed crate, green glass catching warm light as Nono carries it.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> slow tilt · <span style="color:#6B4A9A">ACTION</span> carried step · <span style="color:#B8611E">PROP</span> green glass glints</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> bottle clinks in rhythm · <span style="color:#6B4A9A">slow tracking with the clinking crate</span></p>
+  </div>
+</article><article class="card" data-seq="C" data-id="s19">
+  <div class="frame" data-id="s19">
+    <img src="panels_v2/s19.jpg" data-clean="panels_v2/s19.jpg" data-annot="annotated_v2/s19_annot.jpg" alt="s19 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s19')">annotated ▾</button>
+    <span class="badge">S19 · C</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>1:27–1:32</b> · 5.0s · low tracking · cutout_anim</div>
+    <p class="visual">Cans rattling in the mended sack as Nono walks the alley; bare feet pass dry concrete; shadows lengthen.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> foot-level track · <span style="color:#6B4A9A">ACTION</span> Nono walks → · <span style="color:#B8611E">PROP</span> cans rattle in sack</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> can rattle, foot slaps, distant dog · <span style="color:#6B4A9A">low tracking shot at child height; feet pass</span></p>
+  </div>
+</article><article class="card" data-seq="C" data-id="s20">
+  <div class="frame" data-id="s20">
+    <img src="panels_v2/s20.jpg" data-clean="panels_v2/s20.jpg" data-annot="annotated_v2/s20_annot.jpg" alt="s20 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s20')">annotated ▾</button>
+    <span class="badge">S20 · C</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>1:32–1:39</b> · 7.0s · wide · still_parallax</div>
+    <p class="visual">Court after everyone left: Nono collects cans around the empty concrete; the court dwarfs the small boy.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> slow pan across court · <span style="color:#6B4A9A">ACTION</span> boy small, collecting · <span style="color:#B8611E">PROP</span> cans + sack</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> wind, single can rolling · <span style="color:#6B4A9A">wide stillness; tiny figure crossing court</span></p>
+  </div>
+</article><article class="card" data-seq="C" data-id="s21">
+  <div class="frame" data-id="s21">
+    <img src="panels_v2/s21.jpg" data-clean="panels_v2/s21.jpg" data-annot="annotated_v2/s21_annot.jpg" alt="s21 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s21')">annotated ▾</button>
+    <span class="badge">S21 · C</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>1:39–1:46</b> · 7.0s · tabletop close · cutout_anim</div>
+    <p class="visual">Evening: coins counted one by one under a single tungsten bulb; father beside him with the bills and the low radio — two stacks: household and shoe tin. Father nods at the tin.</p>
+    <p class="notes">Father present at counting — family effort, not child alone (19 Dec)</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> small fingers move · <span style="color:#6B4A9A">ACTION</span> coin stacks grow · <span style="color:#B8611E">PROP</span> coins + tin</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> coin drops, room tone, radio static · <span style="color:#6B4A9A">coins drop one by one; father&#x27;s nod</span></p>
+  </div>
+</article><article class="card" data-seq="D" data-id="s22">
+  <div class="frame" data-id="s22">
+    <img src="panels_v2/s22.jpg" data-clean="panels_v2/s22.jpg" data-annot="annotated_v2/s22_annot.jpg" alt="s22 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s22')">annotated ▾</button>
+    <span class="badge">S22 · D</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>1:46–1:51</b> · 5.5s · medium wide · cutout_anim</div>
+    <p class="visual">Friends at the gate call Nono: &#x27;Vem, Nono! Com você a gente ganha!&#x27; He waves from the gate with the sack on his shoulder: &#x27;só mais uma parada!&#x27;</p>
+    <p class="notes">Friends&#x27; stake line 2 — they call because they win with him</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> friends wave · <span style="color:#6B4A9A">ACTION</span> Nono points down street → leaves · <span style="color:#B8611E">PROP</span> ball bounce</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> kids chatter (PT), gate latch · <span style="color:#6B4A9A">friends wave; Nono lifts sack and points &#x27;one more&#x27;</span></p>
+  </div>
+</article><article class="card" data-seq="D" data-id="s23">
+  <div class="frame" data-id="s23">
+    <img src="panels_v2/s23.jpg" data-clean="panels_v2/s23.jpg" data-annot="annotated_v2/s23_annot.jpg" alt="s23 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s23')">annotated ▾</button>
+    <span class="badge">S23 · D</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>1:51–1:56</b> · 4.5s · medium · cutout_anim</div>
+    <p class="visual">Walking the route, Nono glances back toward the court; warm light fading.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> walk · <span style="color:#6B4A9A">ACTION</span> Nono glances back · <span style="color:#B8611E">PROP</span> sack</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> footsteps, distant play · <span style="color:#6B4A9A">look back once; keeps walking</span></p>
+  </div>
+</article><article class="card" data-seq="D" data-id="s24">
+  <div class="frame" data-id="s24">
+    <img src="panels_v2/s24.jpg" data-clean="panels_v2/s24.jpg" data-annot="annotated_v2/s24_annot.jpg" alt="s24 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s24')">annotated ▾</button>
+    <span class="badge">S24 · D</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>1:56–2:01</b> · 5.0s · medium group · cutout_anim</div>
+    <p class="visual">Friends wait at the court; the ball bounces once; they look at the gate and street.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> ball bounce slows · <span style="color:#6B4A9A">ACTION</span> friends shift feet, look to gate · <span style="color:#B8611E">PROP</span> ball bounce</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> ball bounce, waiting chatter fades · <span style="color:#6B4A9A">ball bounce; heads turn to gate</span></p>
+  </div>
+</article><article class="card" data-seq="D" data-id="s25">
+  <div class="frame" data-id="s25">
+    <img src="panels_v2/s25.jpg" data-clean="panels_v2/s25.jpg" data-annot="annotated_v2/s25_annot.jpg" alt="s25 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s25')">annotated ▾</button>
+    <span class="badge">S25 · D</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:01–2:06</b> · 5.0s · close/medium · cutout_anim</div>
+    <p class="visual">Nono collects bottles quickly, checks the crate; warm light lower.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> fast hands · <span style="color:#6B4A9A">ACTION</span> Nono checks crate · <span style="color:#B8611E">PROP</span> bottles + crate</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> bottle clinks, quick breath · <span style="color:#6B4A9A">quick hands; clipboard check of coins</span></p>
+  </div>
+</article><article class="card" data-seq="D" data-id="s26">
+  <div class="frame" data-id="s26">
+    <img src="panels_v2/s26.jpg" data-clean="panels_v2/s26.jpg" data-annot="annotated_v2/s26_annot.jpg" alt="s26 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s26')">annotated ▾</button>
+    <span class="badge">S26 · D</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:06–2:12</b> · 6.0s · wide/medium · still_parallax</div>
+    <p class="visual">Friends playing without him — they lose the pickup game; Zé the keeper watches the gate; the empty spot on the court stays empty.</p>
+    <p class="notes">Friends&#x27; stake payoff — without him they lose (added 19 Dec)</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> play continues · <span style="color:#6B4A9A">ACTION</span> camera holds empty spot · <span style="color:#B8611E">PROP</span> ball</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> ball kick, disappointed calls, silence · <span style="color:#6B4A9A">friends concede; Zé looks at gate; empty spot held</span></p>
+  </div>
+</article><article class="card" data-seq="D" data-id="s27">
+  <div class="frame" data-id="s27">
+    <img src="panels_v2/s27.jpg" data-clean="panels_v2/s27.jpg" data-annot="annotated_v2/s27_annot.jpg" alt="s27 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s27')">annotated ▾</button>
+    <span class="badge">S27 · D</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:12–2:17</b> · 5.0s · wide · cutout_anim</div>
+    <p class="visual">Next afternoon only two friends wait; the ball just sits by the gate; Nono passes at a distance with the sack and doesn&#x27;t stop.</p>
+    <p class="notes">Recurring waiting motif — fewer every day</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> static wide hold · <span style="color:#6B4A9A">ACTION</span> two friends wait; Nono crosses far BG, doesn&#x27;t stop · <span style="color:#B8611E">PROP</span> ball sits by gate + sack</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> single ball roll stops; wind · <span style="color:#6B4A9A">static two-shot; Nono crosses far background</span></p>
+  </div>
+</article><article class="card" data-seq="D" data-id="s28">
+  <div class="frame" data-id="s28">
+    <img src="panels_v2/s28.jpg" data-clean="panels_v2/s28.jpg" data-annot="annotated_v2/s28_annot.jpg" alt="s28 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s28')">annotated ▾</button>
+    <span class="badge">S28 · D</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:17–2:22</b> · 5.0s · wide · cutout_anim</div>
+    <p class="visual">Nono returns to the empty court; sets down the sack; dusk cool creeping in.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> slow steps · <span style="color:#6B4A9A">ACTION</span> sack set down; stillness · <span style="color:#B8611E">PROP</span> sack + crate</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> dusk wind, distant traffic · <span style="color:#6B4A9A">sack down; court empty around him</span></p>
+  </div>
+</article><article class="card" data-seq="D" data-id="s29">
+  <div class="frame" data-id="s29">
+    <img src="panels_v2/s29.jpg" data-clean="panels_v2/s29.jpg" data-annot="annotated_v2/s29_annot.jpg" alt="s29 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s29')">annotated ▾</button>
+    <span class="badge">S29 · D</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:22–2:26</b> · 4.5s · medium wide · cutout_anim</div>
+    <p class="visual">He picks up the loose ball, shoots into the empty goal; easy goal.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> slow setup, soft shot · <span style="color:#6B4A9A">ACTION</span> ball rolls into empty goal · <span style="color:#B8611E">PROP</span> ball rolls out</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> ball kick, net-less post ring, no cheers · <span style="color:#6B4A9A">slow kick; ball rolls clean in</span></p>
+  </div>
+</article><article class="card" data-seq="D" data-id="s30">
+  <div class="frame" data-id="s30">
+    <img src="panels_v2/s30.jpg" data-clean="panels_v2/s30.jpg" data-annot="annotated_v2/s30_annot.jpg" alt="s30 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s30')">annotated ▾</button>
+    <span class="badge">S30 · D</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:26–2:31</b> · 4.5s · wide · still_parallax</div>
+    <p class="visual">Ball rolls slowly to a stop on the empty court; Nono small near the goal; hold longer than comfortable.</p>
+    <p class="notes">Emotional low point — hold uncomfortably long</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> long hold · <span style="color:#6B4A9A">ACTION</span> ball settles; shadows lengthen · <span style="color:#B8611E">PROP</span> ball</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> ball roll decelerates to wind; hold · <span style="color:#6B4A9A">static hold; ball rolls to rest</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s31">
+  <div class="frame" data-id="s31">
+    <img src="panels_v2/s31.jpg" data-clean="panels_v2/s31.jpg" data-annot="annotated_v2/s31_annot.jpg" alt="s31 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s31')">annotated ▾</button>
+    <span class="badge">S31 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:31–2:36</b> · 5.0s · medium close · cutout_anim</div>
+    <p class="visual">Saturday morning stall; Nono holds out coins on his palm toward Seu Manoel.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> coins presented · <span style="color:#6B4A9A">ACTION</span> seller looks down · <span style="color:#B8611E">PROP</span> coins in palm</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> coins clink, morning street · <span style="color:#6B4A9A">palm opens; coins glint</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s32">
+  <div class="frame" data-id="s32">
+    <img src="panels_v2/s32.jpg" data-clean="panels_v2/s32.jpg" data-annot="annotated_v2/s32_annot.jpg" alt="s32 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s32')">annotated ▾</button>
+    <span class="badge">S32 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:36–2:40</b> · 4.5s · close/insert · cutout_anim</div>
+    <p class="visual">Coins counted against the price; Seu Manoel kindly shakes his head — short.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> coins count · <span style="color:#6B4A9A">ACTION</span> seller shakes head · <span style="color:#B8611E">PROP</span> coins vs price tag</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> coins tap, soft sigh · <span style="color:#6B4A9A">coins pushed, seller&#x27;s head shake</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s33">
+  <div class="frame" data-id="s33">
+    <img src="panels_v2/s33.jpg" data-clean="panels_v2/s33.jpg" data-annot="annotated_v2/s33_annot.jpg" alt="s33 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s33')">annotated ▾</button>
+    <span class="badge">S33 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:40–2:44</b> · 4.0s · medium two-shot · cutout_anim</div>
+    <p class="visual">Nono tries to bargain with a small hopeful gesture; Seu Manoel makes a weary-kind gesture: cannot lower it.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> hopeful hands · <span style="color:#6B4A9A">ACTION</span> seller palm-out, steady · <span style="color:#B8611E">PROP</span> shoes between</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> street murmur, small breath · <span style="color:#6B4A9A">hands gesture; shake of head</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s34">
+  <div class="frame" data-id="s34">
+    <img src="panels_v2/s34.jpg" data-clean="panels_v2/s34.jpg" data-annot="annotated_v2/s34_annot.jpg" alt="s34 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s34')">annotated ▾</button>
+    <span class="badge">S34 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:44–2:49</b> · 4.5s · medium close · cutout_anim</div>
+    <p class="visual">Seu Manoel lifts a different, much cheaper pair from the box beside and offers them — practical shoes, easy on the coins.</p>
+    <p class="notes">Cheaper different pair offered (D019 S2)</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> medium close · <span style="color:#6B4A9A">ACTION</span> Seu Manoel lifts cheaper pair from box, offers · <span style="color:#B8611E">PROP</span> cheap different pair + open box</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> leather thump, hanger creak · <span style="color:#6B4A9A">seller lifts cheap pair; sets them forward</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s35">
+  <div class="frame" data-id="s35">
+    <img src="panels_v2/s35.jpg" data-clean="panels_v2/s35.jpg" data-annot="annotated_v2/s35_annot.jpg" alt="s35 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s35')">annotated ▾</button>
+    <span class="badge">S35 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:49–2:53</b> · 4.5s · close · cutout_anim</div>
+    <p class="visual">Nono looks at the cheap pair, then back at the held pair he chose; he shakes his head gently — he wants the ones he loves.</p>
+    <p class="notes">The choice: loves the held pair even though it costs more (D019 S2)</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> close · <span style="color:#6B4A9A">ACTION</span> glance cheap pair → back to held pair; gentle head-shake · <span style="color:#B8611E">PROP</span> cheap pair vs held pair</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> quiet beat; street muffles · <span style="color:#6B4A9A">glance cheap pair → held pair; small head shake</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s36">
+  <div class="frame" data-id="s36">
+    <img src="panels_v2/s36.jpg" data-clean="panels_v2/s36.jpg" data-annot="annotated_v2/s36_annot.jpg" alt="s36 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s36')">annotated ▾</button>
+    <span class="badge">S36 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:53–2:57</b> · 4.0s · close · cutout_anim</div>
+    <p class="visual">Nono carefully puts his coins away into the tin/pouch; deliberate. The refused cheap pair stays on the counter, in frame.</p>
+    <p class="notes">Refused pair stays in frame</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> careful fingers · <span style="color:#6B4A9A">ACTION</span> coins into pouch · <span style="color:#B8611E">PROP</span> coins + pouch</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> coin rattle, tin lid · <span style="color:#6B4A9A">coins tucked one by one; tin closes</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s37">
+  <div class="frame" data-id="s37">
+    <img src="panels_v2/s37.jpg" data-clean="panels_v2/s37.jpg" data-annot="annotated_v2/s37_annot.jpg" alt="s37 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s37')">annotated ▾</button>
+    <span class="badge">S37 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>2:57–3:02</b> · 4.5s · medium wide · cutout_anim</div>
+    <p class="visual">Nono leaves the stall without shoes; shoulders slightly drop; bare feet on pavement.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> walk away · <span style="color:#6B4A9A">ACTION</span> shoulders drop</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> footsteps, tarp flap · <span style="color:#6B4A9A">walks out of frame; stall behind</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s38">
+  <div class="frame" data-id="s38">
+    <img src="panels_v2/s38.jpg" data-clean="panels_v2/s38.jpg" data-annot="annotated_v2/s38_annot.jpg" alt="s38 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s38')">annotated ▾</button>
+    <span class="badge">S38 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>3:02–3:06</b> · 4.0s · medium · cutout_anim</div>
+    <p class="visual">Passing the court, Nono hears friends playing offscreen; pauses.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> pause · <span style="color:#6B4A9A">ACTION</span> head turns toward play · <span style="color:#B8611E">PROP</span> sack</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> distant ball and laughter · <span style="color:#6B4A9A">freeze mid-step; head turns</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s39">
+  <div class="frame" data-id="s39">
+    <img src="panels_v2/s39.jpg" data-clean="panels_v2/s39.jpg" data-annot="annotated_v2/s39_annot.jpg" alt="s39 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s39')">annotated ▾</button>
+    <span class="badge">S39 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>3:06–3:10</b> · 4.0s · low close · code_macro</div>
+    <p class="visual">Ball rolls across concrete and stops at Nono&#x27;s bare feet; faint chalk stripes; he looks down.</p>
+    <p class="notes">Hero close-up 3/4 — code-drawn macro</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> ball rolls into frame · <span style="color:#6B4A9A">ACTION</span> slows, stops; dust settles · <span style="color:#B8611E">PROP</span> ball at bare feet</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> ball roll, stops on gravel · <span style="color:#6B4A9A">ball rolls in; stops; foot holds still</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s40">
+  <div class="frame" data-id="s40">
+    <img src="panels_v2/s40.jpg" data-clean="panels_v2/s40.jpg" data-annot="annotated_v2/s40_annot.jpg" alt="s40 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s40')">annotated ▾</button>
+    <span class="badge">S40 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>3:10–3:14</b> · 4.0s · medium · cutout_anim</div>
+    <p class="visual">Nono starts to send it back and turn away — then stops; the decision visible in his posture.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> foot lifts · <span style="color:#6B4A9A">ACTION</span> pauses; turns back · <span style="color:#B8611E">PROP</span> ball</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> breath in; ball still · <span style="color:#6B4A9A">leg lifts... settles; shoulders square</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s41">
+  <div class="frame" data-id="s41">
+    <img src="panels_v2/s41.jpg" data-clean="panels_v2/s41.jpg" data-annot="annotated_v2/s41_annot.jpg" alt="s41 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s41')">annotated ▾</button>
+    <span class="badge">S41 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>3:14–3:17</b> · 3.5s · medium close · cutout_anim</div>
+    <p class="visual">He sets the sack down, opens a palm to them — wait — friends pause offscreen.</p>
+    <p class="notes">Gesture staging for wordless &#x27;wait&#x27;</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> hand raise · <span style="color:#6B4A9A">ACTION</span> quick call · <span style="color:#B8611E">PROP</span> ball stops</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> sack thud; play stops · <span style="color:#6B4A9A">sack drops; open palm raised</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s42">
+  <div class="frame" data-id="s42">
+    <img src="panels_v2/s42.jpg" data-clean="panels_v2/s42.jpg" data-annot="annotated_v2/s42_annot.jpg" alt="s42 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s42')">annotated ▾</button>
+    <span class="badge">S42 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>3:17–3:24</b> · 6.5s · close · cutout_anim</div>
+    <p class="visual">Nono kneels and draws fresh chalk stripes on his feet in front of them; chalk dust catches the sun; friends watch.</p>
+    <p class="notes">Ritual made public — the answer to the choice</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> sack drops · <span style="color:#6B4A9A">ACTION</span> kneels; draws fresh stripes · <span style="color:#B8611E">PROP</span> chalk + feet</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> chalk scrape loud and clear; quiet circle of friends · <span style="color:#6B4A9A">kneel; two stripes each foot; dust sparkles</span></p>
+  </div>
+</article><article class="card" data-seq="E" data-id="s43">
+  <div class="frame" data-id="s43">
+    <img src="panels_v2/s43.jpg" data-clean="panels_v2/s43.jpg" data-annot="annotated_v2/s43_annot.jpg" alt="s43 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s43')">annotated ▾</button>
+    <span class="badge">S43 · E</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>3:24–3:32</b> · 8.0s · medium wide · cutout_anim</div>
+    <p class="visual">Nono joins the game; pass, quick run, half-smile; rhythm returns; radio crackle from a window rises gently as he runs.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> dynamic pass · <span style="color:#6B4A9A">ACTION</span> Nono runs into rhythm · <span style="color:#B8611E">PROP</span> ball</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> ball smacks, feet, laughter, radio swells gently · <span style="color:#6B4A9A">handheld with the run; ball moves in rhythm</span></p>
+  </div>
+</article><article class="card" data-seq="F" data-id="s44">
+  <div class="frame" data-id="s44">
+    <img src="panels_v2/s44.jpg" data-clean="panels_v2/s44.jpg" data-annot="annotated_v2/s44_annot.jpg" alt="s44 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s44')">annotated ▾</button>
+    <span class="badge">S44 · F</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>3:32–3:38</b> · 6.0s · medium wide · cutout_anim</div>
+    <p class="visual">After the match: Nono starts picking up cans; Zé joins him, then Kiko, then Duda.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> cans picked · <span style="color:#6B4A9A">ACTION</span> first friend joins, then another · <span style="color:#B8611E">PROP</span> cans + sack</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> cans clinking, dusk crickets · <span style="color:#6B4A9A">friends drop in one by one; cans collected</span></p>
+  </div>
+</article><article class="card" data-seq="F" data-id="s45">
+  <div class="frame" data-id="s45">
+    <img src="panels_v2/s45.jpg" data-clean="panels_v2/s45.jpg" data-annot="annotated_v2/s45_annot.jpg" alt="s45 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s45')">annotated ▾</button>
+    <span class="badge">S45 · F</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>3:38–3:45</b> · 7.0s · medium wide · cutout_anim</div>
+    <p class="visual">Friends form a loose line passing cans hand-to-hand like teammates moving the ball; laughing; the clinking cans become coins dropping into the shoe tin one by one.</p>
+    <p class="notes">The team literally helps him toward the shoes (D018/D019)</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> rhythmic hand passes · <span style="color:#6B4A9A">ACTION</span> cans arc hand-to-hand · <span style="color:#B8611E">PROP</span> cans</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> can sequence morphs to coin clinks; light percussion · <span style="color:#6B4A9A">line of friends; can-to-hand rhythm; cut to coin drops in tin</span></p>
+  </div>
+</article><article class="card" data-seq="F" data-id="s46">
+  <div class="frame" data-id="s46">
+    <img src="panels_v2/s46.jpg" data-clean="panels_v2/s46.jpg" data-annot="annotated_v2/s46_annot.jpg" alt="s46 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s46')">annotated ▾</button>
+    <span class="badge">S46 · F</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>3:45–3:51</b> · 6.0s · wide · still_parallax</div>
+    <p class="visual">Warm dusk wide of the court cleanup game; long shadows; the game is alive again.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> slow wide drift · <span style="color:#6B4A9A">ACTION</span> warm windows glow · <span style="color:#B8611E">PROP</span> cans + court</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> warm dusk wind, laughter distant · <span style="color:#6B4A9A">slow pull back; small figures, big sky</span></p>
+  </div>
+</article><article class="card" data-seq="G" data-id="s47">
+  <div class="frame" data-id="s47">
+    <img src="panels_v2/s47.jpg" data-clean="panels_v2/s47.jpg" data-annot="annotated_v2/s47_annot.jpg" alt="s47 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s47')">annotated ▾</button>
+    <span class="badge">S47 · G</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>3:51–3:57</b> · 6.0s · montage single frame · motion_graphic</div>
+    <p class="visual">Following days: Nono keeps collecting yet makes time to play; the tin grows with the team&#x27;s help — quick beats of crate, ball, feet in warm daylight.</p>
+    <p class="notes">Time-skip montage — warm ordinary daylight</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> time-skip montage frame · <span style="color:#6B4A9A">ACTION</span> collecting + game glimpse · <span style="color:#B8611E">PROP</span> crate / ball / feet</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> percussion scratches, coins, ball · <span style="color:#6B4A9A">quick montage beats; tin coins rising</span></p>
+  </div>
+</article><article class="card" data-seq="G" data-id="s48">
+  <div class="frame" data-id="s48">
+    <img src="panels_v2/s48.jpg" data-clean="panels_v2/s48.jpg" data-annot="annotated_v2/s48_annot.jpg" alt="s48 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s48')">annotated ▾</button>
+    <span class="badge">S48 · G</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>3:57–4:02</b> · 5.5s · medium close · cutout_anim</div>
+    <p class="visual">At the stall: Nono buys the held pair he chose; Seu Manoel keeps his word, wraps the worn leather shoes in newspaper; the first-pair tag comes off.</p>
+    <p class="notes">Buys the same held pair (D019 S2)</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> shoes placed · <span style="color:#6B4A9A">ACTION</span> cloth wipes dust · <span style="color:#B8611E">PROP</span> shoes 02 + cloth</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> coins, paper wrap, tarp flap · <span style="color:#6B4A9A">coins into hand; newspaper wrap; tag off</span></p>
+  </div>
+</article><article class="card" data-seq="G" data-id="s49">
+  <div class="frame" data-id="s49">
+    <img src="panels_v2/s49.jpg" data-clean="panels_v2/s49.jpg" data-annot="annotated_v2/s49_annot.jpg" alt="s49 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s49')">annotated ▾</button>
+    <span class="badge">S49 · G</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>4:02–4:07</b> · 5.0s · macro/close · cutout_anim</div>
+    <p class="visual">Nono cleans the shoes with a cloth, then draws two chalk stripes on their sides.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> chalk strokes · <span style="color:#6B4A9A">ACTION</span> careful hand · fresh stripes · <span style="color:#B8611E">PROP</span> chalk on shoe sides</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> cloth rub, chalk scrape · <span style="color:#6B4A9A">cloth wipe; two chalk stripes on shoe sides</span></p>
+  </div>
+</article><article class="card" data-seq="G" data-id="s50">
+  <div class="frame" data-id="s50">
+    <img src="panels_v2/s50.jpg" data-clean="panels_v2/s50.jpg" data-annot="annotated_v2/s50_annot.jpg" alt="s50 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s50')">annotated ▾</button>
+    <span class="badge">S50 · G</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>4:07–4:13</b> · 5.5s · low medium · cutout_anim</div>
+    <p class="visual">At home, Sr. Paulo watches Nono tie the laces; a small tired smile; a hand on the shoulder.</p>
+    <p class="notes">Father beat (D018) — no speech, no sad piano</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> low medium · <span style="color:#6B4A9A">ACTION</span> Nono ties laces; father&#x27;s hand on shoulder · <span style="color:#B8611E">PROP</span> new shoes + toolbox + low radio</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> lace pull, quiet room, low radio · <span style="color:#6B4A9A">laces tie; father&#x27;s smile; hand on shoulder</span></p>
+  </div>
+</article><article class="card" data-seq="G" data-id="s51">
+  <div class="frame" data-id="s51">
+    <img src="panels_v2/s51.jpg" data-clean="panels_v2/s51.jpg" data-annot="annotated_v2/s51_annot.jpg" alt="s51 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s51')">annotated ▾</button>
+    <span class="badge">S51 · G</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>4:13–4:19</b> · 6.0s · low medium · cutout_anim</div>
+    <p class="visual">First game wearing them: he mistimes a touch, ball bobbles — surprised by their feel.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> step / stumble · <span style="color:#6B4A9A">ACTION</span> ball bobbles; surprised eyes · <span style="color:#B8611E">PROP</span> ball + new shoes</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> muffed touch, small gasp, laughter starts · <span style="color:#6B4A9A">shoe meets ball wrong; bobble</span></p>
+  </div>
+</article><article class="card" data-seq="G" data-id="s52">
+  <div class="frame" data-id="s52">
+    <img src="panels_v2/s52.jpg" data-clean="panels_v2/s52.jpg" data-annot="annotated_v2/s52_annot.jpg" alt="s52 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s52')">annotated ▾</button>
+    <span class="badge">S52 · G</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>4:19–4:22</b> · 3.0s · medium group · cutout_anim</div>
+    <p class="visual">Everyone laughs, including Nono; tension releases; warm daylight.</p>
+    
+    <p class="tech"><span style="color:#2F7D52">CAM</span> friends laugh · <span style="color:#6B4A9A">ACTION</span> Nono laughs at himself · <span style="color:#B8611E">PROP</span> ball</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> kids laughter (PT), ball settles · <span style="color:#6B4A9A">heads thrown back laughing; Nono grins</span></p>
+  </div>
+</article><article class="card" data-seq="G" data-id="s53">
+  <div class="frame" data-id="s53">
+    <img src="panels_v2/s53.jpg" data-clean="panels_v2/s53.jpg" data-annot="annotated_v2/s53_annot.jpg" alt="s53 storyboard panel" loading="lazy">
+    <button class="tog" onclick="toggleCard('s53')">annotated ▾</button>
+    <span class="badge">S53 · G</span>
+  </div>
+  <div class="meta">
+    <div class="line1"><b>4:22–4:27</b> · 5.0s · low medium-wide · code_macro</div>
+    <p class="visual">Next pass: Nono finds his rhythm, receives and moves with the ball; the radio commentary swells for a beat behind the play; cut mid-play on a playful percussion accent.</p>
+    <p class="notes">Hero close-up 4/4 — code-drawn macro; cut mid-play; no final chord, no fame promise</p>
+    <p class="tech"><span style="color:#2F7D52">CAM</span> mid-stride · <span style="color:#6B4A9A">ACTION</span> receive → touch → pass · <span style="color:#B8611E">PROP</span> ball</p>
+    <p class="tech"><span style="color:#2E6DA3">SFX</span> radio calls the play like it&#x27;s his game; percussion hit → cut to black · <span style="color:#6B4A9A">tracking with Nono; motion continues; hard cut on percussion</span> · <span style="color:#111;font-weight:700">✂ CUT mid-play</span></p>
+  </div>
+</article></div>
+
+  <footer>
+    <b>Method:</b> local Python/SVG scene library + Playwright Chromium screenshots; no paid image/video/voice API, no Gemini/ElevenLabs/FAL. Clean panels 1280×720 JPEG in <code>storyboard/panels_v2/</code>; annotated in <code>storyboard/annotated_v2/</code>; SVGs in <code>storyboard/svg_v2/</code>; contact sheets <code>storyboard/contact_sheet_v2_1.jpg</code> … <code>_5.jpg</code>.<br>
+    <b>Next:</b> Human review of the 53-shot revision (G2/G3 draft), then previs/animatic updates in a deliberate next pass. Old Rev 18 Dec 47-shot artifacts remain untouched for reference.
+  </footer>
+</div>
+<script>
+let allAnnot=false;
+function toggleCard(id){
+  const img=document.querySelector(`.frame[data-id="${id}"] img`);
+  const isAnnot=img.dataset.state==='annot';
+  img.src=isAnnot?img.dataset.clean:img.dataset.annot;
+  img.dataset.state=isAnnot?'':'annot';
+  const btn=document.querySelector(`.frame[data-id="${id}"] .tog`);
+  if(btn) btn.textContent=isAnnot?'annotated ▾':'clean ▾';
+}
+function toggleAll(){
+  allAnnot=!allAnnot;
+  document.querySelectorAll('.frame').forEach(fr=>{
+    const img=fr.querySelector('img'); const btn=fr.querySelector('.tog');
+    img.src=allAnnot?img.dataset.annot:img.dataset.clean;
+    img.dataset.state=allAnnot?'annot':'';
+    if(btn) btn.textContent=allAnnot?'clean ▾':'annotated ▾';
+  });
+}
+function filterSeq(seq,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{c.style.display=(seq==='ALL'||c.dataset.seq===seq)?'':'none';});
+}
+document.querySelectorAll('.frame').forEach(fr=>fr.addEventListener('click',()=>toggleCard(fr.dataset.id)));
+</script></body></html>

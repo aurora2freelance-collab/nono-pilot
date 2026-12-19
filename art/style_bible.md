@@ -64,7 +64,7 @@ A sun-warmed, tactile portrait of a São Paulo neighborhood seen from a ten-year
 4. **Feet:** barefoot/dirty/chalked → quick/free; shoes new to Nono → awkward then rhythmic; same boy regardless.
 5. **Sack & crate:** sack for cans (rear/carry), borrowed crate bottles upright; consistent props every route shot; crate returned? keep visible continuity.
 6. **Coins:** counted one by one; coin count should stay short of price pre-Saturday; later affordable different shoes; never show exact price as giant text.
-7. **No magical realism:** no glowing shoes/chalk, no talking objects, no dream sequence, no slow-mo hero shot that breaks grounded tone.
+7. **No magical realism:** no glowing shoes/chalk, no talking objects, no slow-mo hero shot that breaks grounded tone. The ONLY non-literal device is the **two brief stadium flashes** (Seq A/B, script Rev 19 Dec) — the dream stays in the radio, the yellow cloth and the chalk stripes; never more than two flashes.
 8. **Continuity of time:** route light progresses afternoon → dusk; Saturday morning neutral; ending days later warm; keep shirt yellow/cobalt and court colors consistent.
 
 ## 6. Prompt conventions
@@ -86,6 +86,6 @@ A sun-warmed, tactile portrait of a São Paulo neighborhood seen from a ten-year
 ## 8. Track & asset notes
 
 - **Primary:** painterly 2.5D plates + cutout/limited animation in Remotion (`make-short`/custom) or vox collage for route/court map inserts.
-- **Hero shots (4 max):** s04 chalk stripes macro, s09 shoes macro, s34 ball rolls to feet, s47 ending pass mid-play — AI image-to-video only after keyframe approval; log in `prompts.md` (create in package if not present) and cost cap check.
+- **Hero close-ups (code-drawn macro inserts only — D019, no AI image/video):** s04 chalk stripes macro, s09 shoes macro, s34 ball rolls to feet, s47 ending pass mid-play — approved under `art_standards.md` Quality Bar (≥8/10) before animation; log render time. Drawing system locked: **illustration-outlined-cartoon + riso-grain treatment (STYLE-LOCK-v2)**.
 - **Assets dirs:** `art/characters/nono/`, `art/styleframes/` (place approved look-dev here), `shots/`, `audio/`, `animatic/`, `deliverables/`.
 - **Voice/image provider:** ElevenLabs/Gemini declined; image workflow TBD (non-Gemini); no paid call without `budget_guard.py check`.

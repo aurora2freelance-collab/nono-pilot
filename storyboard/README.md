@@ -3,6 +3,24 @@
 **Status:** draft for G2/G3 review · 18 Dec 2026 · **$0** local build (no paid image/video/voice provider; no Gemini/ElevenLabs/FAL)  
 **Order of work:** NONO-native art direction (`art/style_bible.md`) — the **Saba style blueprint is NOT applied yet**. Review this storyboard + visual-element baseline first, then apply the blueprint in a deliberate next pass.
 
+## Rev 19 Dec — panels_v2 (53 shots)
+
+**Rev 19 Dec (D018/D019) 53-shot storyboard regeneration** — new outputs only; the old Rev 18 Dec 47-shot files (`panels/`, `annotated/`, `svg/`, `contact_sheet_1…4.jpg`, `storyboard.html`) are left untouched for reference.
+
+- Clean panels (1280×720 JPEG): [`panels_v2/s01.jpg` … `s53.jpg`](./panels_v2/)
+- Annotated panels (CAM / ACTION / PROP / SFX + cut marks): [`annotated_v2/s01_annot.jpg` … `s53_annot.jpg`](./annotated_v2/)
+- Editable SVGs: [`svg_v2/s01.svg` … `s53.svg`](./svg_v2/)
+- Contact sheets (12 per sheet, 5 sheets): [`contact_sheet_v2_1.jpg` … `contact_sheet_v2_5.jpg`](./)
+- Browsable 53-shot viewer: [`storyboard_v2.html`](./storyboard_v2.html)
+- New/split shots drawn fresh: s02 (kids' 'final do mundo', yellow flag + radio), s04 (barefoot sting), s07 (dream stadium flash #1), s27 (two friends wait; Nono crosses far BG), s34–s35 (cheaper pair offered / gently declined), s50 (father watches laces tied); s13 retconned to Sr. Paulo at the table with bills/saucer, low radio and toolbox.
+- Regenerate:
+  ```bash
+  cd projects/NONO/storyboard/tools
+  python3 gen_storyboard.py panels_v2   # 53 panels + SVGs + 5 contact_sheet_v2 sheets
+  python3 render_extras.py --v2          # 53 annotated_v2 panels
+  python3 build_docs_v2.py               # storyboard_v2.html + this note
+  ```
+
 ## What is here
 
 | Artifact | Location | Notes |
