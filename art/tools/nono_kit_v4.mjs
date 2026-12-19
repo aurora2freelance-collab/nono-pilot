@@ -157,7 +157,10 @@ export function head(c, view, { mouth = 'smile', s = 1, px, k, tilt = 0 } = {}) 
     // eyes: near big + catchlights; far smaller on 34
     const eL = { x: t ? -5.8 : -4.8, y: -1.2, rx: t ? 3.3 : 3.5, ry: t ? 4.3 : 4.5 };
     const eR = { x: t ? 3.6 : 4.8, y: -1.2, rx: t ? 2.6 : 3.5, ry: t ? 3.5 : 4.5 };
-    for (const [e, near] of [[eL, 1], [eR, 0]]) {
+    if (mouth === 'laugh') { // EYES SHUT: closed happy curves only (no whites/pupils)
+      g.push(`<path d="M${f(eL.x - eL.rx - 0.2)},${f(eL.y + 0.6)} Q${f(eL.x)},${f(eL.y + 3.4)} ${f(eL.x + eL.rx + 0.2)},${f(eL.y + 0.6)}" fill="none" stroke="${INK}" stroke-width="${f(px.f * 1.4)}" stroke-linecap="round"/>`);
+      g.push(`<path d="M${f(eR.x - eR.rx - 0.2)},${f(eR.y + 0.6)} Q${f(eR.x)},${f(eR.y + 3.4)} ${f(eR.x + eR.rx + 0.2)},${f(eR.y + 0.6)}" fill="none" stroke="${INK}" stroke-width="${f(px.f * 1.4)}" stroke-linecap="round"/>`);
+    } else for (const [e, near] of [[eL, 1], [eR, 0]]) {
       g.push(`<ellipse cx="${f(e.x)}" cy="${f(e.y)}" rx="${f(e.rx)}" ry="${f(e.ry)}" fill="#FFFFFF" stroke="${INK}" stroke-width="${f(px.f)}"/>`);
       g.push(`<path d="M${f(e.x - e.rx - 0.2)},${f(e.y - e.ry + 0.4)} Q${f(e.x)},${f(e.y - e.ry - 0.9)} ${f(e.x + e.rx + 0.2)},${f(e.y - e.ry + 0.5)}" fill="none" stroke="${INK}" stroke-width="${f(px.f * 1.35)}" stroke-linecap="round"/>`);
       g.push(`<circle cx="${f(e.x - 0.7)}" cy="${f(e.y + 1)}" r="${f(near ? 1.85 : 1.4)}" fill="${INK}"/>`);

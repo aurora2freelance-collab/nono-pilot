@@ -585,3 +585,93 @@ The Director was right: the shipped v6 PNG had the strip EMPTY. Root cause found
 - **Frame: NOT PASSED (6.58 < 8).**
 - **→ G3 admission criterion AMENDED (active):** G3 = blind-judged **animatic + styleframe-family** (sequence keyframes judged as a set in motion context), with static styleframes as supporting evidence. The single-static-frame ≥8 gate is retired on the 7-round evidence record.
 - Carry into G3: sheet v6 conditions (volume planes/foot reads/LAUGH label/margins/guide crosses) → fix in the rigging/animatic pass; frame residuals (rim/form, tree contact, lead room) → fold into the animatic pass notes.
+
+---
+
+## §20 G3 prep part 1 — sheet v7 + styleframe family (2d-artist, 20 Dec 2026)
+
+### Sheet v7 — §19 conditions ALL FIXED (files: `02_nono_character_sheet_v7.svg/.png`; builder `tools/build_sheet_v7.mjs`; lint 0 collisions across 56 text blocks)
+1. **Torso/pelvis volume planes** drawn on the construction under-drawing as translucent filled masses (chest 9u, belly, pelvis 9.5u, thigh/shin capsules) + spec caption — not text-only. QA: `_qa/v7_fix1_construction_volumes.png`.
+2. **Foot articulation** heel bulge + instep dip strokes added to front/back kit feet (side already profiled). QA: `_qa/v7_fix2_foot_articulation.png`.
+3. **LAUGH = eyes shut** — root cause: the kit drew eye whites/pupils for all mouths, laugh only added curves on top. Fixed: laugh draws closed happy curves only. QA: `_qa/v7_fix3_laugh_eyes_shut.png`.
+4. **Margins:** EXPRESSION heading 1004→980, palette swatches 1050→1040, CONSTRUCTION heading given air (moved above panel top). QA: `_qa/v7_fix4_right_margin.png`.
+5. **Stray guide crosses around action poses removed** — leg construction ticks now only in the construction panel (poseGuide flag); ARM creases remain at elbows (deliberate anatomy marks) — residual noted.
+6. All else kept; lint 0. QA: `_qa/v7_full_sheet.png` + `_qa/v7_fix5_action_poses_no_ticks.png`.
+Build-tooling note: `tools/build_sf01_v4.mjs` had a recurring slicing bug (stale marker + append-at-`</svg>`-minus-1) that corrupted sf01 repeatedly; hardened (robust cast-marker search + sanitize step) and verified rendering clean.
+
+### Styleframe family — STATUS: NOT COMPLETE THIS SESSION
+The 12 key-beat frames (`fam_A_s01` … `fam_G_s53`) require per-beat staging (table interiors, macro chalk shot, dream-flash stylization, decline close-up) beyond the kit cast — the session ran out of budget after the sheet v7 pass and the repeated sf01 file-recovery work. **No `styleframes/family/` files shipped; nothing fabricated.** Needs a fresh session with the sf01 file now stable as the base (kit cast + env + light rig all in place and rendering).
+
+### Self-scores (amended criterion basis)
+- Sheet v7: 8.2/10 self — §19 conditions all addressed; residuals: arm construction ticks remain at action elbows (deliberate), kit stiffness.
+- sf01 v6 base for the family: 8.4/10 self (carried from §18).
+- Family: not scored — not built.
+
+---
+
+## §21 G3 prep part 1b — styleframe family (2d-artist, 20 Dec 2026)
+
+### Files (12 frames, all 1920×1080, SVG source + resvg-js PNG)
+`styleframes/family/`: `fam_A_s01` `fam_A_s03` `fam_A_s05` `fam_A_s07` `fam_B_s13` `fam_B_s14` `fam_C_s21` `fam_D_s26` `fam_D_s30` `fam_E_s35` `fam_F_s45` `fam_G_s53` (.svg/.png each)
+Builder: `tools/build_family.mjs` (kit poses + sf01-lineage court env + new interior/stall/dream set pieces; light presets per W2). Renderer: `tools/render_family.cjs` (resvg-js local; re-run: `node tools/build_family.mjs && node tools/render_family.cjs`).
+
+### QA (viewed before reporting)
+- Contact sheet (3×4): `visual_elements/_qa/family_contact_sheet.jpg` — VIEWED after each of 4 rounds.
+- Per-frame fix crops: `_qa/fam_s05_macro_fix.png`, `_qa/fam_s13_father_table_fix.png`, `_qa/fam_s14_headpat_fix.png`, `_qa/fam_s21_tabletop_fix.png` — all VIEWED.
+- Round history: R1 kit-color bug (string kid names → black shirts; pose() didn't normalize like kit figure()) → R2 framing fixes (s05 macro scale/hand, s13 table draw-order + stool, s21 restaged to the s21 panel's hands-tabletop + father nod, s35 counter-face occlusion order, s07 crowd/hoarding) → R3 structural seated-figure fix (seated `ts` shift now applied to shorts+torso+arms+head together — father's hips no longer detach) → final re-render + sheet.
+
+### Per-frame staging notes (one line each)
+1. **fam_A_s01** — sf01-lineage wide bairro golden-hour: goal+Zé left, 3 kids small mid-court with ball, radio on the wall sill (radio thread begins, no captions), sun upper-right, all shadows raking down-left.
+2. **fam_A_s03** — low close on the call: Duda+Kiko both arms up, LAUGH eyes-shut, calling Nono over; Nono barefoot quick with kicked dust puffs and motion arc; ball at his feet.
+3. **fam_A_s05** — HERO MACRO: two chalk-stripe feet at ×19 kit scale, left foot finished (2 stripes), right foot heel-lifted mid-stroke with chalk in mitt + dust burst, steadying mitt under the sole, spare chalk lying between feet; shorts mass connects both legs from the top edge.
+4. **fam_A_s07** — DREAM FLASH #1: court becomes stadium — tiered grandstand of neighbor-silhouette heads, side stands, yellow cloth flags on masts, fieldlights, warm glow wash; Nono small center in the glow with ball; clearly stylized, single beat.
+5. **fam_B_s13** — home interior: Sr. Paulo seated behind the table, hunched, hands in lap, sad-quiet; bills under saucer, small coins, low radio with arcs, clock, shelf, door + toolbox; night window blue-violet; Nono at the table end miming his plan (palm out), sack at his feet; single warm bulb pool, violet room edges.
+6. **fam_B_s14** — father mends: sack on a crate in front of him, needle + chalk-white thread loop + stitch marks + mended patch; his sleeve reaches across to the mitt resting on Nono's head; Nono small, looking down, gentle.
+7. **fam_C_s21** — tabletop close (per s21 panel): bulb glow over a slanted wood table; household stack on bills (left), shoe tin with coins + small stack (right); Nono's head peeks over the left edge, his mitt drops a coin onto the tin stack with dashes; father's head nods over the right edge toward the tin, his big spread mitt resting by the bills; quiet radio on a shelf.
+8. **fam_D_s26** — friends play without Nono: Duda+Kiko slumped mid-court (heads down, arms hanging), Zé dejected in the goal, gate on the right wall; the empty spot held as a dashed chalk circle + open negative space; ball rolled between them with trail.
+9. **fam_D_s30** — long-hold loneliness: blue-violet dusk takes the court, lit windows in the wall, Nono small and still beside the goal, ball rolling away center-court with fading trail, long shadows, heavy violet vignette.
+10. **fam_E_s35** — the decline at the stall: daylight tarp + wooden board + counter; cheap canvas pair with tag on the counter vs the worn leather pair cradled at Nono's chest (his mitts gripping); head turned toward the cheap pair with a gentle head-shake tilt; tag on the cloth where the held pair came from; honest daylight, no drama light.
+11. **fam_F_s45** — cleanup game: 4 kids in a loose line passing cans hand-to-hand (chalk arcs + cans mid-pass), laughing mouths on Duda/Kiko; sack far left, crate+bottles far right; peach-amber dusk, sun low RIGHT, long shadows raking LEFT, lit windows.
+12. **fam_G_s53** — rhythm found: ordinary soft daylight, higher sun; Nono mid-stride receiving the ball at his instep with dashes + motion arcs, dust; Duda lunging as defender, Kiko running in; faint radio-swell arcs top-left; cut-mid-play feel, no final chord.
+
+### Self-assessment vs the amended G3 criterion (family coherence with sheet v7, appeal, staging, light consistency across W2)
+- **Family coherence 8/10** — one cast (kit KIDS for Nono/Duda/Kiko/Zé; sheet-v7 construction everywhere; cobalt/yellow on Nono only), one court geography across A/D/F/G, one interior for B/C, one stall for E; W2 sun vectors obeyed per sequence (A golden up-right low; B/C practical bulb; D sinking→dusk; E honest daylight; F sun low-right → shadows left; G higher softer). A new adult token (PAULO: warm brown skin, worn olive work shirt, dark curls with grey hi-light) is INFERRED — the locked `03_friends_adults` sheet has no Paulo build in the kit's construction system; flagged for style-keeper/artistic-director.
+- **Appeal 7.5/10** — strongest: s30 dusk mood, s07 dream flash, s45 line rhythm, s21 tabletop; weakest: s05 macro composition (reads partly abstract at small scale), s13 middle emptiness.
+- **Staging 8/10** — every frame has one clear read; empty court + tin nod + head-shake beats are held; no text in any frame; no fg blur obstruction shapes (dust only).
+- **Light consistency 8/10** — contact ellipse + raking cast per figure, ball offset shadow when airborne, tree/goal contact shadows carried from sf01, interiors practical-pool only; s35's dappled counter patches are the softest case.
+- **Overall self: ~7.8/10** as a family set (up from the single-frame 6.6 blind ceiling — the family reads as a coherent episode arc, which is what the amended gate judges).
+
+### Honest weaknesses
+1. **s05 macro** is the weak frame: the shorts-mass slab can read as furniture at small scale; the steadying mitt is under-defined; stripe brightness on the finished foot is low-contrast.
+2. **Father figure** is a new construction (kit-proportioned adult with seated `ts` shift); the seated thigh/knee read is simplified and his reach-to-head sleeve is a stylized tube, not a kit-jointed arm — visible in s14.
+3. **s21** keeps both heads half-cropped at frame edges; the nod read depends on the tilt, which is subtle at 1080p.
+4. **s07 crowd** heads are procedural dots (no individual faces by design — "no real faces"), but density is uniform; a judge may want more cluster variation.
+5. **Kit stiffness** carries over from §18–§20 (symmetric arcs; poses ±10% asymmetry would help, esp. s45's four near-identical stances).
+6. All scores SELF-scores; the family now needs the blind pair judge per the amended criterion.
+7. resvg-js was installed fresh into `/tmp/opencode/famrender` (npm, local only, no paid calls) — the documented npx path from §3 had no local module installed.
+
+### What the blind judge should check
+1. **Coherence:** are these 12 ONE episode — same cast, same court, same boy (compare s03 vs s45 vs s53 Nono; s01 vs s26 vs s30 court)?
+2. **Sheet-v7 fidelity:** proportions/heads/stripes/brows vs the locked sheet; Zé's cap, Kiko fringe, Duda puff at all scales.
+3. **W2 light:** shadow direction/length per frame vs the sun-vector table (esp. s45 shadows LEFT vs s01 shadows down-LEFT; s30 violet lengthening).
+4. **Emotion without dialogue:** s26/s30 (loss), s13/s14/s21 (family), s35 (the choice) read from staging alone?
+5. **Dream-flash restraint:** s07 stylized-but-grounded, no magical leakage into other frames.
+6. **s05 macro** legibility as the motif anchor.
+
+Constraints honored: `external_tools/`, `storyboard/tools/*`, baseline jpg, `animatic/`, sheets v2–v7, sf01 v2 and §1–§20 untouched; only new files under `styleframes/family/`, `tools/build_family.mjs`, `tools/render_family.cjs`, `_qa/` QA images, and this §21 appended. Local tooling only, no paid calls.
+
+---
+
+## §22 Blind set-judge ROUND 10 (20 Dec 2026) — G3 gate vehicle (family + animatic, amended criterion)
+
+Judge 1: Family **7.1** · Animatic **7.6** · Judge 2: Family **7.1** · Animatic **8.0**
+**BOTH: "G3 READINESS: YES — conditional."** Animatic slates 9.0 both; dream-flash restraint 8.5/7.5 (exactly one stylization); wordless beats land (7.5/8.0); aftermath block earns loneliness with sub-beats.
+
+**Convergent conditions before G4 (consolidated work order):**
+1. **Shoe-pair design separation + motif payoff (both judges — the plot item):** held pair vs cheap pair near-identical brown; differentiate by silhouette+color (worn dark leather/studs vs lighter canvas); chalk-stripe motif must resolve onto the worn pair in the ending; fix bare-feet-vs-shoes ambiguity in later frames (brown feet read as shoes).
+2. **Keeper cap missing in every family frame** (both) — apply the sheet item at mid-shot scale; **father ≈ shopkeeper duplication** (J1) — one distinguishing trait (hair/build/palette).
+3. **s05 chalk-macro redraw** (both: 5.0/6.0 — legs read as boots/bandages) — readable angle + exaggerated drawn stroke; it anchors the whole motif.
+4. **Route/Saturday composition repetition** (J1: s26→s30 three near-identical lone-Nono frames) — recut ~3 to different scale/camera; **light attachment** (J2): interiors bulb-lights characters, consistent exterior shadow direction/length per block; Nono scale drift across sequences.
+5. Animatic mechanics: tighten final freeze hold to ~2–3s; s02/s03 near-identical back-to-back; s47 collage = the single allowed stylization or pull back.
+
+**G3 sign packet → Human Director** (set scores + conditions + open decisions: voice/score plan, C2 festival budget).
