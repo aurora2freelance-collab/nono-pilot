@@ -352,3 +352,24 @@ Large readable figures (~420px standing, ~380px action, ~130px expression heads 
 6. Still self-scored — blind pair required per §3.4; construction-at-close-up is the item most likely to hold the score under 8 blind.
 
 Files: `02_nono_character_sheet_v3.svg/png` (new), `sf01_court_golden_v2.svg/png` (updated in place + re-rendered via documented resvg-js command). Baseline jpg, old model sheet v2, `external_tools/`, `storyboard/tools/*` untouched.
+
+---
+
+## §13 Blind judge ROUND 6 (19 Dec 2026) — reference-driven redraw (v3) vs baseline + character sheet v3
+
+### Frame (mapping: J1 A=new 6.20 / B=baseline 5.20; J2 A=new 6.70→7.00 / B=baseline 5.05)
+| | new v3 | baseline |
+|---|---:|---:|
+| Judge 1 | 6.20 | 5.20 |
+| Judge 2 | 7.00 | 5.05 |
+| **Avg** | **6.60** | 5.13 |
+
+**New best blind score (progression 6.48 → 6.45 → 6.48 → 6.60, +0.75 in judge 2), still below the ≥8 G3 gate.** Both judges: new beats baseline (readable hero, look/shadow improvements). Judge 1 residual: noodle limbs/keeper stick-arms, incoherent directional shadows (J2 praised raking shadows — split), goal jammed left/sparse net, stiff laundry, empty top third, noise dots. Judge 2 residual: hero too small/"chibi" (or figure scale), dead-space imbalance, motion read depends on arc cue.
+
+### Character sheet v3 (standalone judge): **4.9/10 — NOT production-ready**
+- **Keepers:** distinct identity (cloud curls, bare feet + twin chalk stripes, blue shirt mustard trim + hip patch, football); **expression strip has real range** (NEUTRAL/GRIN/EFFORT/LAUGH/SAD-QUIET read by shape, consistent head); strong editorial hierarchy.
+- **Fatal defects:** turnaround isn't a turnaround — "3/4 LEFT"/"SIDE" repeat the symmetric front torso/shorts, SIDE head shows both eyes, both arms hang symmetrically; legs fuse to single column; construction mannequin near-invisible, ~5 heads vs 4.3 spec; model brows lost under hair + no eye catchlights (contradicts the subtitle and the expression strip); hands drawn as thumb-blobs not the mitten+thumb panel; KNEE-TRAP standing leg collapses to a ~10px stick while foot full-size; action figures ~10% smaller with no scale note.
+- **Layout:** SAD-QUIET head clipped at right canvas edge + frame rule through it, caption cut ("gaze lo…"); "(NO SHOES)EXPRESSION STRIP" headers collide; "open palm" overprinted; "foot side/top" labels collide; palette hexes truncated; proportions table mostly empty.
+
+### Synthesis
+Reference-driven redesign raised appeal & expression (keepers) and nudged the frame average to a new high (6.60). The binding ceiling is now clearly **true volumetric turnaround + limb construction in hand-coded SVG** — the sheet's "views" are fake rotations; nobody can model-build from them. Options for next round: (a) derive the turnaround from a **real 3D proxy** (Three.js/Blender low-poly mannequin → consistent front/3-4/side/back renders → trace/refine as vector), (b) hand-draw the missing three views properly as separate art, (c) accept the expression strip + identity as locked and treat the turnaround as a targeted 2D drawing task. Gate G3 remains BLOCKED until frame ≥8 blind and sheet passes production use.
