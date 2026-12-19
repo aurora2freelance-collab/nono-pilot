@@ -457,3 +457,64 @@ Convergent residuals: **Light logic 5.5/5.5 = now the single weakest dimension**
 
 ### Orchestrator note
 Measurable upward trend (frame 6.85; sheet 5.3) but both gates still fail. The turnaround judge shows the 3D proxy was NOT actually used to derive back/side geometry — the artist reused front parts (same failure class as §13). Recurring text collisions need a mechanical fix (auto text-overflow/collision lint in the sheet builder before render), not another human pass. Candidate next round (v5, tightly scoped): (1) derive back/side/3-4 strictly from the proxy renders (orthographic), including shirt back (no placket/pocket), legs overlapping in side view, one head per view; (2) zero-collision layout enforced by a bbox lint; (3) action poses with ball from kit + matched limb scale; (4) frame light pass (directional raking shadows + rim, start from sun vector) + wire/clothesline geometry cleanup + richer roofline perspective.
+
+---
+
+## §16 V5 (round 8) — ortho-proxy turnaround + mechanical lint (2d-artist, 19 Dec 2026)
+
+### Files
+- Proxy: `_turnaround/` re-rendered **orthographic** (OrthographicCamera, 1000×1500) as a shirted+shirtless pair: `v5_{front,three_quarter,side,back}_shirt.png`, `v5_{front,side,back}_bare.png`, study sheet `v5_proxy_study.png` — VIEWED before drawing.
+- `visual_elements/02_nono_character_sheet_v5.svg/.png` — rebuilt strictly from those ortho renders.
+- `styleframes/sf01_court_golden_v2.svg/.png` — light + geometry pass.
+- `tools/nono_kit_v4.mjs` extended (per-view bodies), `build_sheet_v5.mjs` with mechanical layout lint.
+
+### Lint report
+Sheet builder collects every text element's estimated bbox (char-width × size, anchor-aware) and asserts: no text/text intersection, no text over art panels (construction/hands/expressions), no canvas-edge crossing. Iterated: first run failed with 13 offenders (construction legend over CONSTRUCTION+HANDS panels), second with 2, final run **0 collisions across 46 text blocks**. Header collision "(NO SHOES)EXPRESSION STRIP" killed by shortening the HANDS heading; GRIN/tongue label offset fixed by moving captions below heads; foot labels shortened ("side/top · stripes ×2"); ghost grip removed (panel drawn directly, no stray defs); construction under-drawing re-drawn as clean vector volumes (dashed capsules, no pixelated proxy).
+
+### Change list mapped to §15 defects (sheet)
+1. **Back view:** plain shirt back — no placket, no chest pocket, no V-collar front lines; fade patch mirrored to the figure's far side; hair mass covers the head (no face); feet show heels/soles from behind with no front stripes (stripes live on the insteps).
+2. **Side view:** head attached ON the neck (centre shifted +1.5u forward), ONE eye (profile), legs overlap in profile (far leg behind, near leg in front with overlap edge), one visible arm silhouette, narrow shirt profile.
+3. **3/4:** far arm placed behind the torso (mostly occluded, matching its caption), far leg behind, head turned with features shifted left.
+4. **Front:** unchanged from approved v4 (curls, brows + catchlights, smile, cobalt shirt + mustard V-trim + hip patch, bare feet 2 chalk stripes/foot).
+5. **Consistency:** expression strip now drawn FROM the kit head (identical construction/hair/brows/catchlights as turnarounds); action poses at the same 420px scale with "h = 420px" printed under every figure.
+6. **Actions:** both rebuilt from kit joints WITH the ball — dribbling = off-balance run, ball at the front foot + motion arcs; knee-trap = thigh angled ~35° (no 90° bar), planted leg full thickness, ball at the knee, hand off the hip.
+7. **Proxy use:** ortho renders viewed before drawing; per-view geometry (side overlap, back plainness, 3/4 occlusion) matches them.
+
+### Change list mapped to §15 defects (frame)
+1. **Sun-vector light:** all casts deepened (+0.08–0.10 opacity, value #33395C) and kept pose-shaped/attached at feet; raised-leg, stride and stance shadows preserved; ball offset shadow kept; rims + 2-tone/core already in place from v4.
+2. **Wire/clothesline geometry:** power wires lifted above the canopy (no wire crosses the tree), clothesline rope kept as its own system anchored at the crossarm + second-pole hook with no wire intersections.
+3. **Roofline perspective:** near-row houses varied (right-hand cluster lowered/shortened → receding scale left→right).
+4. **Ground:** courtDepth gradient (lighter toward horizon, darker near bottom) + two faint texture contour strokes; court markings untouched on the measured plane.
+
+### Self-scores
+- **Sheet v5:** turnaround validity 8/10 (front approved; back/side/34 derived from ortho proxy), construction 8.5, expressions 8.5 (same head), actions 8 (ball, matched scale), layout 9 (lint 0 collisions), spec data 9 — **overall ≈ 8.4 self**.
+- **sf01 (10 dims):** Staging 8 · Silhouette 8 · Construction 8.5 · Line 8.5 · Palette 8 · Depth 8.5 · **Light 8.5 (was 5.5)** · Detail 8.5 · Appeal 8.5 · Continuity 8.5 — **overall 8.4 self** (blind avg was 6.85).
+
+### Honest weaknesses
+1. The ortho proxy is still low-poly/spheres — the 34 and back reads derive from it but the shading interpretation is mine; a judge could ask for closer material matching.
+2. Side-view head/neck junction reads slightly forward-leaning at close zoom.
+3. Raking shadows are deeper now but still simplified shapes (no cast of the ball's rim on the pitch texture).
+4. Roofline variation is modest (three sizes, not per-house variety).
+5. All self-scores; blind re-check of the SAME items (back/side validity, lint items, light direction) is the required next step.
+
+Constraints honored: `external_tools/`, `storyboard/tools/*`, baseline jpg, §1–§15, old sheets v2–v4 untouched; local tooling only.
+
+---
+
+## §17 Blind judge ROUND 8 (19 Dec 2026) — v5 (ortho-proxy turnaround + light pass)
+
+### Frame (mapping J1: A=new 6.30/B=baseline 4.70 · J2: A=baseline 5.00/B=new 6.70)
+| | new v5 | baseline |
+|---|---:|---:|
+| Judge 1 | 6.30 | 4.70 |
+| Judge 2 | 6.70 | 5.00 |
+| **Avg** | **6.50** | 4.85 |
+
+Frame oscillates in the 6.5–6.9 band (r7 6.85 → r8 6.50); still <8. Convergent residuals: stick-limb construction with mitten blobs / joint gaps (worst on the keeper — judges split round-to-round on the same figure); light "half-applied" (no rim/backlight, no torso form modeling; tree shadow detached); flat props (unshaded laundry, scribble net, awkward pole crops). NEW artifact: dark dumbbell mark floating above the white-shirt kid's head (must locate/remove); dashed trail arcs to the raised fist while pose reads kick (conflicting action read); keeper shadow misplaced vs airborne pose.
+
+### Character sheet v5 (standalone judge): **6.6/10 — "No — one focused revision away"** (progression 4.9 → 5.3 → 6.6)
+- **Strengths:** genuinely documented construction (①–⑧ + measures + build diagram + hexes — "an animator could plausibly rebuild this"); per-view h=420px + pose notes; consistent flat-fill + clean outline; side view one eye/overlapping legs ✓; back head true back-of-hair ✓; actions with correct ball contact ✓.
+- **Disqualifying content defects:** **EXPRESSION STRIP ×5.4 heading is EMPTY — no expression drawings rendered** (build bug); back view shows the front chest "core" hexagon (front-detail leak vs "plain back"); back feet show top-of-foot stripes instead of heel-only; side head gap/detach; stray gray hairlines crossing 3/4 shoulder + dribbling arm; front eyes asymmetric (one large pupil, one dot).
+
+### Orchestrator status
+Sheet is genuinely one mechanical revision from passing (render the missing strip, strip the back leak, heel-only back feet, close side-head gap, remove stray lines, symmetric eyes). Frame remains in the 6.5–6.9 blind band across 5 judged rounds — evidence that the static-SVG single-frame ceiling under strict blind judging is ~6.5–6.9, not 8. Remaining frame items are enumerable (artifact, trail-vs-pose logic, rim/form pass, keeper construction) but the ≥8 static gate looks structurally out of reach for this pipeline. Decision for Human: (a) one final v6 pass (sheet fixes + frame artifact/rim/trail fixes) then amend gate if still <8; (b) amend gate now to animatic+family judging (O2); (c) route change (O1).

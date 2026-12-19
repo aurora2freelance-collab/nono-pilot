@@ -211,7 +211,8 @@ export function figure({ view = 'front', pose = 'stand', kid = 'nono', h = 300, 
     o.push(arm({ sh: pt('shR'), el: pt('elR'), wr: pt('wrR'), handA: A('handAR'), s, px, k, hand: 'open' }));
   }
   o.push(S([[-3.4,-77.4],[3.4,-77.4],[3.1,-72.6],[-3.1,-72.6]], k.skin, px.o));
-  o.push(head(J.headC, view, { mouth: J.mouth, s, px, k, tilt: J.tilt }));
+  const hc = view === 'side' ? [1.5, J.headC[1]] : J.headC;
+  o.push(head(hc, view, { mouth: J.mouth, s, px, k, tilt: J.tilt }));
   o.push('</g></g>');
   return o.join('\n');
 }
