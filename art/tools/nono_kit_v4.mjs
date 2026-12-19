@@ -26,7 +26,7 @@ export const KIDS = {
 
 // ---------- prims (px-normalized strokes: caller passes px per tier) ----------
 const S = (pts, fill, px, extra = '') => `<path d="${poly(pts)}" fill="${fill}" stroke="${INK}" stroke-width="${f(px)}" stroke-linejoin="round" ${extra}/>`;
-const SO = (pts, px, col = INK, extra = '') => `<path d="${open(pts)}" fill="none" stroke="${col}" stroke-width="${f(px)}" stroke-linecap="round" ${extra}/>`;
+const SO = (pts, px, col = INK, op = null) => `<path d="${open(pts)}" fill="none" stroke="${col}" stroke-width="${f(px)}" stroke-linecap="round"${op !== null ? ` opacity="${op}"` : ''}/>`;
 const tubeS = (pts, fill, px) => `<path d="${tube(pts)}" fill="${fill}" stroke="${INK}" stroke-width="${f(px)}" stroke-linejoin="round"/>`;
 const crease = (a, b, px, col = INK, op = 0.55) => `<path d="M${f(a[0])} ${f(a[1])} Q${f((a[0]+b[0])/2 + (b[1]-a[1])*0.08)} ${f((a[1]+b[1])/2 - (b[0]-a[0])*0.08)} ${f(b[0])} ${f(b[1])}" fill="none" stroke="${col}" stroke-width="${f(px)}" stroke-linecap="round" opacity="${op}"/>`;
 const ln = (a, b, px, col = INK, op = 1) => `<path d="M${f(a[0])} ${f(a[1])} L${f(b[0])} ${f(b[1])}" fill="none" stroke="${col}" stroke-width="${f(px)}" stroke-linecap="round" opacity="${op}"/>`;
@@ -39,14 +39,17 @@ export function leg({ hip, knee, ank, footA = 0, s = 1, px, stripes = false, foo
   const shin = [[knee[0], knee[1], 5.3], [(knee[0]+ank[0])/2, (knee[1]+ank[1])/2, 4.7], [ank[0], ank[1], 4.1]];
   o.push(tubeS(shin, skin, px.o));
   o.push(tubeS(thigh, skin, px.o));
-  o.push(crease([knee[0] - 1.6*s, knee[1] + 0.6*s], [knee[0] + 1.8*s, knee[1] + 0.2*s], px.d));
-  o.push(crease([ank[0] - 1.3*s, ank[1] - 0.9*s], [ank[0] + 1.4*s, ank[1] - 1.1*s], px.d, INK, 0.4));
+  const kd = norm(sub(ank, hip)), kn1 = perp(kd);
+  o.push(crease([knee[0] - kn1[0]*2.2*s, knee[1] - kn1[1]*2.2*s], [knee[0] + kn1[0]*2.2*s, knee[1] + kn1[1]*2.2*s], px.d));
   // bare foot: heel/instep/sole + toes + 2 chalk stripes on the instep
   const fa = footA * Math.PI / 180, ca = Math.cos(fa), sa = Math.sin(fa);
   const fp = (x, y) => [ank[0] + x * ca - y * sa, ank[1] + x * sa + y * ca];
   if (foot === 'none') return o.join('\n');
-  if (foot === 'front' || foot === 'back') {
-    const dir = foot === 'front' ? 1 : -1;
+  if (foot === 'back') { // heels/soles from behind: no instep stripes
+    o.push(S([fp(-2.4,-8), fp(-7.5,-7.8), fp(-10.8,-5.6), fp(-10.4,-2.4), fp(-6,-0.6), fp(-1.4,-0.4), fp(1.6,-0.3), fp(2.2,-3), fp(1.6,-7.6)], skin, px.o));
+    o.push(SO([fp(-9.6,-1.6), fp(-1.4,-1.8)], px.d, INK, 0.4)); // sole hint
+  } else if (foot === 'front') {
+    const dir = 1;
     o.push(S([fp(dir*-2.2,-8.2), fp(dir*-9.4,-7.6), fp(dir*-12.6,-5.2), fp(dir*-12.2,-2.4), fp(dir*-8.6,-0.9), fp(dir*-3.4,-0.2), fp(dir*1.2,-0.1), fp(dir*2.6,-0.4), fp(dir*2.1,-3.4), fp(dir*1.2,-7.9)], skin, px.o));
     o.push(SO([fp(dir*-10.6,-3.4), fp(dir*-8.2,-2.4)], px.d));
     if (stripes) { o.push(ln(fp(dir*-7.6,-6.4), fp(dir*-8,-2.6), px.f, PAL.chalk)); o.push(ln(fp(dir*-4.9,-6.9), fp(dir*-5.2,-2.9), px.f, PAL.chalk)); }
@@ -68,6 +71,7 @@ export function arm({ sh, el, wr, handA = 0, s = 1, px, k, hand = 'open' }) {
   // short sleeve over the upper arm
   const d1 = norm(sub(el, sh));
   o.push(tubeS([[sh[0] - d1[1]*0.2, sh[1] + d1[0]*0.2, 7.6], [(sh[0]+el[0])/2, (sh[1]+el[1])/2, 7.2], [add(el, mul(d1, -1))[0], add(el, mul(d1, -1))[1], 6.6]], k.shirt, px.o));
+  o.push(SO([[sh[0] - d1[1]*1.2, sh[1] + d1[0]*1.2], [add(el, mul(d1, -1.4))[0] - d1[1]*6.2, add(el, mul(d1, -1.4))[1] + d1[0]*6.2]], px.o, k.shirt));
   o.push(crease([el[0] - 1.2*s, el[1] - 1.2*s], [el[0] + 1.6*s, el[1] + 0.4*s], px.d));
   // mitten hand + thumb + 2 finger splits
   const ha = handA * Math.PI / 180, ca = Math.cos(ha), sa = Math.sin(ha);
@@ -87,12 +91,16 @@ export function torso(view, s, px, k, lean = 0) {
   const o = [];
   const pts = [[-14.5*w, -73], [-8*w, -76.2], [0, -76.8], [8*w, -76.2], [14.5*w, -73], [17.4*w, -70.8], [18.6*w, -66.5], [17.2*w, -63], [13.8*w, -63.4], [15.2*w, -56.2], [8*w, -53.6], [0, -53.2], [-8*w, -53.6], [-15.2*w, -56.2], [-13.8*w, -63.4], [-17.2*w, -63], [-18.6*w, -66.5], [-17.4*w, -70.8]];
   o.push(S(pts, k.shirt, px.o));
-  o.push(S([[-14.5, -56], [-7, -58.4], [-2, -58.4], [-2, -55.6], [-9, -55.3], [-14.2, -56]].map(p => [p[0]*w, p[1]]), k.shirtShade, px.o, 'opacity="0.9"'));
-  o.push(S([[-3.5, -71.5], [0, -72.8], [3.5, -71.5], [3.9, -60], [0, -59.2], [-3.9, -59.6]].map(p => [p[0]*w, p[1]]), k.core, px.o, 'opacity="0.75"'));
-  o.push(SO([[-14.2, -56], [0, -52.6], [14.5*w, -56.5]].map(p => [p[0]*w, p[1]]), px.f, k.trim));
-  o.push(SO([[-3.2, -72.6], [0, -70.6], [3.2, -72.4]].map(p => [p[0]*w, p[1]]), px.f, k.trim));
-  if (view !== 'back') o.push(S([[-6.5, -68], [-2, -66.5], [-3, -61.5], [-6.5, -60.8], [-8, -64.5]].map(p => [p[0]*w, p[1]]), k.patchC, px.o, 'opacity="0.6"'));
-  else o.push(S([[-6.8, -68.4], [-3, -66.8], [-4, -61.8], [-7.4, -61], [-9, -65]].map(p => [p[0]*w, p[1]]), k.patchC, px.o, 'opacity="0.55"'));
+  if (view === 'back') { // PLAIN back: no placket/V/pocket/core; patch mirrored to the far side
+    o.push(S([[6.5, -68], [2, -66.5], [3, -61.5], [6.5, -60.8], [8, -64.5]].map(p => [p[0]*w, p[1]]), k.patchC, px.o, 'opacity="0.55"'));
+  } else {
+    o.push(S([[-14.5, -56], [-7, -58.4], [-2, -58.4], [-2, -55.6], [-9, -55.3], [-14.2, -56]].map(p => [p[0]*w, p[1]]), k.shirtShade, px.o, 'opacity="0.9"'));
+    o.push(S([[-3.5, -71.5], [0, -72.8], [3.5, -71.5], [3.9, -60], [0, -59.2], [-3.9, -59.6]].map(p => [p[0]*w, p[1]]), k.core, px.o, 'opacity="0.75"'));
+    o.push(S([[-3.9, -71], [3.5, -71.6], [4.3, -61], [3.6, -60.4]].map(p => [p[0]*w, p[1]]), '#4B77C9', px.o, 'opacity="0.55"')); // sunlit-side tone
+    o.push(SO([[-14.2, -56], [0, -52.6], [14.5*w, -56.5]].map(p => [p[0]*w, p[1]]), px.f, k.trim));
+    o.push(SO([[-3.2, -72.6], [0, -70.6], [3.2, -72.4]].map(p => [p[0]*w, p[1]]), px.f, k.trim));
+    o.push(S([[-6.5, -68], [-2, -66.5], [-3, -61.5], [-6.5, -60.8], [-8, -64.5]].map(p => [p[0]*w, p[1]]), k.patchC, px.o, 'opacity="0.6"'));
+  }
   return o.join('\n');
 }
 

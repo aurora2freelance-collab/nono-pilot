@@ -65,7 +65,6 @@ B += `<g stroke="#2A211A" stroke-width="2" stroke-linejoin="round" fill="#9C5B3C
 <text x="828" y="958" font-size="11.5" fill="#4A3A2E" text-anchor="middle">top · stripes ×2</text>`
 // Row B: expressions from the KIT head (same construction as turnaround)
 B += T(1004, 668, 'EXPRESSION STRIP ×5.4 (kit head, same construction)', { size: 15, weight: '700', col: '#B85C38', anchor: 'start' })
-const K = (typeof (await import('./nono_kit_v4.mjs')).KIDS) ? null : null
 
 // Row C: proportions + palette (start-anchored, registered)
 const rowC = []
