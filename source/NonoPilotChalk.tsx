@@ -7,18 +7,38 @@ import {
   staticFile,
   useCurrentFrame,
 } from 'remotion';
-import { CAPTIONS_PT } from './captions.pt';
+import { CAPTIONS_PT, type CaptionCue } from './captions.pt';
+import { Captions, type VoLine } from '../../lib/shorts';
+import { FONT_BODY, FONT_SERIF } from '../../fonts';
 
 // =============================================================================
 // COMPOSITION CONFIG — NONO local pipeline pilot (Remotion TSX + local Piper TTS)
 // =============================================================================
 export const compositionConfig = {
   id: 'NonoPilotChalk',
-  durationInSeconds: 8,
+  durationInSeconds: 6.7,
   fps: 30,
   width: 1920,
   height: 1080,
 };
+
+// Cue-level estimated captions → per-line VoLine windows (kit `timeWords` estimates
+// words inside each line; swap for forced alignment in step 4).
+const CAPTION_LINES: VoLine[] = ((): VoLine[] => {
+  const cues: CaptionCue[] = CAPTIONS_PT;
+  return cues.flatMap((cue) => {
+    const weights = cue.lines.map((s) => Math.max(1, s.length));
+    const total = weights.reduce((a, b) => a + b, 0);
+    const span = cue.end - cue.start;
+    let t = cue.start;
+    return cue.lines.map((text, i) => {
+      const d = (weights[i] / total) * span;
+      const line: VoLine = { text, start: t, end: t + d };
+      t += d;
+      return line;
+    });
+  });
+})();
 
 // =============================================================================
 // STYLE CONSTANTS — NONO warm paper/terracotta/chalk palette
@@ -55,29 +75,32 @@ const rnd = (i: number) => {
 // =============================================================================
 // SCENE
 // =============================================================================
-const NonoPilotChalk: React.FC = () => {
+const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> = ({
+  watermark = false,
+  previsGuides = false,
+}) => {
   const frame = useCurrentFrame();
-  const timeSec = frame / 30;
-  const activeCue = CAPTIONS_PT.find((c) => timeSec >= c.start && timeSec <= c.end);
 
   // camera: slow push-in + tiny drift (monotonic ranges)
-  const camScale = interpolate(frame, [0, 240], [1, 1.045], { ...clamp, easing: easeInOut });
-  const camX = interpolate(frame, [0, 240], [0, -18], clamp);
+  const camScale = interpolate(frame, [0, 201], [1, 1.045], { ...clamp, easing: easeInOut });
+  const camX = interpolate(frame, [0, 201], [0, -18], clamp);
 
   // sun/haze
-  const sunGlow = interpolate(frame, [0, 60, 240], [0.55, 0.82, 0.68], clamp);
-  const sunY = interpolate(frame, [0, 240], [360, 350], clamp);
+  const sunGlow = interpolate(frame, [0, 60, 201], [0.55, 0.82, 0.68], clamp);
+  const sunY = interpolate(frame, [0, 201], [360, 350], clamp);
 
-  // Nono slide-in from left to centre
+  // Nono slide-in from left to centre, then a planted idle:
+  // walk amp decays to 0 (no scissoring feet at rest), bob dies out, weight squash on landing.
   const nonoX = interpolate(frame, [0, 42], [-260, 700], { ...clamp, easing: easeOut });
-  const runBob = Math.sin(frame / 3.8) * (frame < 42 ? 10 : 2.5);
-  const legSwing = Math.sin(frame / 3.2) * (frame < 42 ? 24 : 7);
-  const armSwing = Math.sin(frame / 3.2 + Math.PI) * (frame < 42 ? 20 : 5);
-  const settle = interpolate(frame, [42, 72], [1, 0], clamp);
+  const walkAmp = interpolate(frame, [42, 72], [1, 0], clamp);
+  const legSwing = Math.sin(frame / 3.2) * 24 * walkAmp;
+  const armSwing = Math.sin(frame / 3.2 + Math.PI) * 20 * walkAmp;
+  const runBob = Math.sin(frame / 3.8) * 10 * interpolate(frame, [42, 58], [1, 0], clamp);
+  const settleY = interpolate(frame, [42, 58, 72], [0, 14, 0], { ...clamp, easing: easeOut });
 
-  // ball rolls in from right to near Nono
+  // ball rolls in from right to near Nono — spin stops with the roll (no spinning-in-place)
   const ballX = interpolate(frame, [0, 56], [1600, 1215], { ...clamp, easing: easeOut });
-  const ballSpin = interpolate(frame, [0, 240], [0, 560], clamp);
+  const ballSpin = interpolate(frame, [0, 92], [0, 560], { ...clamp, easing: easeOut });
   const ballBounce = Math.abs(Math.sin(frame / 4.2)) * 26 * interpolate(frame, [0, 50, 120], [1, 0.6, 0], clamp);
 
   // chalk drawing: 4 stripes appear on Nono's feet (from frame ~78 to ~150)
@@ -93,7 +116,7 @@ const NonoPilotChalk: React.FC = () => {
   const footerOp = interpolate(frame, [18, 40], [0, 1], clamp);
   const guidelineOp = interpolate(frame, [30, 56, 150, 190], [0, 0.85, 0.85, 0.25], clamp);
 
-  const warmBand = interpolate(frame, [0, 240], [0, 1], clamp);
+  const warmBand = interpolate(frame, [0, 201], [0, 1], clamp);
 
   return (
     <AbsoluteFill style={{ backgroundColor: C.paper }}>
@@ -130,6 +153,7 @@ const NonoPilotChalk: React.FC = () => {
             </linearGradient>
             <filter id="grain" x="0" y="0" width="100%" height="100%">
               <feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="2" seed="7" result="n" />
+              <feColorMatrix in="n" type="saturate" values="0" />
               <feColorMatrix
                 in="n"
                 type="matrix"
@@ -139,6 +163,7 @@ const NonoPilotChalk: React.FC = () => {
             </filter>
             <filter id="softPaper" x="-5%" y="-5%" width="110%" height="110%">
               <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="t" />
+              <feColorMatrix in="t" type="saturate" values="0" />
               <feColorMatrix
                 in="t"
                 type="matrix"
@@ -156,7 +181,7 @@ const NonoPilotChalk: React.FC = () => {
           <rect width="1920" height="1080" fill="url(#sky)" />
           <circle cx="1380" cy={sunY} r="340" fill="url(#sun)" opacity={sunGlow} />
           <circle cx="1380" cy={sunY} r="96" fill="#F8D993" opacity="0.82" />
-          <rect width="1920" height="1080" fill="none" filter="url(#softPaper)" opacity="0.55" />
+          <rect width="1920" height="1080" fill="none" filter="url(#softPaper)" opacity="0.3" />
 
           {/* distant bairro rooftops */}
           <g opacity="0.86" filter="url(#roughen)">
@@ -235,7 +260,7 @@ const NonoPilotChalk: React.FC = () => {
           </g>
 
           {/* NONO character, code-drawn simplified vector */}
-          <g transform={`translate(${nonoX} ${680 + runBob - settle * 0})`}>
+          <g transform={`translate(${nonoX} ${680 + runBob + settleY})`}>
             <ellipse cx="8" cy="242" rx="112" ry="22" fill={C.shadow} opacity="0.26" />
 
             {/* legs */}
@@ -324,92 +349,79 @@ const NonoPilotChalk: React.FC = () => {
             })}
           </g>
 
-          {/* chalk motif lines + annotation style (internal previs feel) */}
-          <g opacity={guidelineOp}>
-            <path d="M116 168 L116 242 M116 168 L196 168" stroke={C.chalk} strokeWidth="6" strokeLinecap="round" />
-            <path d="M1804 172 L1804 246 M1804 172 L1724 172" stroke={C.chalk} strokeWidth="6" strokeLinecap="round" />
-            <path d="M106 1000 Q356 974 606 1004" stroke={C.chalk} strokeWidth="5" fill="none" strokeLinecap="round" />
-            <path d="M1312 1004 Q1610 972 1826 1000" stroke={C.chalk} strokeWidth="5" fill="none" strokeLinecap="round" />
-            <circle cx="770" cy="920" r="112" fill="none" stroke={C.chalk} strokeWidth="5" strokeDasharray="14 16" opacity="0.72" />
-          </g>
+          {/* chalk motif lines + annotation style (internal previs feel — gated off for delivery) */}
+          {previsGuides ? (
+            <g opacity={guidelineOp}>
+              <path d="M116 168 L116 242 M116 168 L196 168" stroke={C.chalk} strokeWidth="6" strokeLinecap="round" />
+              <path d="M1804 172 L1804 246 M1804 172 L1724 172" stroke={C.chalk} strokeWidth="6" strokeLinecap="round" />
+              <path d="M106 1000 Q356 974 606 1004" stroke={C.chalk} strokeWidth="5" fill="none" strokeLinecap="round" />
+              <path d="M1312 1004 Q1610 972 1826 1000" stroke={C.chalk} strokeWidth="5" fill="none" strokeLinecap="round" />
+              <circle cx="770" cy="920" r="112" fill="none" stroke={C.chalk} strokeWidth="5" strokeDasharray="14 16" opacity="0.72" />
+            </g>
+          ) : null}
 
           {/* vignette/paper grain overlay */}
-          <rect width="1920" height="1080" fill="none" filter="url(#grain)" opacity="0.32" />
+          <rect width="1920" height="1080" fill="none" filter="url(#grain)" opacity="0.16" />
           <rect width="1920" height="1080" fill="url(#sun)" opacity={0.08 + warmBand * 0.04} />
         </svg>
       </div>
 
-      {/* titles / labels */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 92,
-          top: 64,
-          fontFamily: 'Georgia, "Times New Roman", serif',
-          fontSize: 70,
-          fontWeight: 700,
-          letterSpacing: 12,
-          color: C.ink,
-          opacity: titleOp,
-        }}
-      >
-        NONO
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          left: 96,
-          top: 146,
-          fontFamily: 'Inter, system-ui, sans-serif',
-          fontSize: 23,
-          letterSpacing: 5,
-          textTransform: 'uppercase',
-          color: C.ink,
-          opacity: footerOp * 0.7,
-        }}
-      >
-        cena piloto · listras de giz
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          right: 84,
-          top: 86,
-          fontFamily: 'Inter, system-ui, sans-serif',
-          fontSize: 20,
-          letterSpacing: 3,
-          color: C.chalk,
-          opacity: footerOp * 0.92,
-          background: 'rgba(42,33,26,0.38)',
-          padding: '10px 18px',
-          borderRadius: 6,
-        }}
-      >
-        LOCAL TTS · REMOTION TSX · PILOT
-      </div>
-      {/* timed PT-BR captions (first caption appears at 0.26s) */}
-      {activeCue ? (
+      {/* pilot chrome — previs only, gated off for any delivery cut */}
+      {previsGuides ? (
+        <>
+          <div
+            style={{
+              position: 'absolute',
+              left: 92,
+              top: 64,
+              fontFamily: FONT_SERIF,
+              fontSize: 70,
+              fontWeight: 700,
+              letterSpacing: 12,
+              color: C.ink,
+              opacity: titleOp,
+            }}
+          >
+            NONO
+          </div>
+          <div
+            style={{
+              position: 'absolute',
+              left: 96,
+              top: 146,
+              fontFamily: FONT_BODY,
+              fontSize: 23,
+              letterSpacing: 5,
+              textTransform: 'uppercase',
+              color: C.ink,
+              opacity: footerOp * 0.7,
+            }}
+          >
+            cena piloto · listras de giz
+          </div>
+        </>
+      ) : null}
+      {watermark ? (
         <div
           style={{
             position: 'absolute',
-            left: 110,
-            right: 110,
-            bottom: 20,
-            textAlign: 'center',
-            fontFamily: 'Inter, system-ui, sans-serif',
-            fontSize: 27,
-            lineHeight: 1.35,
+            right: 84,
+            top: 86,
+            fontFamily: FONT_BODY,
+            fontSize: 20,
+            letterSpacing: 3,
             color: C.chalk,
-            textShadow: '0 2px 8px rgba(30,24,18,0.75)',
-            padding: '8px 22px',
-            borderRadius: 8,
-            background: 'rgba(30,24,18,0.5)',
-            whiteSpace: 'pre-line',
+            opacity: footerOp * 0.92,
+            background: 'rgba(42,33,26,0.38)',
+            padding: '10px 18px',
+            borderRadius: 6,
           }}
         >
-          {activeCue.lines.join('\n')}
+          LOCAL TTS · REMOTION TSX · PILOT
         </div>
       ) : null}
+      {/* timed PT-BR captions — studio kit (word pops, plate, safe margins) */}
+      <Captions lines={CAPTION_LINES} y={960} size={34} accent={C.yellow} plate maxWords={4} />
     </AbsoluteFill>
   );
 };

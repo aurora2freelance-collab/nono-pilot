@@ -13,7 +13,7 @@ Open the deployed GitHub Pages site:
 
 | File | What it is |
 |---|---|
-| `NonoPilotChalk.mp4` | Pilot render: 1920×1080, 30fps, 8.02s, H.264 + AAC stereo, ~-14.5 LUFS, $0 API spend |
+| `NonoPilotChalk.mp4` | Pilot render: 1920×1080, 30fps, 6.72s, H.264 + AAC stereo, ~-14.5 LUFS, $0 API spend |
 | `NonoPilotChalk_still.png` | Poster / cover still |
 | `first_caption_0.8s.png` | QA frame showing first caption at 0.8s |
 | `frame_4s5_chalk.png` | QA frame showing chalk stripes on feet |
