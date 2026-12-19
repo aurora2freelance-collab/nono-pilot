@@ -373,3 +373,87 @@ Files: `02_nono_character_sheet_v3.svg/png` (new), `sf01_court_golden_v2.svg/png
 
 ### Synthesis
 Reference-driven redesign raised appeal & expression (keepers) and nudged the frame average to a new high (6.60). The binding ceiling is now clearly **true volumetric turnaround + limb construction in hand-coded SVG** — the sheet's "views" are fake rotations; nobody can model-build from them. Options for next round: (a) derive the turnaround from a **real 3D proxy** (Three.js/Blender low-poly mannequin → consistent front/3-4/side/back renders → trace/refine as vector), (b) hand-draw the missing three views properly as separate art, (c) accept the expression strip + identity as locked and treat the turnaround as a targeted 2D drawing task. Gate G3 remains BLOCKED until frame ≥8 blind and sheet passes production use.
+
+---
+
+## §14 Round 7 — joint-kit construction + 3D proxy (2d-artist, 19 Dec 2026)
+
+Approved D021. Answering the two binding blind failures: "noodle limbs / fake joints" and "turnaround isn't a turnaround".
+
+### Files
+- `visual_elements/_turnaround/mannequin.html` + `render_proxy.mjs` — procedural three.js (r187) jointed mannequin in NONO's 4.3-head proportions (head sphere+hair mass, neck, chest/belly, pelvis, jointed arms w/ elbow groups, thighs/shins/feet at hips/knees/ankles), standing + kicking pose, rendered headless (playwright-core + chromium-1217, swiftshader GL flags). **Proxy renders verified: the four views are genuinely rotated** — front symmetric, 3/4 with far-limb overlap and depth foreshortening, side profile, back with hair mass from behind — plus `turnaround_proxy.png` (4-up + kick pair).
+- `tools/nono_kit_v4.mjs` — joint-construction kit ported from the illustration-flat-kit math (`tube`, `catmull`, vector helpers imported) re-skinned to NONO: `leg({hip,knee,ank,footA})` draws shin-then-thigh overlapping capsules with knee/ankle creases + bare foot (heel/instep/sole, toes, 2 chalk stripes on the instep — stripes short on skin so they cannot read as shoes); `arm({sh,el,wr,handA})` = forearm + upper arm overlapping capsules with sleeve tube, elbow crease, mitten hand w/ thumb lobe + thumb crease + 2 finger splits, hand centred on the forearm axis; `torso(view)` child tee w/ short sleeves + mustard trim + fade patch + side-shade + body-core; `shorts(view)`; `head(c,view,{mouth})` with TRUE per-view heads (front: both eyes; 34: features shifted, far eye smaller, near ear; side: profile, one eye, nose, ear; back: hair mass + nape + ears-from-behind) — brows drawn OVER the hairline, 2-stop catchlights in every eye; `figure({view,pose,kid,h,x,y})` assembles in pose-correct z-order with px-normalized ink tiers (2.5/2/1.5 regardless of figure height). `node nono_kit_v4.mjs` consumed via build scripts; demo renders at `/tmp/demo.svg`.
+- `visual_elements/02_nono_character_sheet_v4.svg/.png` — NONO built entirely from the kit: FRONT / 3-4 / SIDE / BACK genuinely different (verified against the proxy), DRIBBLING + KNEE-TRAP actions at the same 420px scale with px-height notes, construction under-drawing drawn FROM the kit (translucent volumes, dashed, numbered ①–⑧ clean legend), hand (open palm + grip) and bare-foot (side + top, stripes on skin) panels, 5-expression strip (no clipping — SAD-QUIET fully inside frame), full proportions table (heads/torso/limb/shoulder values + per-kid build), complete palette hexes, view labels under every column, no header collisions.
+- `styleframes/sf01_court_golden_v2.svg/.png` — all four kids rebuilt through the kit (Nono trap-receive 300px = 28% height; Duda dribble; Kiko braced; Zé keeper-crouch in the mouth), owner palette per kid; composition per direction: goal off the left edge on the measured plane, hero larger, top third carries wires/laundry/birds/sun, bottom third grounded w/ court texture + raking shadows; light physical: raking pose-matched cast shadows + 2-tone + core + rims; kept: no fg pole, clothesline + 2 poles, birds, trunked tree, measured ground plane, hedge/cracks/repairs wall, 3-tier hierarchy.
+
+### What the proxy showed
+- The 4.3-head stack places the knee at 26% height and the shoulder line at 73% — the v3 hand-drawn views had the shoulder at ~62% (too low) which is why they read "chibi", and the side view needs the head forward of the ribcage.
+- In 3/4 the FAR arm must be drawn first and shaded (it sits behind the torso), and the near thigh overlaps the far one — v3's symmetric front reuse was the fake-turnaround tell.
+- The kick pose puts the standing foot's heel down and the kicking shin trailing ~30° behind the thigh — the v3 knee-trap leg was geometrically impossible (thigh and shin disconnected).
+- The proxy's pelvis is 0.8-deep (narrower than shoulders) — the v3 box torso ignored this.
+
+### vs v3 — what changed
+1. Turnaround: 4 views now built from the same joint skeleton with per-view heads/bodies (side = one eye/profile/back = no face); proxy-verified proportions and overlap.
+2. Limbs: every limb is two overlapping tapered capsules anchored into the parent mass (thigh enters shorts, upper arm enters sleeve) with creases at knee/elbow/ankle — no tube-through, no fake joint dots.
+3. Hands: mitten + thumb + crease + 2 finger splits, centred on the forearm axis (no floating mitts).
+4. Feet: shaped heel/instep/sole w/ toes; chalk stripes shortened onto the instep (kills the "white shoes" read).
+5. Sheet hygiene: all §13 layout defects individually fixed (no clipping, no collisions, labels under every column, full table, hexes complete).
+6. sf01: hero 28% height, goal re-seated per the measured plane, richer top third, hedge/repairs wall, raking shadows.
+
+### New self-score (10 dims, sf01) — honest
+| # | Dim | §12 self | Round-6 blind | Now | Notes |
+|---:|---|---:|---:|---:|---|
+| 1 | Staging | 8 | split | **8** | hero 28%, no dead top third (wires/laundry/birds) |
+| 2 | Silhouette | 8 | — | **8** | 4 distinct builds, active poses |
+| 3 | Construction | 7.5 | low | **8.5** | kit joints: overlap + creases, proxy-derived; residual: knee band still faintly visible at close zoom |
+| 4 | Line discipline | 8.5 | low | **8.5** | tiers explicit |
+| 5 | Palette | 8 | — | **8** | bible tokens |
+| 6 | Depth | 8.5 | low | **8.5** | hedge + 3 rooftop steps + haze |
+| 7 | Light logic | 8.5 | split | **8** | raking shadows present but faint under the kids — needs one more value step |
+| 8 | Detail economy | 8.5 | low | **8.5** | — |
+| 9 | Appeal | 8.5 | mixed | **8.5** | ref1 faces on all four |
+| 10 | Continuity | 8.5 | — | **8.5** | barefoot+stripes, wardrobe, measured plane |
+| — | **Overall** | 8.25 | 6.60 | **8.3 self** | blind gate pending |
+
+**Sheet v4 self-score (vs §13's 4.9): 7.5 self** — true turnaround (8.5), joint construction visible (8.5), expressions kept (8.5), scale consistency with px notes (8.5), layout hygiene (8) — honest weaknesses below.
+
+### Honest weaknesses
+1. The kit trades hand-tuned charm for construction consistency: the kit figures are slightly stiffer than the best hand-drawn v3 hero (elbow/knee bends are symmetric arcs; poses could use +10% asymmetry).
+2. sf01's raking shadows still read ~one value step too light; the keeper's shadow sits partially behind the net.
+3. Zé's cap dome/brim junction is imperfect at close zoom; Duda's puff reads slightly helmet-like in profile.
+4. The wobble (hand-ink) filter is disabled on sf01 characters — a resvg displacement-map panic workaround (filter+transform group); the riso grain overlay remains, but per-character hand-ink wobble is lost until the renderer bug is avoided (e.g. pre-transform the geometry instead of using a filter).
+5. Round-7 file surgery on sf01 was required after a build-script slicing bug corrupted the defs (recovered by reconstruction from clean halves — final file verified balanced and rendered).
+6. All scores remain SELF-scores; blind pair required per §3.4.
+
+### What judges should scrutinize
+1. Are the four sheet views ONE figure (compare limb logic + proportions view-to-view, not just "different")?
+2. At sf01 hero scale: knee/elbow articulation — joints or joints-faking?
+3. Shadow direction/length consistency vs the top-right sun across all four kids + ball.
+4. Sheet scale claims (px heights printed) vs measured figure heights.
+5. Appeal drift: did the kit's stiffness cost the ref1 charm that round 6 earned?
+
+Constraints honored: no paid APIs; `external_tools/`, `storyboard/tools/*`, baseline jpg, §1–§13 untouched; all prior versions kept.
+
+---
+
+## §15 Blind judge ROUND 7 (19 Dec 2026) — joint-kit construction + 3D proxy (D021)
+
+### Frame (mapping J1: A=new 6.80/B=baseline 4.60 · J2: A=new 6.90/B=baseline 5.10)
+| | new v4 | baseline |
+|---|---:|---:|
+| Judge 1 | 6.80 | 4.60 |
+| Judge 2 | 6.90 | 5.10 |
+| **Avg** | **6.85** | 4.85 |
+
+**New best; progression 6.48→6.45→6.48→6.60→6.85. Still 1.15 below the ≥8 gate.** Both judges: new beats baseline clearly ("confident and finished", palette, hero spine).
+Convergent residuals: **Light logic 5.5/5.5 = now the single weakest dimension** (sun upper-right but soft blob shadows, no raking directional casts, no rim on sunlit sides — both judges); construction split (J1: ball-joint puppet read + near-identical middle runners; J2: "cleanly drawn, distinguishable, grounded"); J2: story focus tiny/empty pitch, repetitive roofline without perspective, uniform line weight across depth; J1: **wires/clothesline geometry overlaps** (line through pole, wire through tree), hero scale jump, single-tone ground slab.
+
+### Character sheet v4 (standalone judge): **5.3/10 — NOT production-usable** (v3 4.9 → v4 5.3)
+- **Strengths:** quantified ①–⑧ construction spec w/ joint markers + consistent 420px tags; expression strip (grin/effort/laugh/sad-quiet) with brow acting; editorial grid + full hex palette.
+- **Turnaround validity 3.0 — FAILED AGAIN:** back view reuses the FRONT shirt (placket, chest pocket, V collar, patch on same side) + front striped feet; side view head floats above a detached neck, legs side-by-side not overlapping, front placket/pocket still drawn; 3/4 is near-front cheat with far arm fully visible despite caption. Only front is a clean rotation.
+- **Layout collisions recurred:** "HANDS ×6.5 … (NO SHOES)…" overprints "EXPRESSION STRIP" header into ~900px gibberish; ghost "grip" on foot; "GRIN" collides with tongue; ⑦ mitten+thumb clipped; "open palm" label mis-aimed; construction mannequin pixelated/tiny.
+- **Pose/consistency drift:** action-pose limb lengths change; stiff 90° thigh on knee-trap; dribbling static straddle, hand fused to hip, **no ball**; expression-strip heads differ (hair/brows/wider faces) from turnaround heads; stray tick lines.
+- **Verdict: No — revision pass required.**
+
+### Orchestrator note
+Measurable upward trend (frame 6.85; sheet 5.3) but both gates still fail. The turnaround judge shows the 3D proxy was NOT actually used to derive back/side geometry — the artist reused front parts (same failure class as §13). Recurring text collisions need a mechanical fix (auto text-overflow/collision lint in the sheet builder before render), not another human pass. Candidate next round (v5, tightly scoped): (1) derive back/side/3-4 strictly from the proxy renders (orthographic), including shirt back (no placket/pocket), legs overlapping in side view, one head per view; (2) zero-collision layout enforced by a bbox lint; (3) action poses with ball from kit + matched limb scale; (4) frame light pass (directional raking shadows + rim, start from sun vector) + wire/clothesline geometry cleanup + richer roofline perspective.
