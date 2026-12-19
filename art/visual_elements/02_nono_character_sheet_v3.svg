@@ -1,0 +1,624 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<!-- ====================================================================
+NONO · VISUAL ELEMENTS · 02v3 — CHARACTER SHEET (reference-driven)
+New design pass: proportion 4.3 heads (was 3.3–3.7) · big head · big
+highlighted eyes · thick expressive brows · wide warm smile · small body
+· expressive hands. BORROWED: ref1 face appeal, ref2 drawing system
+(bold contour / tapered shapes / flat fill + one shade tone), ref3 motion
+energy. NOT copied: no red kit/#11, no boots/socks, no Pixar gloss.
+Identity locks: warm-brown skin, short dark curly hair (livelier), faded
+cobalt+yellow shirt, patched shorts, BARE FEET + 2 chalk stripes/foot.
+Ink tiers: 2.5 outer / 2 fold / 1.5 detail (at 300px) · riso grain.
+==================================================================== -->
+<defs>
+  <linearGradient id="paperG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#F7EFDD"/><stop offset="100%" stop-color="#EADCC0"/>
+  </linearGradient>
+  <filter id="wob" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wobLite" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="15" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.23  0 0 0 0 0.18  0 0 0 0 0.12  0.62 0.62 0.62 0 0"/>
+  </filter>
+
+  <!-- ================= NONO v3 · FRONT (100u, feet 0, 4.3 heads) ================= -->
+  <!-- strokes at scale 4.2: outer 0.6 (=2.5px) / fold 0.48 / detail 0.36 -->
+  <g id="nF">
+    <!-- legs: chunky child legs, hip anchored, knee bend -->
+    <path d="M-6.9,-27.5 C-6.4,-21 -5.9,-14 -5.7,-8.4 L-1.7,-8.4 C-1.9,-14 -2.1,-21 -2.2,-27.5 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-9,-48 C-9.4,-41 -8.6,-33.5 -7.4,-27.5 L-2,-27.5 C-2.6,-33.5 -2.7,-41 -2.6,-48 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-6.2,-28.6 Q-4.4,-27.9 -2.7,-28.6" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M-2,-8.4 C-4.5,-8.8 -8,-8.6 -10.6,-7.6 Q-13.8,-6.4 -13.4,-3.8 Q-13,-1.6 -10,-1 Q-6.5,-0.4 -2.6,-0.2 L0.4,-0.1 Q2,-0.2 1.6,-2.8 L1,-7.8 Q-0.2,-8.4 -2,-8.4 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-12.2,-3.6 Q-11,-2.7 -9.8,-3 M-9.6,-4.8 Q-6.6,-4.3 -4,-4.9" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M-8.4,-6.3 L-8.7,-3.1 M-5.5,-6.9 L-5.8,-3.4" stroke="#F5F0E4" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <path d="M6.9,-27.5 C6.4,-21 5.9,-14 5.7,-8.4 L1.7,-8.4 C1.9,-14 2.1,-21 2.2,-27.5 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M9,-48 C9.4,-41 8.6,-33.5 7.4,-27.5 L2,-27.5 C2.6,-33.5 2.7,-41 2.6,-48 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M6.2,-28.6 Q4.4,-27.9 2.7,-28.6" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M2,-8.4 C4.5,-8.8 8,-8.6 10.6,-7.6 Q13.8,-6.4 13.4,-3.8 Q13,-1.6 10,-1 Q6.5,-0.4 2.6,-0.2 L-0.4,-0.1 Q-2,-0.2 -1.6,-2.8 L-1,-7.8 Q0.2,-8.4 2,-8.4 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M12.2,-3.6 Q11,-2.7 9.8,-3 M9.6,-4.8 Q6.6,-4.3 4,-4.9" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M8.4,-6.3 L8.7,-3.1 M5.5,-6.9 L5.8,-3.4" stroke="#F5F0E4" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <!-- shorts -->
+    <path d="M-12,-56 L12,-56 L13,-46.5 Q0,-44 -13,-46.5 Z" fill="#6E6353" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M4,-54.5 L11,-54.5 L11,-48.5 L4,-48.5 Z" fill="#D89A4A" opacity="0.85"/>
+    <path d="M-12,-56 L-5,-56 L-5.5,-44.6 Q-10.2,-45.2 -12.6,-46.6 Z" fill="#5A5147" opacity="0.9"/>
+    <!-- shirt -->
+    <!-- shirt with short sleeves -->
+    <path d="M-13.5,-73 Q0,-76.5 13.5,-72.5 L17,-70.5 Q18.4,-66.5 17,-63 L13.6,-63.6 L14.5,-56.5 Q0,-53 -14.5,-56 L-13.6,-63.6 L-17,-63 Q-18.4,-66.5 -17,-70.5 Z" fill="#2F5DBA" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-14.5,-56 Q-7,-58.4 -2,-58.4 L-2,-55.6 Q-9,-55.3 -14.2,-56 Z" fill="#254B85" opacity="0.9"/>
+    <path d="M-3.5,-71.5 Q0,-72.8 3.5,-71.5 L3.9,-60 Q0,-59.2 -3.9,-59.6 Z" fill="#3A64A4" opacity="0.75"/>
+    <path d="M-14.2,-56 Q0,-52.6 14.5,-56.5" fill="none" stroke="#E3B23C" stroke-width="0.85" stroke-linecap="round"/>
+    <path d="M-3.2,-72.6 L0,-70.6 L3.2,-72.4" fill="none" stroke="#E3B23C" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M-6.5,-68 Q-2,-66.5 -3,-61.5 Q-6.5,-60.8 -8,-64.5 Z" fill="#44699B" opacity="0.6"/>
+    <path d="M16.2,-70.2 Q17.2,-67 16.4,-64" fill="none" stroke="#E3B23C" stroke-width="0.45" stroke-linecap="round" opacity="0.85"/>
+    <!-- arms: thumbed mitten hands -->
+    <!-- arms: thumbed expressive hands, elbow crease -->
+    <path d="M-14.6,-62.4 C-17,-60.4 -18.8,-58 -19.6,-55.6 C-20.4,-53.6 -20.8,-51.8 -20.9,-50.4 C-22.3,-49.6 -22.9,-47.8 -22.5,-46.2 C-22,-44.3 -20.3,-43.7 -19.1,-45 C-18.2,-46 -18.2,-47.7 -18.5,-48.9 C-18.2,-51.2 -17.6,-53.4 -16.6,-55.6 C-15.6,-58 -14.2,-60.4 -12.6,-62.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-18.4,-60.4 Q-19.7,-58.9 -18.7,-57.2 M-19.4,-53.4 L-19.2,-51 M-17.8,-53.8 L-17.6,-51.4 M-21.9,-47.4 Q-20.9,-48.4 -19.9,-47.4" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round"/>
+    <path d="M14.6,-62.4 C17,-60.4 18.8,-58 19.6,-55.6 C20.4,-53.6 20.8,-51.8 20.9,-50.4 C22.3,-49.6 22.9,-47.8 22.5,-46.2 C22,-44.3 20.3,-43.7 19.1,-45 C18.2,-46 18.2,-47.7 18.5,-48.9 C18.2,-51.2 17.6,-53.4 16.6,-55.6 C15.6,-58 14.2,-60.4 12.6,-62.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M18.4,-60.4 Q19.7,-58.9 18.7,-57.2 M19.4,-53.4 L19.2,-51 M17.8,-53.8 L17.6,-51.4 M21.9,-47.4 Q20.9,-48.4 19.9,-47.4" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round"/>
+    <!-- neck -->
+    <path d="M-2.6,-77.4 L2.6,-77.4 L3.1,-72.6 L-3.1,-72.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <!-- head: big, 23u block -->
+    <ellipse cx="0" cy="-88.4" rx="11.3" ry="11" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6"/>
+    <!-- ears -->
+    <path d="M-11.6,-89.4 Q-13.8,-90.2 -13.4,-87.6 Q-13,-85.2 -11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M11.6,-89.4 Q13.8,-90.2 13.4,-87.6 Q13,-85.2 11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <!-- warm cheeks (ref1 charm, subtle) -->
+    <ellipse cx="-7.4" cy="-84.4" rx="2" ry="1.3" fill="#C77B54" opacity="0.3"/>
+    <ellipse cx="7.4" cy="-84.4" rx="2" ry="1.3" fill="#C77B54" opacity="0.3"/>
+    <!-- BIG highlighted eyes -->
+    <ellipse cx="-4.8" cy="-89.6" rx="3.5" ry="4.5" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <path d="M-8.1,-91.6 Q-4.8,-93.6 -1.5,-91.9" fill="none" stroke="#2A211A" stroke-width="0.55" stroke-linecap="round"/>
+    <circle cx="-4.1" cy="-88.6" r="1.9" fill="#2A211A"/>
+    <circle cx="-4.9" cy="-90.9" r="0.62" fill="#FFFFFF"/>
+    <circle cx="-3.3" cy="-87.3" r="0.3" fill="#FFFFFF" opacity="0.9"/>
+    <ellipse cx="4.8" cy="-89.6" rx="3.5" ry="4.5" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <path d="M1.5,-91.9 Q4.8,-93.6 8.1,-91.6" fill="none" stroke="#2A211A" stroke-width="0.55" stroke-linecap="round"/>
+    <circle cx="5.5" cy="-88.6" r="1.9" fill="#2A211A"/>
+    <circle cx="4.7" cy="-90.9" r="0.62" fill="#FFFFFF"/>
+    <circle cx="6.3" cy="-87.3" r="0.3" fill="#FFFFFF" opacity="0.9"/>
+    <!-- thick expressive brows -->
+    <path d="M-8.6,-96.4 Q-5,-98.4 -1.4,-97 M1.4,-97.4 Q5,-98.6 8.6,-96.6" fill="none" stroke="#2A211A" stroke-width="0.72" stroke-linecap="round"/>
+    <!-- nose + wide warm smile -->
+    <path d="M-0.2,-85.6 Q-1.4,-84.6 -0.2,-84" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <path d="M-4.6,-80.8 Q0,-78 4.6,-80.8" fill="none" stroke="#2A211A" stroke-width="0.5" stroke-linecap="round"/>
+    <path d="M-2.6,-79.2 L2.6,-79.2" fill="none" stroke="#C96A4A" stroke-width="0.4" stroke-linecap="round" opacity="0.8"/>
+    <!-- lively curly hair silhouette -->
+    <path d="M-11.9,-91 Q-13.6,-95.4 -10.4,-98 Q-8.6,-100.4 -5.4,-99.2 Q-2.6,-101.6 0.4,-99.6 Q3.4,-101.8 6.2,-99.4 Q9.6,-100.6 11,-97.4 Q13.4,-95.4 12.2,-91.8 Q12.9,-89.4 11.2,-88.2 Q7.6,-90.4 3.4,-89.8 Q-1.4,-89.2 -5.8,-89.6 Q-9.8,-89.8 -11.9,-91 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.48" stroke-linejoin="round"/>
+    <path d="M-8.6,-96.4 Q-6.4,-97.8 -4.2,-96.6 M3.4,-97.6 Q5.8,-98.6 7.4,-96.6" fill="none" stroke="#4A3A2E" stroke-width="0.42" stroke-linecap="round"/>
+    <!-- rim -->
+    <path d="M12.4,-92 Q13.8,-88 13,-83.4" fill="none" stroke="#E3B23C" stroke-width="0.5" stroke-linecap="round" opacity="1"/>
+  </g>
+
+  <!-- ================= NONO v3 · 3/4 LEFT (features toward viewer-left) ================= -->
+  <g id="n34">
+    <path d="M6.2,-49 C6.6,-42 6.4,-34 5.6,-26.5 C5.2,-21 4.9,-14 4.7,-7.6 Q-2.2,-8.4 -6.4,-6.6 Q-10.2,-4.9 -9.2,-2 Q-8.4,0.5 -4.2,0.3 L1.2,0.1 Q3,-0.1 2.5,-3 L1.8,-7.4 C1.6,-14 1.7,-21 2,-26.3 C2.4,-34 2.5,-42 2.3,-48.5 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M1.9,-27.4 Q3.6,-26.7 5.3,-27.4 M1.5,-8.2 Q3,-7.7 4.4,-8.2" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M-6.2,-4.9 Q-7.6,-4.4 -8.9,-4.9 M-4.6,-6.6 L-4.4,-1.4 M-2.6,-7 L-2.4,-1.6" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M-4.6,-6.9 L-4.4,-1.5 M-2.5,-7.1 L-2.3,-1.6" stroke="#F5F0E4" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <path d="M-2.3,-48.5 C2.5,-49 2.4,-42 2,-26.3 C1.7,-21 1.6,-14 1.8,-7.4 Q8.6,-8.2 12.6,-6.4 Q16.4,-4.7 15.4,-1.9 Q14.6,0.5 10.4,0.3 L4.9,0.1 Q3.3,-0.1 3.7,-3 L4.3,-7.4 C4.5,-14 4.4,-21 4.1,-26.3 C3.7,-34 3.6,-42 3.8,-48.5 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M4.2,-27.4 Q2.5,-26.7 0.8,-27.4 M4.6,-8.2 Q3,-7.7 1.6,-8.2" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M12.4,-4.9 Q13.8,-4.4 15.1,-4.9 M10.8,-6.6 L10.6,-1.4 M8.8,-7 L8.6,-1.6" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M10.8,-6.9 L10.6,-1.5 M8.7,-7.1 L8.5,-1.6" stroke="#F5F0E4" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <path d="M-12,-56 L12,-56 L13,-46.5 Q0,-44 -13,-46.5 Z" fill="#6E6353" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M4,-54.5 L11,-54.5 L11,-48.5 L4,-48.5 Z" fill="#D89A4A" opacity="0.85"/>
+    <path d="M-12,-56 L-5,-56 L-5.5,-44.6 Q-10.2,-45.2 -12.6,-46.6 Z" fill="#5A5147" opacity="0.9"/>
+    <!-- shirt with short sleeves -->
+    <path d="M-13.5,-73 Q0,-76.5 13.5,-72.5 L17,-70.5 Q18.4,-66.5 17,-63 L13.6,-63.6 L14.5,-56.5 Q0,-53 -14.5,-56 L-13.6,-63.6 L-17,-63 Q-18.4,-66.5 -17,-70.5 Z" fill="#2F5DBA" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-14.5,-56 Q-7,-58.4 -2,-58.4 L-2,-55.6 Q-9,-55.3 -14.2,-56 Z" fill="#254B85" opacity="0.9"/>
+    <path d="M-3.5,-71.5 Q0,-72.8 3.5,-71.5 L3.9,-60 Q0,-59.2 -3.9,-59.6 Z" fill="#3A64A4" opacity="0.75"/>
+    <path d="M-14.2,-56 Q0,-52.6 14.5,-56.5" fill="none" stroke="#E3B23C" stroke-width="0.85" stroke-linecap="round"/>
+    <path d="M-3.2,-72.6 L0,-70.6 L3.2,-72.4" fill="none" stroke="#E3B23C" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M-6.5,-68 Q-2,-66.5 -3,-61.5 Q-6.5,-60.8 -8,-64.5 Z" fill="#44699B" opacity="0.6"/>
+    <path d="M16.2,-70.2 Q17.2,-67 16.4,-64" fill="none" stroke="#E3B23C" stroke-width="0.45" stroke-linecap="round" opacity="0.85"/>
+    <!-- arms: thumbed expressive hands, elbow crease -->
+    <path d="M-14.6,-62.4 C-17,-60.4 -18.8,-58 -19.6,-55.6 C-20.4,-53.6 -20.8,-51.8 -20.9,-50.4 C-22.3,-49.6 -22.9,-47.8 -22.5,-46.2 C-22,-44.3 -20.3,-43.7 -19.1,-45 C-18.2,-46 -18.2,-47.7 -18.5,-48.9 C-18.2,-51.2 -17.6,-53.4 -16.6,-55.6 C-15.6,-58 -14.2,-60.4 -12.6,-62.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-18.4,-60.4 Q-19.7,-58.9 -18.7,-57.2 M-19.4,-53.4 L-19.2,-51 M-17.8,-53.8 L-17.6,-51.4 M-21.9,-47.4 Q-20.9,-48.4 -19.9,-47.4" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round"/>
+    <path d="M14.6,-62.4 C17,-60.4 18.8,-58 19.6,-55.6 C20.4,-53.6 20.8,-51.8 20.9,-50.4 C22.3,-49.6 22.9,-47.8 22.5,-46.2 C22,-44.3 20.3,-43.7 19.1,-45 C18.2,-46 18.2,-47.7 18.5,-48.9 C18.2,-51.2 17.6,-53.4 16.6,-55.6 C15.6,-58 14.2,-60.4 12.6,-62.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M18.4,-60.4 Q19.7,-58.9 18.7,-57.2 M19.4,-53.4 L19.2,-51 M17.8,-53.8 L17.6,-51.4 M21.9,-47.4 Q20.9,-48.4 19.9,-47.4" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round"/>
+    <path d="M-2.6,-77.4 L2.6,-77.4 L3.1,-72.6 L-3.1,-72.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-88.4" rx="11.3" ry="11" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6"/>
+    <path d="M11.6,-89.4 Q13.8,-90.2 13.4,-87.6 Q13,-85.2 11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <ellipse cx="-7.8" cy="-84.4" rx="2" ry="1.3" fill="#C77B54" opacity="0.3"/>
+    <!-- big eye (near) + far eye smaller -->
+    <ellipse cx="-6" cy="-89.6" rx="3.4" ry="4.4" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <path d="M-9.2,-91.8 Q-6,-93.6 -2.8,-91.9" fill="none" stroke="#2A211A" stroke-width="0.55" stroke-linecap="round"/>
+    <circle cx="-5.2" cy="-88.6" r="1.85" fill="#2A211A"/>
+    <circle cx="-6" cy="-90.9" r="0.6" fill="#FFFFFF"/>
+    <ellipse cx="3.6" cy="-89.4" rx="2.7" ry="3.6" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <path d="M1.1,-91.4 Q3.7,-92.8 6.1,-91.3" fill="none" stroke="#2A211A" stroke-width="0.55" stroke-linecap="round"/>
+    <circle cx="4.2" cy="-88.6" r="1.5" fill="#2A211A"/>
+    <circle cx="3.5" cy="-90.7" r="0.5" fill="#FFFFFF"/>
+    <path d="M-9.7,-96.6 Q-6.2,-98.4 -2.4,-97.2 M0.8,-97.6 Q4.4,-98.6 7.8,-96.8" fill="none" stroke="#2A211A" stroke-width="0.72" stroke-linecap="round"/>
+    <path d="M-2.4,-85.4 Q-3.4,-84.5 -2.2,-83.9" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <path d="M-5,-80.8 Q-0.4,-78.2 3.8,-80.6 Q1.8,-76.6 -0.6,-76.6 Q-3,-76.8 -5,-80.8 Z" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.48" stroke-linejoin="round"/>
+    <path d="M-3.2,-77.8 Q-0.6,-79.4 1.9,-77.9" fill="none" stroke="#C96A4A" stroke-width="0.5" stroke-linecap="round"/>
+    <path d="M-11.9,-91 Q-13.6,-95.4 -10.4,-98 Q-8.6,-100.4 -5.4,-99.2 Q-2.6,-101.6 0.4,-99.6 Q3.4,-101.8 6.2,-99.4 Q9.6,-100.6 11,-97.4 Q13.4,-95.4 12.2,-91.8 Q12.9,-89.4 11.2,-88.2 Q7.6,-90.4 3.4,-89.8 Q-1.4,-89.2 -5.8,-89.6 Q-9.8,-89.8 -11.9,-91 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.48" stroke-linejoin="round"/>
+    <path d="M-8.6,-96.4 Q-6.4,-97.8 -4.2,-96.6 M3.4,-97.6 Q5.8,-98.6 7.4,-96.6" fill="none" stroke="#4A3A2E" stroke-width="0.42" stroke-linecap="round"/>
+    <path d="M12.4,-92 Q13.8,-88 13,-83.4" fill="none" stroke="#E3B23C" stroke-width="0.5" stroke-linecap="round" opacity="1"/>
+  </g>
+
+  <!-- ================= NONO v3 · SIDE (profile right) ================= -->
+  <g id="nS">
+    <!-- legs profile: near leg forward, far leg back -->
+    <path d="M-2,-48 C-3.5,-41 -4.5,-33.5 -5.4,-27.5 L-0.4,-27.5 C-0.6,-33.5 -0.8,-41 -1,-48 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-4.9,-27.5 C-4.7,-21 -4.6,-14 -4.5,-8.4 L-0.4,-8.4 C-0.5,-14 -0.6,-21 -0.7,-27.5 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-4.2,-28.6 Q-2.6,-27.9 -1.1,-28.6" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M-0.9,-8.2 C-3.6,-8.7 -7,-8.5 -10,-7.6 Q-13.6,-6.4 -13.1,-3.6 Q-12.6,-1.2 -9.4,-0.8 Q-5.4,-0.3 -1,-0.1 L1.2,0 Q2.8,-0.1 2.4,-2.8 L1.8,-7.6 Q0.8,-8.4 -0.9,-8.2 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-11.6,-3.2 Q-10.4,-2.4 -9.2,-2.6 M-9.4,-4.9 Q-6.6,-4.5 -4,-5.1" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M-7.6,-6.5 L-8.2,-3 M-4.6,-7 L-5,-3.2" stroke="#F5F0E4" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <path d="M2.4,-48 C2.9,-41 3.4,-33.5 3.8,-27.5 L8.4,-27.5 C8.6,-33.5 8.4,-41 8.2,-48 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M3.4,-27.5 C3.8,-21 4.2,-14 4.4,-8.4 L8.6,-8.4 C8.5,-14 8.2,-21 8,-27.5 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M4.6,-28.6 Q6.2,-27.9 7.7,-28.6" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M4,-8.3 C1.4,-8.8 -2,-8.6 -5,-7.7 Q-8.6,-6.6 -8.1,-4 Q-7.6,-1.6 -4.4,-1.2 Q-0.4,-0.7 4,-0.5 L6.4,-0.4 Q8,-0.5 7.6,-3 L7,-7.6 Q6.2,-8.3 4,-8.3 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-6.4,-3.1 Q-5.2,-2.3 -4,-2.5 M-3.4,-5 Q-0.6,-4.6 2,-5.2" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.55"/>
+    <path d="M1.4,-6.4 L0.8,-3 M4.4,-7 L3.8,-3.2" stroke="#F5F0E4" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <!-- shorts -->
+    <path d="M-8.5,-56.5 L9.5,-56.5 L10.6,-46.5 Q1,-44.4 -9.4,-46.8 Z" fill="#6E6353" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M3,-54.5 L9.4,-54.5 L9.4,-48.5 L3,-48.5 Z" fill="#D89A4A" opacity="0.85"/>
+    <path d="M-8.5,-56.5 L-2,-56.5 L-2.6,-45.4 Q-7.2,-46 -9.4,-47 Z" fill="#5A5147" opacity="0.9"/>
+    <!-- shirt leaning into the run -->
+    <path d="M-10.5,-73.4 Q1.5,-77.6 12.5,-72.6 L14.4,-56.6 Q1,-53.4 -11.6,-56.4 Z" fill="#2F5DBA" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-11.6,-56.4 Q-5,-58.6 -0.4,-58.6 L-0.4,-55.8 Q-7.4,-55.5 -11.4,-56.4 Z" fill="#254B85" opacity="0.9"/>
+    <path d="M-2.4,-71.6 Q2,-72.9 5.6,-71.5 L6.1,-60.4 Q1.6,-59.6 -2.9,-60 Z" fill="#3A64A4" opacity="0.75"/>
+    <path d="M-11.4,-56.4 Q1,-53.2 14.4,-56.6" fill="none" stroke="#E3B23C" stroke-width="0.95" stroke-linecap="round"/>
+    <path d="M-2.8,-73 L0.4,-71 L3.6,-72.8" fill="none" stroke="#E3B23C" stroke-width="0.75" stroke-linecap="round"/>
+    <path d="M-4.5,-68.6 Q0,-67 0.4,-62 Q-3.6,-61.4 -5.4,-65 Z" fill="#44699B" opacity="0.6"/>
+    <!-- right arm pumping forward, hand open -->
+    <path d="M10.8,-71.2 C13.6,-69 15.8,-66.2 17,-63.4 C18.2,-61 19,-58.6 19.4,-56.4 C21,-55.6 21.8,-53.8 21.2,-52 C20.6,-50 18.8,-49.4 17.6,-50.8 C16.6,-51.8 16.6,-53.6 17.2,-54.8 C16.6,-56.8 15.8,-58.8 14.6,-60.8 C13.2,-63.6 11.4,-66.2 9.4,-68.4 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M16.4,-62.4 Q17.7,-60.9 16.7,-59.2 M18.4,-53.4 L18.2,-51 M16.8,-53.8 L16.6,-51.4" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <!-- left arm swung back -->
+    <path d="M-9.2,-71 C-11.6,-68.4 -13.2,-65.4 -14,-62.4 C-14.8,-60.2 -15.2,-58 -15.4,-56 C-17,-55.2 -17.8,-53.4 -17.2,-51.6 C-17.6,-49.6 -15.8,-48.9 -14.6,-50.3 C-13.6,-51.3 -13.6,-53.1 -14.2,-54.3 C-13.6,-56.3 -12.8,-58.3 -11.6,-60.3 C-10.2,-63.1 -8.4,-65.7 -6.4,-67.9 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-12.6,-62.4 Q-13.9,-60.9 -12.9,-59.2 M-14.4,-53.4 L-14.2,-51 M-12.8,-53.8 L-12.6,-51.4" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <!-- neck + head leaning forward -->
+    <path d="M-1.6,-77.6 L4,-77.6 L4.9,-73 L-2.5,-73 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-10.4,-87 Q-10.6,-80.6 -6.2,-77.8 Q-0.6,-75.8 5.8,-77.4 Q11.4,-80 11.3,-87.2 Q11.2,-93.6 6.4,-96.8 Q1.8,-99.8 -3.6,-98.4 Q-9.6,-96.4 -10.2,-90.8 Q-10.5,-88.8 -10.4,-87 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-10.2,-88 Q-13,-87.2 -12,-84.8 Q-11,-83 -9.4,-83.8 L-9.6,-86.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M3,-88.6 Q5.8,-89.4 6,-86.6 Q6.1,-83.8 3.4,-84.8 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <ellipse cx="-6.2" cy="-84.4" rx="1.9" ry="1.2" fill="#C77B54" opacity="0.3"/>
+    <ellipse cx="-1.6" cy="-89.6" rx="3.4" ry="4.4" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M-4.8,-91.8 Q-1.6,-93.6 1.5,-91.9" fill="none" stroke="#2A211A" stroke-width="0.58" stroke-linecap="round"/>
+    <circle cx="-0.9" cy="-88.6" r="1.85" fill="#2A211A"/>
+    <circle cx="-1.7" cy="-90.9" r="0.6" fill="#FFFFFF"/>
+    <ellipse cx="7.2" cy="-89.4" rx="2.7" ry="3.6" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M4.7,-91.4 Q7.3,-92.8 9.7,-91.3" fill="none" stroke="#2A211A" stroke-width="0.58" stroke-linecap="round"/>
+    <circle cx="7.8" cy="-88.6" r="1.5" fill="#2A211A"/>
+    <circle cx="7.1" cy="-90.7" r="0.5" fill="#FFFFFF"/>
+    <path d="M-5.3,-96.6 Q-1.8,-98.4 1.9,-97.2 M4.9,-97.6 Q8.4,-98.6 11.7,-96.8" fill="none" stroke="#2A211A" stroke-width="0.75" stroke-linecap="round"/>
+    <path d="M-2.8,-85.4 Q-3.8,-84.5 -2.6,-83.9" fill="none" stroke="#2A211A" stroke-width="0.42" stroke-linecap="round"/>
+    <path d="M-5.4,-80.8 Q-0.8,-78.2 3.4,-80.6 Q1.4,-76.6 -1,-76.6 Q-3.4,-76.8 -5.4,-80.8 Z" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M-3.6,-77.8 Q-1,-79.4 1.5,-77.9" fill="none" stroke="#C96A4A" stroke-width="0.55" stroke-linecap="round"/>
+    <path d="M-10.6,-91 Q-12.2,-95.4 -9,-98 Q-6.4,-100.6 -3,-99.4 Q0.6,-101.4 4,-99 Q7.6,-99.8 9.2,-96.4 Q11.4,-93.6 10.2,-90.6 Q9,-88.2 7.2,-88.4 Q3.2,-90.4 -1.2,-89.8 Q-6.4,-89.4 -10.6,-91 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M-6.8,-96.6 Q-4.4,-98 -2,-96.8 M4.8,-98 Q7.2,-97 8.6,-94.8" fill="none" stroke="#4A3A2E" stroke-width="0.44" stroke-linecap="round"/>
+    <path d="M10.8,-92 Q12.2,-88 11.4,-83.4" fill="none" stroke="#E3B23C" stroke-width="0.55" stroke-linecap="round" opacity="1"/>
+  </g>
+
+  <!-- ================= ACTION · KNEE-TRAP VOLLEY (ref2 dynamics) ================= -->
+  <g id="nTrap">
+    <!-- planted right leg -->
+    <path d="M7.2,-49 C7.4,-42 7,-34 6,-26.5 C5.4,-21 5,-14 4.8,-7.6 Q11.6,-8.4 15.8,-6.6 Q19.8,-4.9 18.8,-2 Q18,0.5 13.8,0.3 L8.3,0.1 Q6.7,-0.1 7.1,-3 L7.8,-7.4 C8,-14 7.9,-21 7.6,-26.3 C7.2,-34 7,-42 7.2,-48.5 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M7.4,-27.4 Q5.7,-26.7 4,-27.4 M7.2,-8.2 Q5.7,-7.7 4.3,-8.2" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M13.4,-4.9 Q14.8,-4.4 16.2,-4.9 M11,-6.6 L10.8,-1.4 M9,-7 L8.8,-1.6" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M11,-6.9 L10.8,-1.5 M8.9,-7.1 L8.7,-1.6" stroke="#F5F0E4" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+    <!-- trapping left leg: thigh horizontal, shin down, flexed foot -->
+    <path d="M-2.6,-49 C-7,-48.6 -12.4,-47.6 -16.4,-45.4 Q-19.4,-43.6 -18.4,-41.4 C-15.4,-42.8 -11.4,-43.8 -7.4,-44.2 L-6.8,-41.4 Q-11.6,-40.8 -15.2,-39.6 C-16.6,-35.6 -16.4,-30.6 -14.8,-26.6 L-9.8,-27.6 Q-11,-31.6 -10.6,-35.4 C-7,-35 -2.8,-34.6 0.4,-34 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-15.6,-43.6 Q-13.8,-42.6 -11.8,-43.2" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M-14.8,-26.6 C-16.2,-23.6 -16.4,-20 -15.2,-16.8 L-15.2,-16.6 Q-17.4,-15.8 -18.6,-17.4 Q-20.2,-19.6 -18.6,-21.4 Q-16.8,-23.2 -14.4,-21.6 Q-12.4,-20.2 -11.4,-18 L-10,-18.6 Q-11.4,-22.4 -10.8,-26 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-17.8,-20.6 L-14.6,-18.8 M-16,-23 L-12.8,-21.2" stroke="#F5F0E4" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+    <path d="M-14.9,-25.4 Q-13.4,-24.8 -12,-25.6" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round" opacity="0.55"/>
+    <!-- shorts -->
+    <path d="M-7.5,-56.5 L9.5,-56.5 L10.5,-45.5 Q1,-43.4 -8.6,-46 Z" fill="#6E6353" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M3,-54.5 L9.4,-54.5 L9.4,-48 L3,-48 Z" fill="#D89A4A" opacity="0.85"/>
+    <path d="M-7.5,-56.5 L-1.5,-56.5 L-2,-45 Q-6.4,-45.6 -8.4,-46.6 Z" fill="#5A5147" opacity="0.9"/>
+    <!-- shirt leaning back, arms out for balance -->
+    <path d="M-12,-72.6 Q0.5,-76.8 12.9,-72 L14,-56.4 Q0.5,-53.2 -12.9,-56.2 Z" fill="#2F5DBA" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-12.9,-56.2 Q-6.4,-58.4 -1.9,-58.4 L-1.9,-55.6 Q-8.9,-55.3 -12.7,-56.2 Z" fill="#254B85" opacity="0.9"/>
+    <path d="M-3.4,-71.6 Q0.9,-72.9 4.5,-71.5 L5,-60.4 Q0.5,-59.6 -4,-60 Z" fill="#3A64A4" opacity="0.75"/>
+    <path d="M-12.7,-56.2 Q0.5,-53 14,-56.4" fill="none" stroke="#E3B23C" stroke-width="0.95" stroke-linecap="round"/>
+    <path d="M-2.9,-73 L0.3,-71 L3.5,-72.8" fill="none" stroke="#E3B23C" stroke-width="0.75" stroke-linecap="round"/>
+    <path d="M-4.5,-68.6 Q0,-67 0.4,-62 Q-3.6,-61.4 -5.4,-65 Z" fill="#44699B" opacity="0.6"/>
+    <!-- left arm out-down -->
+    <path d="M-11.4,-71.4 C-14.6,-68.8 -17.2,-65.6 -18.8,-62.4 C-19.8,-60.2 -20.4,-58 -20.6,-56 C-22.2,-55.2 -23,-53.4 -22.4,-51.6 C-21.8,-49.6 -20,-48.9 -18.8,-50.3 C-17.8,-51.3 -17.8,-53.1 -18.4,-54.3 C-17.8,-56.3 -17,-58.3 -15.8,-60.3 C-14.4,-63.1 -12.6,-65.7 -10.6,-67.9 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-15.6,-62.4 Q-16.9,-60.9 -15.9,-59.2 M-17.4,-53.4 L-17.2,-51 M-15.8,-53.8 L-15.6,-51.4" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <!-- right arm out-up -->
+    <path d="M11.4,-71.4 C14.8,-73.4 17.8,-76 20,-79 C21.4,-80.8 22.4,-82.6 23,-84.2 C24.7,-84.4 25.8,-86 25.4,-87.8 C25,-89.8 23.2,-90.5 21.8,-89.1 C20.8,-88.1 20.8,-86.3 21.4,-85.1 C20.6,-83.3 19.6,-81.5 18.4,-79.7 C16.4,-76.7 13.8,-74.1 11,-72.1 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M17.4,-77.4 Q16.1,-75.9 17.1,-74.2 M22,-85.4 L22.2,-87.8 M20.4,-85 L20.2,-87.4" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <!-- neck + head up, watching the ball -->
+    <path d="M-2.1,-77.6 L3.5,-77.6 L4.4,-73 L-3,-73 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-10.4,-87.4 Q-10.6,-81 -6.2,-78.2 Q-0.6,-76.2 5.8,-77.8 Q11.4,-80.2 11.3,-87.4 Q11.2,-93.8 6.4,-97 Q1.8,-100 -3.6,-98.6 Q-9.6,-96.6 -10.2,-91 Q-10.5,-89 -10.4,-87.4 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-10.2,-88.4 Q-13,-87.6 -12,-85.2 Q-11,-83.4 -9.4,-84.2 L-9.6,-87 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M3,-88.8 Q5.8,-89.6 6,-86.8 Q6.1,-84 3.4,-85 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <ellipse cx="-6.2" cy="-84.8" rx="1.9" ry="1.2" fill="#C77B54" opacity="0.3"/>
+    <ellipse cx="-1.6" cy="-89.8" rx="3.4" ry="4.4" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M-4.8,-91.8 Q-1.6,-93.6 1.5,-91.9" fill="none" stroke="#2A211A" stroke-width="0.58" stroke-linecap="round"/>
+    <circle cx="-2.2" cy="-88.4" r="1.85" fill="#2A211A"/>
+    <circle cx="-3" cy="-90.7" r="0.6" fill="#FFFFFF"/>
+    <ellipse cx="7.2" cy="-89.6" rx="2.7" ry="3.6" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M4.7,-91.6 Q7.3,-93 9.7,-91.5" fill="none" stroke="#2A211A" stroke-width="0.58" stroke-linecap="round"/>
+    <circle cx="7.8" cy="-88.8" r="1.5" fill="#2A211A"/>
+    <circle cx="7.1" cy="-90.9" r="0.5" fill="#FFFFFF"/>
+    <path d="M-5.3,-96.8 Q-1.8,-98.6 1.9,-97.4 M4.9,-97.8 Q8.4,-98.8 11.7,-97" fill="none" stroke="#2A211A" stroke-width="0.75" stroke-linecap="round"/>
+    <path d="M-2.8,-85.6 Q-3.8,-84.7 -2.6,-84.1" fill="none" stroke="#2A211A" stroke-width="0.42" stroke-linecap="round"/>
+    <path d="M-5.4,-81 Q-0.8,-78.4 3.4,-80.8 Q1.4,-76.8 -1,-76.8 Q-3.4,-77 -5.4,-81 Z" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M-3.6,-78 Q-1,-79.6 1.5,-78.1" fill="none" stroke="#C96A4A" stroke-width="0.55" stroke-linecap="round"/>
+    <path d="M-10.6,-91.2 Q-12.2,-95.6 -9,-98.2 Q-6.4,-100.8 -3,-99.6 Q0.6,-101.6 4,-99.2 Q7.6,-100 9.2,-96.6 Q11.4,-93.8 10.2,-90.8 Q9,-88.4 7.2,-88.6 Q3.2,-90.6 -1.2,-90 Q-6.4,-89.6 -10.6,-91.2 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M-6.8,-96.8 Q-4.4,-98.2 -2,-97 M4.8,-98.2 Q7.2,-97.2 8.6,-95" fill="none" stroke="#4A3A2E" stroke-width="0.44" stroke-linecap="round"/>
+    <path d="M10.8,-92.2 Q12.2,-88.2 11.4,-83.6" fill="none" stroke="#E3B23C" stroke-width="0.55" stroke-linecap="round" opacity="1"/>
+  </g>
+
+  <!-- ================= EXPRESSION HEADS (front, scale 5.6) ================= -->
+  <!-- 1 NEUTRAL -->
+  <g id="eNeutral">
+    <path d="M-11.9,-91 Q-13.6,-95.4 -10.4,-98 Q-8.6,-100.4 -5.4,-99.2 Q-2.6,-101.6 0.4,-99.6 Q3.4,-101.8 6.2,-99.4 Q9.6,-100.6 11,-97.4 Q13.4,-95.4 12.2,-91.8 Q12.9,-89.4 11.2,-88.2 Q7.6,-90.4 3.4,-89.8 Q-1.4,-89.2 -5.8,-89.6 Q-9.8,-89.8 -11.9,-91 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.48" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-88.4" rx="11.3" ry="11" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6"/>
+    <path d="M-11.6,-89.4 Q-13.8,-90.2 -13.4,-87.6 Q-13,-85.2 -11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M11.6,-89.4 Q13.8,-90.2 13.4,-87.6 Q13,-85.2 11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <ellipse cx="-7.4" cy="-84.4" rx="2" ry="1.3" fill="#C77B54" opacity="0.3"/>
+    <ellipse cx="7.4" cy="-84.4" rx="2" ry="1.3" fill="#C77B54" opacity="0.3"/>
+    <ellipse cx="-4.8" cy="-89.6" rx="3.5" ry="4.5" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <circle cx="-4.1" cy="-88.6" r="1.9" fill="#2A211A"/>
+    <circle cx="-4.9" cy="-90.9" r="0.62" fill="#FFFFFF"/>
+    <ellipse cx="4.8" cy="-89.6" rx="3.5" ry="4.5" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <circle cx="5.5" cy="-88.6" r="1.9" fill="#2A211A"/>
+    <circle cx="4.7" cy="-90.9" r="0.62" fill="#FFFFFF"/>
+    <path d="M-8.6,-96.4 Q-5,-98.4 -1.4,-97 M1.4,-97.4 Q5,-98.6 8.6,-96.6" fill="none" stroke="#2A211A" stroke-width="0.72" stroke-linecap="round"/>
+    <path d="M-4.6,-81 Q0,-78.2 4.6,-81" fill="none" stroke="#2A211A" stroke-width="0.5" stroke-linecap="round"/>
+  </g>
+  <!-- 2 GRIN -->
+  <g id="eGrin">
+    <path d="M-11.9,-91 Q-13.6,-95.4 -10.4,-98 Q-8.6,-100.4 -5.4,-99.2 Q-2.6,-101.6 0.4,-99.6 Q3.4,-101.8 6.2,-99.4 Q9.6,-100.6 11,-97.4 Q13.4,-95.4 12.2,-91.8 Q12.9,-89.4 11.2,-88.2 Q7.6,-90.4 3.4,-89.8 Q-1.4,-89.2 -5.8,-89.6 Q-9.8,-89.8 -11.9,-91 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.48" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-88.4" rx="11.3" ry="11" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6"/>
+    <path d="M-11.6,-89.4 Q-13.8,-90.2 -13.4,-87.6 Q-13,-85.2 -11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M11.6,-89.4 Q13.8,-90.2 13.4,-87.6 Q13,-85.2 11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <ellipse cx="-7.4" cy="-84.4" rx="2" ry="1.3" fill="#C77B54" opacity="0.3"/>
+    <ellipse cx="7.4" cy="-84.4" rx="2" ry="1.3" fill="#C77B54" opacity="0.3"/>
+    <ellipse cx="-4.8" cy="-90" rx="3.5" ry="4.4" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <circle cx="-4.1" cy="-89.2" r="1.9" fill="#2A211A"/>
+    <circle cx="-4.9" cy="-91.3" r="0.62" fill="#FFFFFF"/>
+    <ellipse cx="4.8" cy="-90" rx="3.5" ry="4.4" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <circle cx="5.5" cy="-89.2" r="1.9" fill="#2A211A"/>
+    <circle cx="4.7" cy="-91.3" r="0.62" fill="#FFFFFF"/>
+    <path d="M-8.8,-97 Q-5,-99.4 -1.2,-98 M1.2,-98.4 Q5,-99.6 8.8,-97.2" fill="none" stroke="#2A211A" stroke-width="0.72" stroke-linecap="round"/>
+    <path d="M-5.4,-81.2 Q0,-77.4 5.4,-81.2 Q3.4,-75.4 0,-75.4 Q-3.4,-75.4 -5.4,-81.2 Z" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M-3.6,-77.8 Q0,-80 3.6,-77.8" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <path d="M-3.4,-76.8 Q0,-75 3.4,-76.8 L3,-75.4 Q0,-74 -3,-75.4 Z" fill="#C96A4A"/>
+  </g>
+  <!-- 3 EFFORT (gritted determination) -->
+  <g id="eEffort">
+    <path d="M-11.9,-91 Q-13.6,-95.4 -10.4,-98 Q-8.6,-100.4 -5.4,-99.2 Q-2.6,-101.6 0.4,-99.6 Q3.4,-101.8 6.2,-99.4 Q9.6,-100.6 11,-97.4 Q13.4,-95.4 12.2,-91.8 Q12.9,-89.4 11.2,-88.2 Q7.6,-90.4 3.4,-89.8 Q-1.4,-89.2 -5.8,-89.6 Q-9.8,-89.8 -11.9,-91 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.48" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-88.4" rx="11.3" ry="11" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6"/>
+    <path d="M-11.6,-89.4 Q-13.8,-90.2 -13.4,-87.6 Q-13,-85.2 -11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M11.6,-89.4 Q13.8,-90.2 13.4,-87.6 Q13,-85.2 11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <ellipse cx="-7.4" cy="-84.4" rx="2" ry="1.3" fill="#C77B54" opacity="0.3"/>
+    <ellipse cx="7.4" cy="-84.4" rx="2" ry="1.3" fill="#C77B54" opacity="0.3"/>
+    <ellipse cx="-4.8" cy="-89.4" rx="3.5" ry="4.3" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <path d="M-8.1,-92.4 Q-4.8,-93.4 -1.5,-92.2" fill="none" stroke="#2A211A" stroke-width="0.55" stroke-linecap="round"/>
+    <circle cx="-4.1" cy="-88.8" r="1.8" fill="#2A211A"/>
+    <circle cx="-4.9" cy="-90.9" r="0.6" fill="#FFFFFF"/>
+    <ellipse cx="4.8" cy="-89.4" rx="3.5" ry="4.3" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <path d="M1.5,-92.2 Q4.8,-93.4 8.1,-92.4" fill="none" stroke="#2A211A" stroke-width="0.55" stroke-linecap="round"/>
+    <circle cx="5.5" cy="-88.8" r="1.8" fill="#2A211A"/>
+    <circle cx="4.7" cy="-90.9" r="0.6" fill="#FFFFFF"/>
+    <path d="M-8.9,-97.4 Q-5.3,-95.6 -1.5,-96.8 M1.5,-97.2 Q5.3,-96 8.9,-97.6" fill="none" stroke="#2A211A" stroke-width="0.72" stroke-linecap="round"/>
+    <path d="M-4.6,-80.6 Q0,-78.6 4.6,-80.6 L4.2,-78.2 Q0,-76.8 -4.2,-78.2 Z" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M-3.2,-79.2 L-2,-78.4 M-0.8,-79 L0.4,-78.2 M1.2,-79 L2.4,-78.2" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round"/>
+  </g>
+  <!-- 4 LAUGH (eyes closed) -->
+  <g id="eLaugh">
+    <path d="M-11.9,-91 Q-13.6,-95.4 -10.4,-98 Q-8.6,-100.4 -5.4,-99.2 Q-2.6,-101.6 0.4,-99.6 Q3.4,-101.8 6.2,-99.4 Q9.6,-100.6 11,-97.4 Q13.4,-95.4 12.2,-91.8 Q12.9,-89.4 11.2,-88.2 Q7.6,-90.4 3.4,-89.8 Q-1.4,-89.2 -5.8,-89.6 Q-9.8,-89.8 -11.9,-91 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.48" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-88.4" rx="11.3" ry="11" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6"/>
+    <path d="M-11.6,-89.4 Q-13.8,-90.2 -13.4,-87.6 Q-13,-85.2 -11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M11.6,-89.4 Q13.8,-90.2 13.4,-87.6 Q13,-85.2 11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <ellipse cx="-7.6" cy="-83.8" rx="2.2" ry="1.4" fill="#C77B54" opacity="0.35"/>
+    <ellipse cx="7.6" cy="-83.8" rx="2.2" ry="1.4" fill="#C77B54" opacity="0.35"/>
+    <path d="M-8,-89.6 Q-4.8,-92.6 -1.6,-89.6" fill="none" stroke="#2A211A" stroke-width="0.6" stroke-linecap="round"/>
+    <path d="M1.6,-89.6 Q4.8,-92.6 8,-89.6" fill="none" stroke="#2A211A" stroke-width="0.6" stroke-linecap="round"/>
+    <path d="M-8.8,-96.6 Q-5,-98.8 -1.2,-97.6 M1.2,-98 Q5,-99.2 8.8,-97" fill="none" stroke="#2A211A" stroke-width="0.72" stroke-linecap="round"/>
+    <path d="M-5.6,-81 Q0,-76.8 5.6,-81 Q3.6,-74.6 0,-74.6 Q-3.6,-74.6 -5.6,-81 Z" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M-3.8,-77.6 Q0,-80 3.8,-77.6" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <path d="M-3.6,-76 Q0,-74 3.6,-76 L3.2,-74.8 Q0,-73.4 -3.2,-74.8 Z" fill="#C96A4A"/>
+  </g>
+  <!-- 5 SAD-QUIET -->
+  <g id="eSad">
+    <path d="M-11.9,-91 Q-13.6,-95.4 -10.4,-98 Q-8.6,-100.4 -5.4,-99.2 Q-2.6,-101.6 0.4,-99.6 Q3.4,-101.8 6.2,-99.4 Q9.6,-100.6 11,-97.4 Q13.4,-95.4 12.2,-91.8 Q12.9,-89.4 11.2,-88.2 Q7.6,-90.4 3.4,-89.8 Q-1.4,-89.2 -5.8,-89.6 Q-9.8,-89.8 -11.9,-91 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.48" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-88.4" rx="11.3" ry="11" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6"/>
+    <path d="M-11.6,-89.4 Q-13.8,-90.2 -13.4,-87.6 Q-13,-85.2 -11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M11.6,-89.4 Q13.8,-90.2 13.4,-87.6 Q13,-85.2 11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <ellipse cx="-4.8" cy="-89" rx="3.5" ry="4.4" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <circle cx="-4.2" cy="-87.6" r="1.85" fill="#2A211A"/>
+    <circle cx="-5" cy="-90.4" r="0.6" fill="#FFFFFF"/>
+    <path d="M-8.1,-92.6 Q-4.8,-91.6 -1.5,-92.4" fill="none" stroke="#2A211A" stroke-width="0.55" stroke-linecap="round"/>
+    <ellipse cx="4.8" cy="-89" rx="3.5" ry="4.4" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.44"/>
+    <circle cx="5.4" cy="-87.6" r="1.85" fill="#2A211A"/>
+    <circle cx="4.6" cy="-90.4" r="0.6" fill="#FFFFFF"/>
+    <path d="M1.5,-92.4 Q4.8,-91.6 8.1,-92.6" fill="none" stroke="#2A211A" stroke-width="0.55" stroke-linecap="round"/>
+    <path d="M-8.9,-96.2 Q-5.3,-97.6 -1.5,-96.6 M1.5,-96.8 Q5.3,-97.8 8.9,-96.4" fill="none" stroke="#2A211A" stroke-width="0.72" stroke-linecap="round"/>
+    <path d="M-3.8,-79 Q0,-80.6 3.8,-79" fill="none" stroke="#2A211A" stroke-width="0.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- ================= NONO v3 · BACK ================= -->
+  <g id="nB">
+    <path d="M-6.9,-27.5 C-6.4,-21 -5.9,-14 -5.7,-8.4 L-1.7,-8.4 C-1.9,-14 -2.1,-21 -2.2,-27.5 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-9,-48 C-9.4,-41 -8.6,-33.5 -7.4,-27.5 L-2,-27.5 C-2.6,-33.5 -2.7,-41 -2.6,-48 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M6.9,-27.5 C6.4,-21 5.9,-14 5.7,-8.4 L1.7,-8.4 C1.9,-14 2.1,-21 2.2,-27.5 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M9,-48 C9.4,-41 8.6,-33.5 7.4,-27.5 L2,-27.5 C2.6,-33.5 2.7,-41 2.6,-48 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-2.2,-8.4 Q-6.6,-8 -8.8,-5.6 Q-10.2,-3.4 -8.4,-1.4 Q-6.2,0.2 -2.4,0.1 L0.4,0 Q2,0 1.6,-2.8 L1,-7.8 Q-0.4,-8.5 -2.2,-8.4 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M2.2,-8.4 Q6.6,-8 8.8,-5.6 Q10.2,-3.4 8.4,-1.4 Q6.2,0.2 2.4,0.1 L-0.4,0 Q-2,0 -1.6,-2.8 L-1,-7.8 Q0.4,-8.5 2.2,-8.4 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-7.4,-3.4 L-7.2,-1 M7.4,-3.4 L7.2,-1" fill="none" stroke="#2A211A" stroke-width="0.36" stroke-linecap="round" opacity="0.5"/>
+    <path d="M-12,-56 L12,-56 L13,-46.5 Q0,-44 -13,-46.5 Z" fill="#6E6353" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-12,-56 L-5,-56 L-5.5,-44.6 Q-10.2,-45.2 -12.6,-46.6 Z" fill="#5A5147" opacity="0.9"/>
+    <path d="M-13.5,-73 Q0,-76.5 13.5,-72.5 L17,-70.5 Q18.4,-66.5 17,-63 L13.6,-63.6 L14.5,-56.5 Q0,-53 -14.5,-56 L-13.6,-63.6 L-17,-63 Q-18.4,-66.5 -17,-70.5 Z" fill="#2F5DBA" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-14.5,-56 Q-7,-58.4 -2,-58.4 L-2,-55.6 Q-9,-55.3 -14.2,-56 Z" fill="#254B85" opacity="0.9"/>
+    <path d="M-3.5,-71.5 Q0,-72.8 3.5,-71.5 L3.9,-60 Q0,-59.2 -3.9,-59.6 Z" fill="#3A64A4" opacity="0.75"/>
+    <path d="M-14.2,-56 Q0,-52.6 14.5,-56.5" fill="none" stroke="#E3B23C" stroke-width="0.85" stroke-linecap="round"/>
+    <path d="M-6.8,-68.4 Q-3,-66.8 -4,-61.8 Q-7.4,-61 -9,-65 Z" fill="#44699B" opacity="0.55"/>
+    <path d="M14.6,-62.4 C17,-60.4 18.8,-58 19.6,-55.6 C20.4,-53.6 20.8,-51.8 20.9,-50.4 C22.3,-49.6 22.9,-47.8 22.5,-46.2 C22,-44.3 20.3,-43.7 19.1,-45 C18.2,-46 18.2,-47.7 18.5,-48.9 C18.2,-51.2 17.6,-53.4 16.6,-55.6 C15.6,-58 14.2,-60.4 12.6,-62.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-14.6,-62.4 C-17,-60.4 -18.8,-58 -19.6,-55.6 C-20.4,-53.6 -20.8,-51.8 -20.9,-50.4 C-22.3,-49.6 -22.9,-47.8 -22.5,-46.2 C-22,-44.3 -20.3,-43.7 -19.1,-45 C-18.2,-46 -18.2,-47.7 -18.5,-48.9 C-18.2,-51.2 -17.6,-53.4 -16.6,-55.6 C-15.6,-58 -14.2,-60.4 -12.6,-62.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <path d="M-2.6,-77.4 L2.6,-77.4 L3.1,-72.6 L-3.1,-72.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-88.4" rx="11.3" ry="11" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.6"/>
+    <path d="M-11.6,-89.4 Q-13.8,-90.2 -13.4,-87.6 Q-13,-85.2 -11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M11.6,-89.4 Q13.8,-90.2 13.4,-87.6 Q13,-85.2 11.2,-86 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M-11.9,-91 Q-13.8,-95.6 -10.4,-98.2 Q-8.4,-100.6 -5,-99.4 Q-2.2,-101.8 0.8,-99.6 Q3.8,-101.8 6.6,-99.4 Q10,-100.6 11.2,-97.2 Q13.6,-95.2 12.2,-91.6 Q12.2,-85.4 10.4,-82 Q7.6,-79.8 3,-79.4 Q-2.6,-79.2 -7.6,-80.6 Q-11.4,-82.4 -11.9,-87 Q-12.3,-89 -11.9,-91 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.48" stroke-linejoin="round"/>
+    <path d="M-8.4,-95.6 Q-6,-97.4 -3.4,-96.2 M2.6,-97.8 Q5.4,-98.8 7.4,-96.6 M-6.4,-88 Q-3,-89.6 1,-88.8 Q4.6,-88.2 7.6,-86.4" fill="none" stroke="#4A3A2E" stroke-width="0.42" stroke-linecap="round"/>
+    <path d="M-3.4,-79.8 L3.4,-79.8 L3,-77.6 L-3,-77.6 Z" fill="#231B15" opacity="0.9"/>
+    <path d="M12.4,-92 Q13.8,-88 13,-83.4" fill="none" stroke="#E3B23C" stroke-width="0.5" stroke-linecap="round" opacity="1"/>
+  </g>
+
+  <!-- ================= ACTION · DRIBBLING RUN (ref3 energy) ================= -->
+  <g id="nDribble">
+    <path d="M-2.4,-49 C-6.4,-46.4 -10.4,-42.4 -13.4,-37.6 C-15.6,-34 -17.2,-30 -17.6,-26.4 Q-19.4,-25.2 -18.8,-23.2 C-20.8,-20.4 -22.2,-17 -22.4,-13.8 Q-24.4,-12.6 -23.8,-10.4 Q-23.2,-8.2 -20.9,-9.2 Q-18.9,-10.2 -17.6,-13 C-16,-16.2 -14.2,-19.4 -12,-22.2 C-9,-26.4 -5.6,-30.4 -2.6,-33.8 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-14.4,-30.4 Q-12.4,-29.4 -10.6,-30.6" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M-23.4,-10.6 Q-24.8,-11.6 -24.2,-13.2 Q-23.6,-14.8 -21.8,-14 Q-20,-13.2 -20.6,-11.4 Q-21.4,-9.6 -23.4,-10.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-22.8,-12.4 L-21.6,-10.2 M-21.2,-13.4 L-20,-11.2" stroke="#F5F0E4" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+    <path d="M3.6,-49 C7.2,-46.6 10.4,-43 12.6,-38.6 C14.4,-35 15.6,-31 16,-27.4 Q17.8,-26.2 17.2,-24.2 C18.6,-21.4 19.6,-18 19.6,-14.6 Q21.4,-13.2 20.6,-11.2 Q19.8,-9.2 17.7,-10.4 Q15.9,-11.6 16.4,-14.4 C15.4,-17.6 14.4,-20.8 12.8,-23.6 C10.4,-27.8 7.4,-31.6 4.2,-34.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M12.2,-30 Q10.2,-29 8.4,-30.2" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M20.4,-10.8 Q21.9,-11.6 21.5,-13.3 Q21,-15 19.1,-14.4 Q17.3,-13.7 17.7,-11.8 Q18.2,-10 20.4,-10.8 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M19.9,-12.6 L18.6,-10.4 M18.2,-13.6 L17,-11.4" stroke="#F5F0E4" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+    <path d="M-8.5,-56.5 L9.5,-56.5 L10.6,-46.5 Q1,-44.4 -9.4,-46.8 Z" fill="#6E6353" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M3,-54.5 L9.4,-54.5 L9.4,-48.5 L3,-48.5 Z" fill="#D89A4A" opacity="0.85"/>
+    <path d="M-8.5,-56.5 L-2,-56.5 L-2.6,-45.4 Q-7.2,-46 -9.4,-47 Z" fill="#5A5147" opacity="0.9"/>
+    <path d="M-10.5,-73.4 Q1.5,-77.6 12.5,-72.6 L14.4,-56.6 Q1,-53.4 -11.6,-56.4 Z" fill="#2F5DBA" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-11.6,-56.4 Q-5,-58.6 -0.4,-58.6 L-0.4,-55.8 Q-7.4,-55.5 -11.4,-56.4 Z" fill="#254B85" opacity="0.9"/>
+    <path d="M-2.4,-71.6 Q2,-72.9 5.6,-71.5 L6.1,-60.4 Q1.6,-59.6 -2.9,-60 Z" fill="#3A64A4" opacity="0.75"/>
+    <path d="M-11.4,-56.4 Q1,-53.2 14.4,-56.6" fill="none" stroke="#E3B23C" stroke-width="0.95" stroke-linecap="round"/>
+    <path d="M-2.8,-73 L0.4,-71 L3.6,-72.8" fill="none" stroke="#E3B23C" stroke-width="0.75" stroke-linecap="round"/>
+    <path d="M-4.5,-68.6 Q0,-67 0.4,-62 Q-3.6,-61.4 -5.4,-65 Z" fill="#44699B" opacity="0.6"/>
+    <path d="M10.8,-71.2 C13.6,-69 15.8,-66.2 17,-63.4 C18.2,-61 19,-58.6 19.4,-56.4 C21,-55.6 21.8,-53.8 21.2,-52 C20.6,-50 18.8,-49.4 17.6,-50.8 C16.6,-51.8 16.6,-53.6 17.2,-54.8 C16.6,-56.8 15.8,-58.8 14.6,-60.8 C13.2,-63.6 11.4,-66.2 9.4,-68.4 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M16.4,-62.4 Q17.7,-60.9 16.7,-59.2 M18.4,-53.4 L18.2,-51 M16.8,-53.8 L16.6,-51.4" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <path d="M-9.2,-71 C-11.6,-68.4 -13.2,-65.4 -14,-62.4 C-14.8,-60.2 -15.2,-58 -15.4,-56 C-17,-55.2 -17.8,-53.4 -17.2,-51.6 C-17.6,-49.6 -15.8,-48.9 -14.6,-50.3 C-13.6,-51.3 -13.6,-53.1 -14.2,-54.3 C-13.6,-56.3 -12.8,-58.3 -11.6,-60.3 C-10.2,-63.1 -8.4,-65.7 -6.4,-67.9 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-12.6,-62.4 Q-13.9,-60.9 -12.9,-59.2 M-14.4,-53.4 L-14.2,-51 M-12.8,-53.8 L-12.6,-51.4" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <path d="M-1.6,-77.6 L4,-77.6 L4.9,-73 L-2.5,-73 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-10.4,-87 Q-10.6,-80.6 -6.2,-77.8 Q-0.6,-75.8 5.8,-77.4 Q11.4,-80 11.3,-87.2 Q11.2,-93.6 6.4,-96.8 Q1.8,-99.8 -3.6,-98.4 Q-9.6,-96.4 -10.2,-90.8 Q-10.5,-88.8 -10.4,-87 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-10.2,-88 Q-13,-87.2 -12,-84.8 Q-11,-83 -9.4,-83.8 L-9.6,-86.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M3,-88.6 Q5.8,-89.4 6,-86.6 Q6.1,-83.8 3.4,-84.8 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <ellipse cx="-6.2" cy="-84.4" rx="1.9" ry="1.2" fill="#C77B54" opacity="0.3"/>
+    <ellipse cx="-1.6" cy="-89.6" rx="3.4" ry="4.4" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M-4.8,-91.8 Q-1.6,-93.6 1.5,-91.9" fill="none" stroke="#2A211A" stroke-width="0.58" stroke-linecap="round"/>
+    <circle cx="-0.9" cy="-88.6" r="1.85" fill="#2A211A"/>
+    <circle cx="-1.7" cy="-90.9" r="0.6" fill="#FFFFFF"/>
+    <ellipse cx="7.2" cy="-89.4" rx="2.7" ry="3.6" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M4.7,-91.4 Q7.3,-92.8 9.7,-91.3" fill="none" stroke="#2A211A" stroke-width="0.58" stroke-linecap="round"/>
+    <circle cx="7.8" cy="-88.6" r="1.5" fill="#2A211A"/>
+    <circle cx="7.1" cy="-90.7" r="0.5" fill="#FFFFFF"/>
+    <path d="M-5.3,-96.6 Q-1.8,-98.4 1.9,-97.2 M4.9,-97.6 Q8.4,-98.6 11.7,-96.8" fill="none" stroke="#2A211A" stroke-width="0.75" stroke-linecap="round"/>
+    <path d="M-2.8,-85.4 Q-3.8,-84.5 -2.6,-83.9" fill="none" stroke="#2A211A" stroke-width="0.42" stroke-linecap="round"/>
+    <path d="M-5.4,-80.8 Q-0.8,-78.2 3.4,-80.6 Q1.4,-76.6 -1,-76.6 Q-3.4,-76.8 -5.4,-80.8 Z" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M-3.6,-77.8 Q-1,-79.4 1.5,-77.9" fill="none" stroke="#C96A4A" stroke-width="0.55" stroke-linecap="round"/>
+    <path d="M-10.6,-91 Q-12.2,-95.4 -9,-98 Q-6.4,-100.6 -3,-99.4 Q0.6,-101.4 4,-99 Q7.6,-99.8 9.2,-96.4 Q11.4,-93.6 10.2,-90.6 Q9,-88.2 7.2,-88.4 Q3.2,-90.4 -1.2,-89.8 Q-6.4,-89.4 -10.6,-91 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M-6.8,-96.6 Q-4.4,-98 -2,-96.8 M4.8,-98 Q7.2,-97 8.6,-94.8" fill="none" stroke="#4A3A2E" stroke-width="0.44" stroke-linecap="round"/>
+    <path d="M10.8,-92 Q12.2,-88 11.4,-83.4" fill="none" stroke="#E3B23C" stroke-width="0.55" stroke-linecap="round" opacity="1"/>
+    <!-- ball at the feet -->
+    <circle cx="27" cy="-6.5" r="5.4" fill="#F5F0E4" stroke="#2A211A" stroke-width="0.5"/>
+    <path d="M27,-9.6 L28.6,-8.4 L28,-6.4 L26,-6.4 L25.4,-8.4 Z" fill="#2A211A"/>
+    <path d="M20,-11 Q24,-13.6 27,-13.4 M18,-7 Q22,-9.6 26,-9.8" fill="none" stroke="#F5F0E4" stroke-width="0.8" stroke-dasharray="2.6 2.2" opacity="0.8"/>
+  </g>
+
+  <!-- ================= ACTION · KNEE-TRAP VOLLEY (ref2 dynamics) ================= -->
+  <g id="nTrap">
+    <path d="M7.2,-49 C7.4,-42 7,-34 6,-26.5 C5.4,-21 5,-14 4.8,-7.6 Q11.6,-8.4 15.8,-6.6 Q19.8,-4.9 18.8,-2 Q18,0.5 13.8,0.3 L8.3,0.1 Q6.7,-0.1 7.1,-3 L7.8,-7.4 C8,-14 7.9,-21 7.6,-26.3 C7.2,-34 7,-42 7.2,-48.5 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M7.4,-27.4 Q5.7,-26.7 4,-27.4 M7.2,-8.2 Q5.7,-7.7 4.3,-8.2" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M13.4,-4.9 Q14.8,-4.4 16.2,-4.9 M11,-6.6 L10.8,-1.4 M9,-7 L8.8,-1.6" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M11,-6.9 L10.8,-1.5 M8.9,-7.1 L8.7,-1.6" stroke="#F5F0E4" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+    <path d="M-2.6,-49 C-7,-48.6 -12.4,-47.6 -16.4,-45.4 Q-19.4,-43.6 -18.4,-41.4 C-15.4,-42.8 -11.4,-43.8 -7.4,-44.2 L-6.8,-41.4 Q-11.6,-40.8 -15.2,-39.6 C-16.6,-35.6 -16.4,-30.6 -14.8,-26.6 L-9.8,-27.6 Q-11,-31.6 -10.6,-35.4 C-7,-35 -2.8,-34.6 0.4,-34 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-15.6,-43.6 Q-13.8,-42.6 -11.8,-43.2" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M-14.8,-26.6 C-16.2,-23.6 -16.4,-20 -15.2,-16.8 L-15.2,-16.6 Q-17.4,-15.8 -18.6,-17.4 Q-20.2,-19.6 -18.6,-21.4 Q-16.8,-23.2 -14.4,-21.6 Q-12.4,-20.2 -11.4,-18 L-10,-18.6 Q-11.4,-22.4 -10.8,-26 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-17,-20.2 L-15,-19 M-15.8,-22 L-13.8,-20.6" stroke="#F5F0E4" stroke-width="1" stroke-linecap="round" fill="none"/>
+    <path d="M-14.9,-25.4 Q-13.4,-24.8 -12,-25.6" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M-7.5,-56.5 L9.5,-56.5 L10.5,-45.5 Q1,-43.4 -8.6,-46 Z" fill="#6E6353" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M3,-54.5 L9.4,-54.5 L9.4,-48 L3,-48 Z" fill="#D89A4A" opacity="0.85"/>
+    <path d="M-7.5,-56.5 L-1.5,-56.5 L-2,-45 Q-6.4,-45.6 -8.4,-46.6 Z" fill="#5A5147" opacity="0.9"/>
+    <path d="M-12,-72.6 Q0.5,-76.8 12.9,-72 L14,-56.4 Q0.5,-53.2 -12.9,-56.2 Z" fill="#2F5DBA" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-12.9,-56.2 Q-6.4,-58.4 -1.9,-58.4 L-1.9,-55.6 Q-8.9,-55.3 -12.7,-56.2 Z" fill="#254B85" opacity="0.9"/>
+    <path d="M-3.4,-71.6 Q0.9,-72.9 4.5,-71.5 L5,-60.4 Q0.5,-59.6 -4,-60 Z" fill="#3A64A4" opacity="0.75"/>
+    <path d="M-12.7,-56.2 Q0.5,-53 14,-56.4" fill="none" stroke="#E3B23C" stroke-width="0.95" stroke-linecap="round"/>
+    <path d="M-2.9,-73 L0.3,-71 L3.5,-72.8" fill="none" stroke="#E3B23C" stroke-width="0.75" stroke-linecap="round"/>
+    <path d="M-4.5,-68.6 Q0,-67 0.4,-62 Q-3.6,-61.4 -5.4,-65 Z" fill="#44699B" opacity="0.6"/>
+    <path d="M-11.4,-71.4 C-14.6,-68.8 -17.2,-65.6 -18.8,-62.4 C-19.8,-60.2 -20.4,-58 -20.6,-56 C-22.2,-55.2 -23,-53.4 -22.4,-51.6 C-21.8,-49.6 -20,-48.9 -18.8,-50.3 C-17.8,-51.3 -17.8,-53.1 -18.4,-54.3 C-17.8,-56.3 -17,-58.3 -15.8,-60.3 C-14.4,-63.1 -12.6,-65.7 -10.6,-67.9 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-15.6,-62.4 Q-16.9,-60.9 -15.9,-59.2 M-17.4,-53.4 L-17.2,-51 M-15.8,-53.8 L-15.6,-51.4" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <path d="M11.4,-71.4 C14.8,-73.4 17.8,-76 20,-79 C21.4,-80.8 22.4,-82.6 23,-84.2 C24.7,-84.4 25.8,-86 25.4,-87.8 C25,-89.8 23.2,-90.5 21.8,-89.1 C20.8,-88.1 20.8,-86.3 21.4,-85.1 C20.6,-83.3 19.6,-81.5 18.4,-79.7 C16.4,-76.7 13.8,-74.1 11,-72.1 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M17.4,-77.4 Q16.1,-75.9 17.1,-74.2 M22,-85.4 L22.2,-87.8 M20.4,-85 L20.2,-87.4" fill="none" stroke="#2A211A" stroke-width="0.4" stroke-linecap="round"/>
+    <path d="M-2.1,-77.6 L3.5,-77.6 L4.4,-73 L-3,-73 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-10.4,-87.4 Q-10.6,-81 -6.2,-78.2 Q-0.6,-76.2 5.8,-77.8 Q11.4,-80.2 11.3,-87.4 Q11.2,-93.8 6.4,-97 Q1.8,-100 -3.6,-98.6 Q-9.6,-96.6 -10.2,-91 Q-10.5,-89 -10.4,-87.4 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.66" stroke-linejoin="round"/>
+    <path d="M-10.2,-88.4 Q-13,-87.6 -12,-85.2 Q-11,-83.4 -9.4,-84.2 L-9.6,-87 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M3,-88.8 Q5.8,-89.6 6,-86.8 Q6.1,-84 3.4,-85 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.48"/>
+    <ellipse cx="-6.2" cy="-84.8" rx="1.9" ry="1.2" fill="#C77B54" opacity="0.3"/>
+    <ellipse cx="-1.6" cy="-89.8" rx="3.4" ry="4.4" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M-4.8,-91.8 Q-1.6,-93.6 1.5,-91.9" fill="none" stroke="#2A211A" stroke-width="0.58" stroke-linecap="round"/>
+    <circle cx="-2.2" cy="-88.4" r="1.85" fill="#2A211A"/>
+    <circle cx="-3" cy="-90.7" r="0.6" fill="#FFFFFF"/>
+    <ellipse cx="7.2" cy="-89.6" rx="2.7" ry="3.6" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.48"/>
+    <path d="M4.7,-91.6 Q7.3,-93 9.7,-91.5" fill="none" stroke="#2A211A" stroke-width="0.58" stroke-linecap="round"/>
+    <circle cx="7.8" cy="-88.8" r="1.5" fill="#2A211A"/>
+    <circle cx="7.1" cy="-90.9" r="0.5" fill="#FFFFFF"/>
+    <path d="M-5.3,-96.8 Q-1.8,-98.6 1.9,-97.4 M4.9,-97.8 Q8.4,-98.8 11.7,-97" fill="none" stroke="#2A211A" stroke-width="0.75" stroke-linecap="round"/>
+    <path d="M-2.8,-85.6 Q-3.8,-84.7 -2.6,-84.1" fill="none" stroke="#2A211A" stroke-width="0.42" stroke-linecap="round"/>
+    <path d="M-5.4,-81 Q-0.8,-78.4 3.4,-80.8 Q1.4,-76.8 -1,-76.8 Q-3.4,-77 -5.4,-81 Z" fill="#FFFFFF" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M-3.6,-78 Q-1,-79.6 1.5,-78.1" fill="none" stroke="#C96A4A" stroke-width="0.55" stroke-linecap="round"/>
+    <path d="M-10.6,-91.2 Q-12.2,-95.6 -9,-98.2 Q-6.4,-100.8 -3,-99.6 Q0.6,-101.6 4,-99.2 Q7.6,-100 9.2,-96.6 Q11.4,-93.8 10.2,-90.8 Q9,-88.4 7.2,-88.6 Q3.2,-90.6 -1.2,-90 Q-6.4,-89.6 -10.6,-91.2 Z" fill="#231B15" stroke="#2A211A" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M-6.8,-96.8 Q-4.4,-98.2 -2,-97 M4.8,-98.2 Q7.2,-97.2 8.6,-95" fill="none" stroke="#4A3A2E" stroke-width="0.44" stroke-linecap="round"/>
+    <path d="M10.8,-92.2 Q12.2,-88.2 11.4,-83.6" fill="none" stroke="#E3B23C" stroke-width="0.55" stroke-linecap="round" opacity="1"/>
+    <!-- ball at the knee -->
+    <circle cx="-24.5" cy="-33.5" r="5.4" fill="#F5F0E4" stroke="#2A211A" stroke-width="0.5"/>
+    <path d="M-24.5,-36.6 L-22.9,-35.4 L-23.5,-33.4 L-25.5,-33.4 L-26.1,-35.4 Z" fill="#2A211A"/>
+    <path d="M-31,-37 Q-27.5,-39.5 -24.5,-39.4" fill="none" stroke="#F5F0E4" stroke-width="0.8" stroke-dasharray="2.6 2.2" opacity="0.8"/>
+  </g>
+
+  <!-- ================= HAND detail (open palm + grip) ================= -->
+  <g id="handOpen">
+    <path d="M-6.5,4.5 C-8.5,3.2 -9.4,0.9 -9,-1.6 L-9.6,-4.4 Q-9.8,-6 -8.4,-6.2 Q-7,-6.4 -6.6,-4.8 L-5.8,-1.8 L-5.4,-9.4 Q-5.3,-11 -3.9,-10.9 Q-2.6,-10.8 -2.6,-9.2 L-2.8,-1.6 L-1.9,-10.2 Q-1.7,-11.8 -0.3,-11.6 Q1,-11.4 0.9,-9.8 L0.6,-1.4 L2.1,-9.4 Q2.4,-11 3.7,-10.6 Q5,-10.2 4.6,-8.6 L3,-1 L4.9,-6.4 Q5.4,-7.9 6.7,-7.3 Q7.9,-6.7 7.4,-5.2 L5,-2 Q6.4,0.2 6,3 Q5.4,6.4 2.4,7.4 Q-1.4,8.6 -4,7 Q-5.9,6 -6.5,4.5 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.28" stroke-linejoin="round"/>
+    <path d="M-4.6,1.6 Q-2.4,2.8 0.2,2.6 M2.6,2 Q4.4,1.2 5.2,-0.4" fill="none" stroke="#2A211A" stroke-width="0.22" stroke-linecap="round"/>
+    <path d="M-8.7,-2.6 Q-7.6,-3 -7,-2.2" fill="none" stroke="#2A211A" stroke-width="0.22" stroke-linecap="round"/>
+  </g>
+  <g id="handGrip">
+    <path d="M-7,2.6 C-8.4,1 -8.8,-1.2 -8,-3.2 L-6.4,-6.8 Q-5.6,-8.3 -4.3,-7.6 Q-3.1,-7 -3.6,-5.4 L-4.4,-2.8 L-1.4,-7.6 Q-0.6,-9 0.7,-8.2 Q1.9,-7.5 1.3,-6 L-0.6,-1.8 L2.9,-6.6 Q3.9,-7.9 5,-6.9 Q6,-5.9 5.1,-4.6 L1.9,-0.6 L5.5,-3.4 Q6.7,-4.2 7.4,-3 Q8,-1.8 6.9,-0.9 L2.6,2.6 Q0.2,4.6 -2.6,4.4 Q-5.4,4.2 -7,2.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.28" stroke-linejoin="round"/>
+    <path d="M-4.4,-1 Q-2,0.2 0.8,-0.4 M2.4,-0.9 Q4.2,-1.7 5.4,-3.2" fill="none" stroke="#2A211A" stroke-width="0.22" stroke-linecap="round"/>
+  </g>
+
+  <!-- ================= BARE FOOT detail (side + top, 2 chalk stripes) ================= -->
+  <g id="footSide">
+    <path d="M-9.5,-4.4 C-7.4,-5.6 -4,-6.2 0.4,-6 L4.4,-5.6 C7.6,-5.2 9.8,-4.4 10.6,-2.8 Q11.4,-1 9.8,-0.4 C7,-0.5 3,-0.6 -2.4,-0.5 Q-7.4,-0.4 -9.6,-1.4 Q-11,-2.2 -10.6,-3.2 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.34" stroke-linejoin="round"/>
+    <path d="M-11.6,-3 Q-13.4,-2.4 -13,-0.8 Q-12.6,0.6 -10.8,0.4 L-9.8,-1.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.34" stroke-linejoin="round"/>
+    <path d="M4.6,-5.7 L4.2,-0.8 M7.2,-5 L7,-0.7" stroke="#F5F0E4" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+    <path d="M-8.6,-1.3 L8.4,-1.5" fill="none" stroke="#2A211A" stroke-width="0.24" stroke-linecap="round" opacity="0.5"/>
+    <path d="M9.2,-2.6 Q10.6,-2.4 10.2,-1.2" fill="none" stroke="#2A211A" stroke-width="0.24" stroke-linecap="round"/>
+  </g>
+  <g id="footTop">
+    <path d="M-4.4,-8.6 Q0,-9.6 4.4,-8.6 Q6.8,-6.6 7.2,-3.4 Q7.5,-0.6 4,-0.4 L-4,-0.4 Q-7.5,-0.6 -7.2,-3.4 Q-6.8,-6.6 -4.4,-8.6 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="0.34" stroke-linejoin="round"/>
+    <path d="M-2.6,-8.4 Q0,-9.2 2.6,-8.4" fill="none" stroke="#2A211A" stroke-width="0.24" stroke-linecap="round" opacity="0.5"/>
+    <path d="M-5.4,-6.2 L-5.6,-3.6 M-2.8,-6.8 L-2.9,-3.8" stroke="#F5F0E4" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+    <path d="M-1.4,-1.6 L-1.2,-0.7 M0.6,-1.7 L0.8,-0.7 M2.6,-1.9 L2.9,-1" fill="none" stroke="#2A211A" stroke-width="0.24" stroke-linecap="round"/>
+  </g>
+
+  <!-- ================= CONSTRUCTION under-drawing ================= -->
+  <g id="nConstr">
+    <ellipse cx="0" cy="-88.4" rx="11.3" ry="11" fill="none" stroke="#2A211A" stroke-width="1" stroke-dasharray="4 3"/>
+    <ellipse cx="0" cy="-97" rx="9" ry="5" fill="none" stroke="#2A211A" stroke-width="0.9" stroke-dasharray="3.5 3"/>
+    <path d="M-2.6,-77.4 L2.6,-77.4 L3.1,-72.6 L-3.1,-72.6 Z" fill="#D89A4A" opacity="0.35" stroke="#2A211A" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+    <path d="M-13,-73 Q0,-76.5 13,-72.5 L14,-56.5 Q0,-53 -14,-56 Z" fill="#D89A4A" opacity="0.35" stroke="#2A211A" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M-12,-56 L12,-56 L13,-46.5 Q0,-44 -13,-46.5 Z" fill="#C87A3A" opacity="0.4" stroke="#2A211A" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M6.2,-49 C6.6,-42 6.4,-34 5.6,-26.5 C5.2,-21 4.9,-14 4.7,-7.6 Q-2.2,-8.4 -6.4,-6.6 Q-10.2,-4.9 -9.2,-2 Q-8.4,0.5 -4.2,0.3 L1.2,0.1 Q3,-0.1 2.5,-3 L1.8,-7.4 C1.6,-14 1.7,-21 2,-26.3 C2.4,-34 2.5,-42 2.3,-48.5 Z" fill="#9C5B3C" opacity="0.4" stroke="#2A211A" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M-2.3,-48.5 C2.5,-49 2.4,-42 2,-26.3 C1.7,-21 1.6,-14 1.8,-7.4 Q8.6,-8.2 12.6,-6.4 Q16.4,-4.7 15.4,-1.9 Q14.6,0.5 10.4,0.3 L4.9,0.1 Q3.3,-0.1 3.7,-3 L4.3,-7.4 C4.5,-14 4.4,-21 4.1,-26.3 C3.7,-34 3.6,-42 3.8,-48.5 Z" fill="#B8714E" opacity="0.4" stroke="#2A211A" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M-12.6,-71.5 C-15.6,-69.4 -17.6,-66.4 -18.4,-63.4 C-19.4,-61.6 -20,-59.4 -20.1,-57.4 C-21.5,-56.6 -22.2,-54.8 -21.8,-53 C-21.3,-51 -19.6,-50.3 -18.4,-51.6 C-17.4,-52.6 -17.4,-54.4 -17.8,-55.6 C-17.2,-57.6 -16.4,-59.6 -15.2,-61.6 C-13.8,-64.4 -12,-67 -10,-69.2 Z" fill="#B8714E" opacity="0.4" stroke="#2A211A" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M12.6,-71.5 C15.6,-69.4 17.6,-66.4 18.4,-63.4 C19.4,-61.6 20,-59.4 20.1,-57.4 C21.5,-56.6 22.2,-54.8 21.8,-53 C21.3,-51 19.6,-50.3 18.4,-51.6 C17.4,-52.6 17.4,-54.4 17.8,-55.6 C17.2,-57.6 16.4,-59.6 15.2,-61.6 C13.8,-64.4 12,-67 10,-69.2 Z" fill="#B8714E" opacity="0.4" stroke="#2A211A" stroke-width="1" stroke-dasharray="4 3"/>
+    <circle cx="-4.8" cy="-89.6" r="3.5" fill="none" stroke="#2A211A" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>
+  </g>
+</defs>
+
+<rect x="0" y="0" width="1920" height="1080" fill="url(#paperG)"/>
+<rect x="36" y="26" width="1848" height="1032" rx="6" fill="none" stroke="#2A211A" stroke-width="2" opacity="0.5"/>
+<text x="70" y="72" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#B85C38" letter-spacing="3">NONO · VISUAL ELEMENTS · 02v3 · REFERENCE-DRIVEN REDESIGN</text>
+<text x="70" y="116" font-family="DejaVu Serif, Georgia, serif" font-size="40" font-weight="700" fill="#2A211A">NONO — CHARACTER SHEET v3</text>
+<text x="70" y="144" font-family="DejaVu Sans, Arial, sans-serif" font-size="15.5" fill="#4A3A2E">4.3 heads · big highlighted eyes · thick brows · wide warm smile · bare feet, 2 chalk stripes/foot · ink 2.5/2/1.5 · riso grain</text>
+
+<!-- Row A: views -->
+<g filter="url(#wob)">
+  <use href="#nF" transform="translate(210,585) scale(4.2)"/>
+  <use href="#n34" transform="translate(505,585) scale(4.2)"/>
+  <use href="#nS" transform="translate(800,585) scale(4.2)"/>
+  <use href="#nB" transform="translate(1090,585) scale(4.2)"/>
+</g>
+<g filter="url(#wob)">
+  <use href="#nDribble" transform="translate(1420,585) scale(3.8)"/>
+  <use href="#nTrap" transform="translate(1680,585) scale(3.8)"/>
+</g>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#2A211A" text-anchor="middle" font-weight="700">
+  <text x="210" y="612">FRONT</text><text x="505" y="612">3/4 LEFT</text><text x="800" y="612">SIDE</text><text x="1090" y="612">BACK</text>
+  <text x="1420" y="612">ACTION · DRIBBLING</text><text x="1680" y="612">ACTION · KNEE-TRAP</text>
+</g>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#4A3A2E" text-anchor="middle">
+  <text x="210" y="628">neutral read · weight even</text>
+  <text x="505" y="628">gaze toward play</text>
+  <text x="800" y="628">profile · hair silhouette</text>
+  <text x="1090" y="628">curl mass + nape</text>
+  <text x="1420" y="628">off-balance run, toe-off</text>
+  <text x="1680" y="628">thigh trap, arms balance</text>
+</g>
+
+<!-- Row B: construction / hands+feet / expressions -->
+<text x="64" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#B85C38" letter-spacing="2">CONSTRUCTION ×2.4</text>
+<g filter="url(#wobLite)">
+  <use href="#nConstr" transform="translate(190,914) scale(2.4)"/>
+</g>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#2A211A">
+  <circle cx="330" cy="700" r="9" fill="#B85C38"/><text x="330" y="704.5" text-anchor="middle" fill="#F5F0E4" font-weight="700" font-size="12">1</text>
+  <text x="346" y="705">HEAD+HAIR 23.5u = 4.3 heads</text>
+  <circle cx="330" cy="724" r="9" fill="#B85C38"/><text x="330" y="728.5" text-anchor="middle" fill="#F5F0E4" font-weight="700" font-size="12">2</text>
+  <text x="346" y="729">NECK 4.8u · always drawn</text>
+  <circle cx="330" cy="748" r="9" fill="#B85C38"/><text x="330" y="752.5" text-anchor="middle" fill="#F5F0E4" font-weight="700" font-size="12">3</text>
+  <text x="346" y="753">TORSO 18u (short, small body)</text>
+  <circle cx="330" cy="772" r="9" fill="#B85C38"/><text x="330" y="776.5" text-anchor="middle" fill="#F5F0E4" font-weight="700" font-size="12">4</text>
+  <text x="346" y="777">PELVIS 9.5u</text>
+  <circle cx="330" cy="796" r="9" fill="#B85C38"/><text x="330" y="800.5" text-anchor="middle" fill="#F5F0E4" font-weight="700" font-size="12">5</text>
+  <text x="346" y="801">LIMB capsules: thigh 21u · shin 19u</text>
+  <circle cx="330" cy="820" r="9" fill="#B85C38"/><text x="330" y="824.5" text-anchor="middle" fill="#F5F0E4" font-weight="700" font-size="12">6</text>
+  <text x="346" y="825">HAND: mitten+thumb, expressive</text>
+  <circle cx="330" cy="844" r="9" fill="#B85C38"/><text x="330" y="848.5" text-anchor="middle" fill="#F5F0E4" font-weight="700" font-size="12">7</text>
+  <text x="346" y="849">EYE cone 7u wide · highlight 2-stop</text>
+  <circle cx="330" cy="868" r="9" fill="#B85C38"/><text x="330" y="872.5" text-anchor="middle" fill="#F5F0E4" font-weight="700" font-size="12">8</text>
+  <text x="346" y="873">2-TONE: side shade + body-core</text>
+</g>
+
+<text x="584" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#B85C38" letter-spacing="2">HANDS ×8 · BARE FEET ×6.5 (NO SHOES)</text>
+<g filter="url(#wob)">
+  <use href="#handOpen" transform="translate(628,772) scale(6.5)"/>
+  <use href="#handGrip" transform="translate(744,772) scale(6.5)"/>
+  <use href="#footSide" transform="translate(628,906) scale(5.2)"/>
+  <use href="#footTop" transform="translate(744,906) scale(5.2)"/>
+</g>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#4A3A2E" text-anchor="middle">
+  <text x="628" y="826">open palm</text><text x="744" y="826">grip (sack/chalk)</text>
+  <text x="628" y="938">foot side · stripes ×2</text><text x="744" y="938">foot top · stripes ×2</text>
+</g>
+
+<text x="1004" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#B85C38" letter-spacing="2">EXPRESSION STRIP ×5.6</text>
+<g filter="url(#wobLite)">
+  <use href="#eNeutral" transform="translate(1110,1265) scale(5.6)"/>
+  <use href="#eGrin" transform="translate(1300,1265) scale(5.6)"/>
+  <use href="#eEffort" transform="translate(1490,1265) scale(5.6)"/>
+  <use href="#eLaugh" transform="translate(1680,1265) scale(5.6)"/>
+  <use href="#eSad" transform="translate(1848,1265) scale(5.6)"/>
+</g>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#2A211A" text-anchor="middle" font-weight="700">
+  <text x="1110" y="856">NEUTRAL</text><text x="1300" y="856">GRIN</text><text x="1490" y="856">EFFORT</text><text x="1680" y="856">LAUGH</text><text x="1848" y="856">SAD-QUIET</text>
+</g>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#4A3A2E" text-anchor="middle">
+  <text x="1110" y="872">gentle closed smile</text><text x="1300" y="872">teeth + tongue</text><text x="1490" y="872">gritted, brows in</text><text x="1680" y="872">eyes shut, wide open</text><text x="1848" y="872">brows up-in, gaze low</text>
+</g>
+
+<!-- Row C: table + palette -->
+<g transform="translate(64,930)">
+  <text x="0" y="0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#B85C38" letter-spacing="2">PROPORTIONS · 100u = 4.3 HEADS</text>
+  <rect x="0" y="10" width="900" height="118" rx="6" fill="#F2E6CC" stroke="#2A211A" stroke-width="1.4" opacity="0.9"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" fill="#2A211A">
+    <text x="16" y="34" font-weight="700" fill="#B85C38">MEASURE</text><text x="150" y="34" font-weight="700">VALUE</text><text x="270" y="34" font-weight="700">NOTE</text>
+    <text x="16" y="58">HEAD+HAIR block</text><text x="150" y="58">23.5u</text><text x="270" y="58">≈4.3 heads — big head, small body (ref1 appeal)</text>
+    <text x="16" y="80">SHOULDER line</text><text x="150" y="80">26u wide</text><text x="270" y="80">narrow child frame; arms thin, hands expressive</text>
+    <text x="16" y="102">TORSO / PELVIS</text><text x="150" y="102">18u / 9.5u</text><text x="270" y="102">shirt hem at −56 · knee at −26</text>
+  </g>
+  <path d="M140,20 L140,116 M260,20 L260,116 M0,44 L900,44 M0,66 L900,66 M0,88 L900,88" stroke="#2A211A" stroke-width="0.8" opacity="0.4"/>
+</g>
+<g transform="translate(1010,930)">
+  <text x="0" y="0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#B85C38" letter-spacing="2">PALETTE (style-bible tokens)</text>
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#2A211A">
+    <rect x="0" y="12" width="26" height="20" rx="4" fill="#9C5B3C" stroke="#2A211A"/><text x="32" y="27">skin 9C5B3C</text>
+    <rect x="112" y="12" width="26" height="20" rx="4" fill="#7F4626" stroke="#2A211A"/><text x="144" y="27">skin-shade 7F4626</text>
+    <rect x="252" y="12" width="26" height="20" rx="4" fill="#231B15" stroke="#2A211A"/><text x="284" y="27">hair 231B15</text>
+    <rect x="376" y="12" width="26" height="20" rx="4" fill="#2F5DBA" stroke="#2A211A"/><text x="408" y="27">shirt 2F5DBA</text>
+    <rect x="500" y="12" width="26" height="20" rx="4" fill="#254B85" stroke="#2A211A"/><text x="532" y="27">shade 254B85</text>
+    <rect x="632" y="12" width="26" height="20" rx="4" fill="#E3B23C" stroke="#2A211A"/><text x="664" y="27">rim/trim E3B23C</text>
+    <rect x="0" y="44" width="26" height="20" rx="4" fill="#6E6353" stroke="#2A211A"/><text x="32" y="59">shorts 6E6353</text>
+    <rect x="112" y="44" width="26" height="20" rx="4" fill="#F5F0E4" stroke="#2A211A"/><text x="144" y="59">chalk F5F0E4</text>
+    <rect x="252" y="44" width="26" height="20" rx="4" fill="#C96A4A" stroke="#2A211A"/><text x="284" y="59">tongue C96A4A</text>
+    <rect x="376" y="44" width="26" height="20" rx="4" fill="#C77B54" stroke="#2A211A"/><text x="408" y="59">cheek C77B54</text>
+    <rect x="500" y="44" width="26" height="20" rx="4" fill="#3A64A4" stroke="#2A211A"/><text x="532" y="59">core 3A64A4</text>
+    <rect x="632" y="44" width="26" height="20" rx="4" fill="#D89A4A" stroke="#2A211A"/><text x="664" y="59">patch D89A4A</text>
+  </g>
+</g>
+<rect x="0" y="0" width="1920" height="1080" filter="url(#grain)" opacity="0.2"/>
+</svg>

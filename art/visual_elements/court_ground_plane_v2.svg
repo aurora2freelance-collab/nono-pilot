@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<!-- ============================================================
+NONO · VISUAL ELEMENTS · 10a — COURT GROUND PLANE v2 (measured plan)
+One-point perspective · VP (880, 640) · goal mouth seated on the pitch
+plane · posts' bases ON the goal line (y=798) · box anchored to posts ·
+halfway line PARALLEL to the goal line (y=975) · sidelines converge.
+Plan group: frame coords = plan coords + (80, 210).
+============================================================ -->
+<defs>
+  <linearGradient id="paperG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#F7EFDD"/><stop offset="100%" stop-color="#EADCC0"/>
+  </linearGradient>
+  <linearGradient id="courtG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#A5A196"/><stop offset="100%" stop-color="#8F8B80"/>
+  </linearGradient>
+  <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#EFCB90"/><stop offset="100%" stop-color="#F5E3BE"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="1920" height="1080" fill="url(#paperG)"/>
+<rect x="40" y="36" width="1840" height="1008" rx="6" fill="none" stroke="#2A211A" stroke-width="2" opacity="0.55"/>
+<text x="80" y="92" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" fill="#B85C38" letter-spacing="3">NONO · VISUAL ELEMENTS · 10a</text>
+<text x="80" y="140" font-family="DejaVu Serif, Georgia, serif" font-size="42" font-weight="700" fill="#2A211A">COURT GROUND PLANE v2 — MEASURED PLAN</text>
+<text x="80" y="172" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#4A3A2E">one-point perspective · VP (880, 640) · goal mouth seated on the pitch plane · all chalk lines agree with the goal</text>
+
+<g transform="translate(80,210)">
+  <rect x="0" y="0" width="1760" height="438" fill="url(#skyG)"/>
+  <g stroke="#2A211A" stroke-opacity="0.35" stroke-width="1" fill="#E3C79B">
+    <path d="M0,432 L0,410 L90,398 L200,412 L200,432 Z M200,432 L200,414 L300,402 L410,416 L410,432 Z M410,432 L410,412 L520,400 L640,414 L640,432 Z M640,432 L640,414 L750,402 L860,416 L860,432 Z M860,432 L860,410 L970,398 L1090,412 L1090,432 Z M1090,432 L1090,414 L1200,402 L1320,416 L1320,432 Z M1320,432 L1320,412 L1430,400 L1550,414 L1550,432 Z M1550,432 L1550,414 L1660,402 L1760,414 L1760,432 Z"/>
+  </g>
+  <rect x="0" y="380" width="1760" height="56" fill="#F5E3BE" opacity="0.3"/>
+  <rect x="0" y="438" width="1760" height="60" fill="#B85C38"/>
+  <path d="M0,438 L1760,438" stroke="#2A211A" stroke-width="2" opacity="0.7"/>
+  <rect x="0" y="498" width="1760" height="336" fill="url(#courtG)"/>
+  <rect x="0" y="498" width="1760" height="10" fill="#3E4C6B" opacity="0.15"/>
+
+  <path d="M0,430 L1760,430" stroke="#2A211A" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.55"/>
+  <circle cx="800" cy="430" r="7" fill="none" stroke="#2A211A" stroke-width="2"/>
+  <path d="M793,430 L807,430 M800,423 L800,437" stroke="#2A211A" stroke-width="2"/>
+  <text x="822" y="426" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#2A211A">VP (880, 640)</text>
+
+  <!-- goal seated on the goal line (plan y=588) -->
+  <path d="M88,590 L396,594 L318,628 L20,624 Z" fill="#3E4C6B" opacity="0.18"/>
+  <g stroke="#F5F0E4" stroke-width="1.1" opacity="0.4" fill="none">
+    <path d="M120,414 L124,584 M176,412 L180,584 M234,410 L236,586 M292,410 L292,586 M348,412 L348,586"/>
+    <path d="M116,460 Q234,484 352,462 M118,512 Q234,536 354,514 M124,558 Q234,574 350,556"/>
+  </g>
+  <path d="M88,404 L92,588" stroke="#B9BDBA" stroke-width="12" stroke-linecap="round"/>
+  <path d="M384,410 L381,590" stroke="#B9BDBA" stroke-width="12" stroke-linecap="round"/>
+  <path d="M80,406 L392,414" stroke="#B9BDBA" stroke-width="13" stroke-linecap="round"/>
+  <g stroke="#2A211A" stroke-width="2" fill="none" opacity="0.9">
+    <path d="M88,404 L92,588 M384,410 L381,590 M80,406 L392,414"/>
+  </g>
+  <path d="M80,588 L114,588 L111,572 L83,572 Z" fill="#9B978C" stroke="#2A211A" stroke-width="1.5"/>
+  <path d="M366,590 L398,590 L396,574 L368,574 Z" fill="#9B978C" stroke="#2A211A" stroke-width="1.5"/>
+  <g transform="translate(214,588) scale(1.55)">
+    <path d="M-8,-33 C-12,-30 -14,-25 -14,-20 L-8,-20 C-8,-25 -7,-30 -4,-33 Z" fill="#3F6B4F" stroke="#2A211A" stroke-width="1.4"/>
+    <ellipse cx="0" cy="-42" rx="9" ry="9.5" fill="#6E4330" stroke="#2A211A" stroke-width="1.4"/>
+    <path d="M-6,-45 Q-8,-50 -4,-52 Q1,-53 4,-50 L3,-46 Q-2,-48 -6,-45 Z" fill="#3F6B4F" stroke="#2A211A" stroke-width="1.4"/>
+  </g>
+
+  <!-- chalk geometry agreeing with the goal -->
+  <g stroke="#F5F0E4" fill="none" stroke-linecap="round" opacity="0.9">
+    <path d="M-16,588 Q800,574 1780,582" stroke-width="6"/>
+    <path d="M-16,588 L-90,778" stroke-width="7"/>
+    <path d="M1780,582 L1852,778" stroke-width="7"/>
+    <path d="M92,588 L36,670" stroke-width="5"/>
+    <path d="M381,590 L440,672" stroke-width="5"/>
+    <path d="M36,670 L440,674" stroke-width="5"/>
+    <path d="M-16,765 Q800,753 1780,763" stroke-width="6"/>
+    <ellipse cx="800" cy="763" rx="252" ry="30" stroke-width="6"/>
+    <ellipse cx="800" cy="763" rx="8" ry="2.4" stroke-width="4"/>
+  </g>
+  <g stroke="#2A211A" stroke-width="1" opacity="0.3" stroke-dasharray="4 6">
+    <path d="M800,430 L36,670 M800,430 L440,672 M800,430 L-16,588 M800,430 L1780,582"/>
+  </g>
+
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#2A211A">
+    <g stroke="#2A211A" stroke-width="1" opacity="0.7">
+      <path d="M60,492 L60,520 M1360,560 L1360,600"/>
+    </g>
+    <text x="330" y="545" font-weight="700">WALL BASE y=648 — pitch far edge</text>
+    <text x="690" y="558" font-weight="700">GOAL LINE y=798</text>
+    <text x="690" y="576">posts seated on it · keeper feet on it</text>
+    <text x="40" y="706" font-weight="700">GOAL-AREA BOX</text>
+    <text x="40" y="724">sides anchored to the posts, converging from VP</text>
+    <text x="920" y="806" font-weight="700">HALFWAY LINE y=975 — parallel to goal line</text>
+    <text x="920" y="824">centre circle = ellipse, ry follows foreshortening</text>
+  </g>
+</g>
+
+<!-- goal elevation inset -->
+<g transform="translate(1150,850)">
+  <rect x="-24" y="-64" width="740" height="190" rx="8" fill="#F2E6CC" stroke="#2A211A" stroke-width="1.5" opacity="0.92"/>
+  <text x="0" y="-38" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#B85C38">GOAL ELEVATION (side view) — scale locks</text>
+  <g transform="translate(50,100)">
+    <path d="M-20,0 L360,0" stroke="#2A211A" stroke-width="2" opacity="0.7"/>
+    <path d="M20,0 L20,-124 M150,0 L150,-124 M14,-124 L156,-124" stroke="#B9BDBA" stroke-width="9" stroke-linecap="round"/>
+    <path d="M20,0 L20,-124 M150,0 L150,-124 M14,-124 L156,-124" stroke="#2A211A" stroke-width="1.6" fill="none" opacity="0.85"/>
+    <g transform="translate(85,0) scale(1.24)">
+      <path d="M-7,-33 C-11,-30 -13,-25 -13,-20 L-7,-20 C-7,-25 -6,-30 -3,-33 Z" fill="#3F6B4F" stroke="#2A211A" stroke-width="1.5"/>
+      <ellipse cx="0" cy="-42" rx="9.5" ry="10" fill="#6E4330" stroke="#2A211A" stroke-width="1.5"/>
+      <path d="M-6,-45 Q-8,-50 -4,-52 Q1,-53 4,-50 L3,-46 Q-2,-48 -6,-45 Z" fill="#3F6B4F" stroke="#2A211A" stroke-width="1.4"/>
+    </g>
+    <g stroke="#2A211A" stroke-width="1.2" opacity="0.8">
+      <path d="M176,-124 L176,0 M170,-124 L182,-124 M170,0 L182,0 M-14,-93 L-2,-93 M-14,-124 L-2,-124 M-14,0 L-2,0"/>
+    </g>
+    <text x="188" y="-58" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#2A211A">mouth ≈ 250 px @ goal-line depth</text>
+    <text x="-128" y="-104" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#2A211A">crossbar ≈ 1.43 × Zé standing</text>
+    <text x="-106" y="-40" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#2A211A">Zé crouch ≈ 0.85 × mouth</text>
+  </g>
+</g>
+</svg>

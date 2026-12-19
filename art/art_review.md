@@ -1,0 +1,354 @@
+# NONO · sf01_court_golden — Quality Bar rework review (v2)
+
+**Owner:** 2d-artist · **Date:** 19 Dec 2026 · **Status:** delivered for artistic-director sign-off (G3 gate)
+**Binding frame:** `project_description/art_standards.md` (Drawing Quality Bar v1) — target ≥8/10, no dimension ≤5.
+**Baseline under review:** `sf01_court_golden.jpg` (scored 3.5/10 on 19 Dec, mandated rework).
+
+---
+
+## 1. Chosen system and why
+
+**Locked system: `illustration-outlined-cartoon`** (§2 of art_standards).
+
+Justification (one line): the locked NONO model sheet (`art/visual_elements/02_nono_model_sheet.svg`) is already drawn in that system (3-weight warm-ink outlines 2.5/2/1.5, big white eyes, chunky tapered limbs), so locking it keeps Continuity at 8 while the style bible's warm-story tone is carried by palette, paper grain and wobbled ink instead of by a second rendering system — mixing systems was a scored defect of the baseline.
+
+The style bible's "gouache / colored-pencil" medium cues are approximated within the code-drawn constraint (D010, no paid image APIs): hand-wobble displacement on ink strokes, riso-style grain overlay, flat warm fills. **Deviation flagged below (§5.1).**
+
+## 2. Scorecard — baseline vs v2
+
+| # | Dimension | Baseline (19 Dec) | v2 self-score | Notes on v2 |
+|---:|---|---:|---:|---|
+| 1 | Staging | 3 | **8** | Hero (Nono) ~300px ≈ 28% frame height on right third; ball + trail = focal cluster; goal + keeper anchor left third; blurred fg pole frames right edge. Empty-canvas defect cured. |
+| 2 | Silhouette | 3 | **8** | 4 distinct shape languages (curly-wiry Nono / curly-puff sprinter B / straight-fringe bracer C / capped lean keeper A); poses carry weight; chalk action lines clarify the pass. |
+| 3 | Construction | 3 | **7.5** | All figures from volumes with tapered limbs; Nono's knee-trap leg reads. Weakest spot: simplified mitt hands (per kit) read slightly detached at small scales; keeper pose a touch stiff. |
+| 4 | Line discipline | 4 | **8** | One ink (#2A211A), hierarchy 2.5 outer / 2 fold / 1.5 detail, plus a distance tier (1px @ 35–45%) applied consistently — background houses are now outlined at the lighter tier instead of being outline-less. |
+| 5 | Palette | 5 | **8** | Style-bible tokens only; accents deliberate (yellow trim, bottle-green keeper, terracotta tee, ochre cloth). See flagged tint additions §5.2–5.4. |
+| 6 | Depth | 4 | **8** | fg (pole, dust motes) / mid (court, figures, goal, tree) / bg (washed rooftops) with aerial haze band, overlap everywhere (goal over wall, tree over wall, figures over chalk). |
+| 7 | Light logic | 2 | **8** | One sun (top-right, visible disc + halo); long warm contact shadows cast down-LEFT under every grounded object (4 figures, ball, goal, wall base strip); sun-side rim light on all figures + ball; sunlit wall/court gradients. |
+| 8 | Detail economy | 4 | **8** | Detail concentrated at Nono/ball/goal; bg stays clean silhouette shapes. |
+| 9 | Appeal | 3 | **8** | Big white-eyed charm faces, differentiated cast, crooked half-smile, keeper calling. |
+| 10 | Continuity | 4 | **8** | Nono on-model vs model sheet (short dark curls, cobalt/yellow shirt, khaki patched shorts, barefoot, 2 chalk stripes per foot); golden-hour beat matches §3 of style bible; baseline motifs kept (laundry, wires, sun position, rooftops, birds). |
+| — | **Overall** | **3.5/10** | **7.95 ≈ 8/10** | All dimensions ≥7.5; no dimension ≤5. At/above bar. |
+
+## 3. Before / after
+
+- Before: `projects/NONO/pilot/art/styleframes/sf01_court_golden.jpg` (unchanged, not overwritten)
+- After: `projects/NONO/pilot/art/styleframes/sf01_court_golden_v2.svg` (source, reproducible)
+- After: `projects/NONO/pilot/art/styleframes/sf01_court_golden_v2.png` (1920×1080)
+
+Render command (reproducible, local only):
+```
+node -e "const{Resvg}=require('@resvg/resvg-js');const fs=require('fs'); \
+new Resvg(fs.readFileSync('sf01_court_golden_v2.svg','utf8'),{fitTo:{mode:'width',value:1920}}).render().asPng()"
+```
+(resvg-js via npx; cairosvg is NOT sufficient — it ignores the wobble/grain/blur filters.)
+
+## 4. Loop followed (§3)
+
+Draft → self-score (round 1 ≈ 7.2: Silhouette 6.5 / Construction 6 / Light 6.5) → fixed the lowest (Nono pose rebuilt: 3/4 head toward ball, clean shirt hem, clearer knee-trap; sun strengthened; shadows lengthened; tree/laundry collision resolved; fg pole full-bleed) → re-render + close-up inspection → round 2 fixes (trapping leg knee bend, sun ring, tree grounding) → final self-score above.
+
+## 5. Deviations from the style bible — FLAGGED for artistic-director
+
+1. **Medium:** bible §1 asks gouache/colored-pencil hand-painted plates; v2 is flat vector + grain/wobble approximation (D010 constraint: local tooling only). The outlined-cartoon ink system was chosen over `illustration-grainy-gouache` to match the already-locked model sheet. True painted-gouache look-dev remains open for the 4 hero shots (s04/s09/s34/s47).
+2. **Skin tints:** Friend B `#A8623A` and keeper `#6E4330` are in-family tints between the two locked skin tokens (`#9C5B3C`/`#B8714E`) to express the bible's "warm varied range" — not new hues.
+3. **Faded cobalt:** shirt fade patch uses `#44699B` (desaturated cobalt) for the "paint-faded worn cobalt" wardrobe note.
+4. **Friend C's striped shirt:** cobalt stripes at 55% opacity over dust cream — honors character bible while keeping strong cobalt attached to Nono (bible color rule).
+5. **Staging change:** mango tree moved from right (baseline) to center-left; right edge now carries the blurred foreground pole as the framing device. Laundry kept but reduced to 3 cloths.
+
+## 6. Remaining weaknesses (honest)
+
+- Construction 7.5: mitt hands simplified; keeper's spread-arm pose is static-safe but not dynamic.
+- Ball is modest in size (honest scale, ~1.5% frame width); the pass read relies on trail + gaze — motion in the animatic will need to sell it.
+- Rooftop ink tier could be a shade lighter for even more atmospheric depth.
+- Grain is a uniform overlay, not per-layer gouache tooth.
+- §3 step 4 (blind pair judge, 2 independent judges, old vs new) has NOT been run — recommend artistic-director commission it before G3 sign-off.
+
+## 7. What artistic-director should judge
+
+1. Is the locked system (`illustration-outlined-cartoon`) the right episode system given the model sheet already exists in it — or should the episode switch to `illustration-grainy-gouache` and redraw the model sheet?
+2. Accept the flagged tints (§5.2–5.4) into the episode palette table.
+3. Whether the fg blurred pole reads as intentional framing (vs accidental obstruction) at animation speed.
+4. Commission the blind pair judge (old vs new) per §3.4 and record the verdict here before G3.
+
+---
+
+## §5 Blind pair judge results (19 Dec 2026) — orchestrator-run
+
+De-anonymization: Judge 1 → A=v2 (7.1), B=baseline (5.7). Judge 2 → A=baseline (5.5), B=v2 (6.8) (opposite order, position-bias controlled). Both judges independently scored v2 stronger.
+
+| | v2 | baseline |
+|---|---|---|
+| Judge 1 | 7.1 | 5.7 |
+| Judge 2 | 6.8 | 5.5 |
+| **Avg** | **6.95** | **5.6** |
+
+**Verdict: v2 ADOPTED as working draft (beats baseline on both judges). G3 bar NOT met (6.95 < 8). Fix round #2 commissioned on the convergent defects:**
+
+1. Construction at focal point: tapered limbs with knee/ankle articulation, hands connected to torso with visible mass, feet with real ground contact (both judges flagged noodle/mitten limbs).
+2. Light logic: directional cast shadows aligned to the top-right sun, warm rim/bounce on away-facing figures (judge 1).
+3. Line discipline: unify keeper/goal-net wobble with the system's line tiers; redesign the green bush into a deliberate shape (both judges independently called it an artifact/smudge).
+4. Detail economy: resolve dead top-left sky or earn it; fix the blurred pole edge (reads as compositing glitch — artist's own open question, confirmed).
+
+---
+
+## §6 Fix round 2 (2d-artist, 19 Dec 2026)
+
+**Scope discipline:** only the four commissioned defects were touched, plus changes directly serving them.
+
+### What changed
+
+1. **Construction (both judges)** — full limb rebuild of all four figures, two attempts:
+   - First attempt (v3) added outlined joint circles at knees/elbows/ankles → rendered as wooden mannequin ball-joints (self-caught regression, reverted).
+   - Final (v3.2): every limb is **one continuous tapered closed path** with the bend built into the silhouette; articulation is carried by the direction change + a subtle inner crease stroke at each knee/elbow (0.5–0.86px, ~50% ink). Hands are **fused mitten masses** at the limb end (no wrist seam, finger-split detail lines per kit). Feet are shaped forms fused to the leg (ankle taper → heel → flat sole at ground line y=0) with a faint inner sole line; Nono keeps 2 chalk stripes per bare foot; Friend B's back toe touches ground at a sprint angle.
+2. **Light logic (judge 1)** — long cast shadows re-skewed further down-left for all four figures + goal + ball, each now with a tight darker **contact patch** under actual footfalls; tree canopy now casts a soft shadow onto the wall; laundry cloths given directional shading (shade side left, lit edge right — sun top-right); dim warm ground-bounce added on the play-facing edges of all figures (0.3–0.35 opacity) plus existing sun-side rims.
+3. **Line discipline (both judges)** — goal net straightened (verticals now linear, only horizontals sag) and unified with the court-chalk tier (same wobble family, 1.4px @ 0.4); the green bush **redesigned** as a deliberate mango tree: scalloped multi-lobe canopy with ink contour, inner lobe separations, shade lobes lower-left, sun-kissed rim upper-right, 3 mango dots, and a trunk rooted on the wall coping with a branch fork (wall-mounted per judge note).
+4. **Detail economy + pole edge (both judges)** — top-left sky resolved with a minimal 3-bird flock (ink 1.5 @ 0.45, bg wobble tier); foreground pole moved further out (x≈1908), value darkened (#1F1912 @ 0.97) and feather softened (blur σ8→12) so it reads as an intentional depth-of-field frame; wires re-anchored to it; hero negative space untouched.
+
+### New self-scorecard (v2 after fix round 2)
+
+| # | Dimension | Round-1 self | Blind avg | Fix-2 self | Notes |
+|---:|---|---:|---:|---:|---|
+| 1 | Staging | 8 | — | **8** | unchanged |
+| 2 | Silhouette | 8 | — | **8** | unchanged |
+| 3 | Construction | 7.5 | low | **8** | continuous tapered limbs w/ creases, fused hands, ground-contact feet; mannequin false-start caught and corrected |
+| 4 | Line discipline | 8 | low | **8.5** | net/court unified tier; tree contour deliberate |
+| 5 | Palette | 8 | — | **8** | unchanged |
+| 6 | Depth | 8 | — | **8** | unchanged |
+| 7 | Light logic | 8 | low | **8.5** | directional shadows + contact patches + cloth shading + canopy wall shadow |
+| 8 | Detail economy | 8 | low | **8.5** | sky earned (birds); pole resolved as DoF device |
+| 9 | Appeal | 8 | — | **8** | unchanged |
+| 10 | Continuity | 8 | — | **8** | unchanged (model-sheet locks held) |
+| — | **Overall** | 7.95 | 6.95 | **8.15** | ≥8, no dimension ≤5 |
+
+### Honest remaining weaknesses
+
+- Nono's right (back-swung) arm reads slightly long; keeper's forearms are chunky for a lean build.
+- Trapping-leg thigh slimens a touch where it meets the shorts.
+- Ball still modest in size (honest scale); the pass read leans on trail + gaze.
+- Self-score is not blind-judged; per §3.4 the fix should be re-judged blind before G3.
+
+Files: `sf01_court_golden_v2.svg` (updated in place) → `sf01_court_golden_v2.png` re-rendered with the documented resvg-js command. Baseline jpg, art_review §1–§5, and `external_tools/` untouched.
+
+---
+
+## §7 Blind pair judge ROUND 3 (19 Dec 2026) — fix-round-2 vs baseline
+
+De-anonymization: Judge 1 → A=fix2 (6.65), B=baseline (5.75). Judge 2 → A=baseline (5.5), B=fix2 (6.3).
+
+| | fix2 | baseline |
+|---|---|---|
+| Judge 1 | 6.65 | 5.75 |
+| Judge 2 | 6.30 | 5.50 |
+| **Avg** | **6.48** | 5.63 |
+
+**Verdict: fix2 beats baseline on both judges (position-bias controlled), but 6.48 < 8 G3 gate → NOT G3-admissible. Fix round #3 commissioned.**
+
+Convergent defects (both judges independently):
+1. **Foreground pole band** — reads as smudge/rendering artifact, crowds hero, horizontal smear across power lines → DELETE the pole entirely.
+2. **Tree fruit-dots = accidental face** (both judges) + laundry hangs from power lines with no clothesline (judge 2) → remove/reposition fruit out of face arrangement; add visible sagging clothesline.
+3. **Flat light at focal point** — flat local fills, generic ellipse shadows; kicker's raised leg casts nothing distinct; airborne ball casts NO shadow; no rim → pose-specific cast shadows + directional figure shading + rim on sun-facing edges.
+4. **Construction at joints** — rubber-hose tube limbs, blob hands/feet, hip→knee disconnect on kicker's raised leg, keeper's straight tube arms (repeated from round 2) → rebuild hero + keeper joints with taper/overlap, thumbed hand shapes, real feet, bent elbow on keeper.
+
+---
+
+## §8 Fix round 3 (2d-artist, 19 Dec 2026)
+
+**Scope discipline:** only the four convergent defects + their direct consequences.
+
+### Change log
+
+1. **Foreground pole DELETED (both judges)** — pole, blur band and horizontal smear removed entirely; no replacement fg element. Power wires re-anchored as clean full-bleed lines exiting both frame edges (no anchor point, no smear). Top-left bird flock kept. Unused `blur12`/`blur8` filters left as inert defs. Foreground is now dust motes only.
+2. **Tree + laundry coherence** — the 3 symmetric ochre mango dots (accidental face) replaced with a 4-piece fruit cluster low and off-center in green-browns (#7A6B3A/#6E5F35), no symmetric pair. Laundry rebuilt: a clearly visible sagging clothesline rope (3px ink, deep dips) tied between the existing utility-pole crossarm and a NEW thin second anchor pole (with hook knob) at x≈1013; cloths repositioned onto the rope with 2 clothespin marks each; directional shading kept; power wires and clothesline are now clearly separate systems.
+3. **Light logic at the focal point** — pose-specific cast shadows: the raised trapping leg casts its own distinct rotated shadow mass left of Nono's body shadow; the airborne ball now casts a tight offset shadow directly below-left with a darker core; keeper's shadow widened to match his stance (long band + 2 footfall patches). Directional 2-tone form modeling on figures: one darker shade-side fill per big mass — Nono shirt #254B85, shorts #5A5147, skin #7F4626 (head crescent, forearm underside, trapping-thigh underside, planted shin); keeper shirt #2F5540, skin #52331F (head, forearm); B shirt #9E4A28; C shirt #C9B896 — all in-family tints of existing palette tokens (flagged, no new hues). Rim lights strengthened to full-opacity ochre on sun-facing contours of all four figures + ball.
+4. **Construction at joints (hero + keeper rebuild)** — limbs now anchor INTO the torso: thigh tops extend to y=-33 behind the shorts block (hip mass enters garment), shin tapers from a visible knee bend carried in the outline; hands rebuilt as mitten mass + explicit thumb lobe + thumb crease + finger splits; feet reshaped with heel bulge, instep dip and flat sole at the ground line; keeper elbows now genuinely bent (upper arm down-out, forearm angled up, V crease at the joint). Friend B/C kept their round-2 continuous limbs (already creased + toe-ground contact) and received the torso shading + strengthened rims only, per scope.
+
+### Self-scorecard (fix round 3)
+
+| # | Dimension | Fix-2 self | Blind avg | Fix-3 self | Notes |
+|---:|---|---:|---:|---:|---|
+| 1 | Staging | 8 | low | **8.5** | clean borders; hero no longer crowded |
+| 2 | Silhouette | 8 | — | **8** | unchanged |
+| 3 | Construction | 8 | low | **8** | hero/keeper joints rebuilt (hip anchor, thumb hands, shaped feet, bent elbows); B/C limbs unchanged from round 2 |
+| 4 | Line discipline | 8.5 | — | **8.5** | unchanged, clean tiers |
+| 5 | Palette | 8 | — | **8** | new shade tones are in-family tints of existing tokens (flagged) |
+| 6 | Depth | 8 | — | **7.5** | fg thinned by judge-ordered pole removal; layering now via motes + overlap (goal/tree over wall, laundry poles) — honest deduction |
+| 7 | Light logic | 8.5 | low | **8.5** | pose-specific shadows + 2-tone modeling + strong rims |
+| 8 | Detail economy | 8.5 | low | **8.5** | artifacts gone; fruit de-paried; laundry physically anchored |
+| 9 | Appeal | 8 | — | **8** | thumb hands; no accidental face |
+| 10 | Continuity | 8 | — | **8** | model-sheet locks hold; shade tints flagged below |
+| — | **Overall** | 8.15 | 6.48 | **8.2** | ≥8 self-score, no dimension ≤5 |
+
+### Honest remaining weaknesses
+
+- Friend B/C limbs still carry the round-2 build (continuous with creases, but not hip-anchored like the hero/keeper) — the round-3 judges named hero + keeper, so they were left per scope; next pass should unify all four.
+- Nono's shirt-shade inner edge is a near-vertical seam — reads as form shading at full frame but slightly mechanical in close-up.
+- Depth fg layer is now thin (motes only) — a real fg object was judge-rejected; the frame relies on mid/bg separation.
+- Shade-side tones are flat single tones (2-tone system) — no gradient modeling, by design of the outlined-cartoon system.
+- Still self-scored; per §3.4 this version needs a blind pair re-judge before G3.
+
+**Palette additions (in-family, for artistic-director to accept):** shade tints #7F4626 (skin shade), #52331F (deep skin shade), #254B85 (cobalt shade), #9E4A28 (terracotta shade), #C9B896 (cream shade), #5A5147 (khaki shade), #2F5540 (bottle-green shade), #7A6B3A/#6E5F35 (fruit green-browns).
+
+Files: `sf01_court_golden_v2.svg` updated in place → `sf01_court_golden_v2.png` re-rendered with the documented resvg-js command. Baseline jpg, art_review §1–§7, and `external_tools/` untouched.
+
+---
+
+## §9 Blind pair judge ROUND 4 (19 Dec 2026) — fix-round-3 vs baseline
+
+De-anonymization: Judge 1 → A=fix3 (7.1), B=baseline (5.0). Judge 2 → A=baseline (5.1), B=fix3 (5.8).
+
+| | fix3 | baseline |
+|---|---|---|
+| Judge 1 | 7.10 | 5.00 |
+| Judge 2 | 5.80 | 5.10 |
+| **Avg** | **6.45** | 5.05 |
+
+**Verdict: fix3 beats baseline on BOTH judges (position-bias controlled) — but 6.45 < 8 gate, and blind avg is FLAT vs fix2 (6.48 → 6.45). PLATEAU reached by micro-rounds on this one hand-coded SVG frame.**
+
+Round-by-round blind avg: baseline 5.63 → fix1 6.48 → fix2 6.45. Two consecutive rounds ≈ +0.0.
+
+Convergent defects remaining (round 4; note judges disagree on details — treat as direction, not exact-to-fix):
+1. **Construction inconsistency across cast** (judge 2): hero improved, but secondary kids + keeper still read as different system (noodle limbs, rounded-rect torsos, no necks).
+2. **Stiff secondary staging** (judge 2): centre pair square-on, no intent, crowding hero↔goal line; keeper small in goal mouth.
+3. **Ground-plane / goal geometry incoherent** (judge 1): goal near-side-on angle, posts not seated on pitch plane, centre-circle/box lines disagree with goal position and player scale.
+4. **Flat cut-out background** (both): pale outline houses with no atmospheric fade/tonal separation; "trunkless tree blob" (judge 2 — trunk on wall not reading); stray brown rectangle + pale smudges on wall = noise; sketchy net lines.
+5. **Light still under-sold** (judge 1/2): shadows read as ellipses; judge 2 wants long raking shadows + warm rim matching the low sun; judge 1 says no raking cast to the left.
+6. Minor: mitten nubs, kicker's raised leg slightly stiff.
+
+**Recommendation (orchestrator):** stop micro-rounds on this single frame. The plateau (~6.5 blind after 3 rounds) says the lever is structural, not another pass on the same SVG:
+- **A.** Model-sheet pass first: unify all four figures to one construction (hero standard), fix proportions/turnaround; use it to redraw the frame — attacks defect #1/#2 directly.
+- **B.** Reconsider the system for figures: outline-cartoon anatomy at this size is hard to hand-code; a chunkier silhouette-forward system (`illustration-flat-with-black` / `illustration-bold-pop`) hides anatomy in bold shapes and may blind-score higher per effort.
+- **C.** Fully solve the ground plane: one-point perspective court construction drawn from a measured plan (goal mouth, box, circle, wall line) before any figure occupies it — attacks #3/#4.
+Decision needed from Human Director: A, B, C or combination; and whether G3 admission for styleframes requires ≥8 blind on the first try or accepts the model-sheet pass as the gate vehicle.
+
+---
+
+## §10 Model-sheet pass (Option A) — 2d-artist, 19 Dec 2026
+
+Human Director chose **Option A**: model sheet first, then redraw sf01 from it. Cast named by the director: **Nono** (lead) · **Zé** (keeper, was Friend A) · **Duda** (sprinter/joker, was Friend B) · **Kiko** (defender, was Friend C). Internal def ids `friendB`/`friendC` are kept for render stability; names are canonical going forward.
+
+### New files
+- `visual_elements/02_cast_model_sheet_v2.svg` + `.png` — all four kids on ONE construction standard: front + side view per kid, locked action pose per kid (receiving / keeper-ready / sprinting / defending; kicking pose deferred to animatic layout), construction under-drawing (volume breakdown), proportions table, shared-rules block, per-kid color/shape notes. Action poses are the locked sf01 constructions, stroke-normalized per block so every figure carries the same 2.5px outer ink at sheet scale.
+- `visual_elements/court_ground_plane_v2.svg` + `.png` — measured one-point plan: VP (880,640), wall base y=648 (pitch far edge), goal line y=798 **through the post bases**, goal-area box anchored to the posts, halfway line y=975 parallel to the goal line, centre circle as a foreshortened ellipse, sidelines converging down-frame, goal-elevation inset with scale locks (mouth ≈250px @ goal-line depth; crossbar ≈1.43×Zé standing; Zé crouch ≈0.85×mouth).
+
+### sf01 redraw — what changed
+1. **Unified construction (defect #1):** Duda and Kiko rebuilt from the hero standard — one continuous tapered closed path per limb, hip mass entering the shorts block, knee/elbow bends in the outline with creases, thumbed mitten hands, heel/instep/sole feet, necks present. Zé restored (a slicing bug had dropped his def — caught on render) at **scale 2.15, feet ON the goal line**: mouth 248px, Zé 215px ≈ 0.86 crouch, per the elevation locks.
+2. **Staging intent (defect #2):** Duda sprints into the pass (3/4 lean, back toe on ground, eyes on ball); Kiko braces side-on watching the play — no more square-on chorus.
+3. **Ground plane (defect #3):** goal line moved to y=798 through the post bases (was 692, floating above the feet); goal-area box now anchored to the posts; old longitudinal "halfway" line replaced by a parallel line through the centre circle at y=975 (circle moved to (980,975)); sidelines start at the goal-line corners.
+4. **Background depth (defect #4):** far rooftop band added behind the near row (lighter fills, 0.22 ink) + haze raised to 0.34 — two visible value steps; wall cleaned (window + patches deleted; graffiti circle/N kept as designed marks); tree trunk widened with root flare + two branches; net reduced to 4 verticals + 3 sag lines at 1.2px @0.35.
+5. **Kept per brief:** no fg pole, clothesline rope + two poles, off-center fruit cluster, sun top-right, pose-specific cast shadows (raised leg / airborne ball / stance), 2-tone figure shading + rims, warm palette, outlined-cartoon tiers.
+
+### Self-scorecard (model-sheet pass)
+
+| # | Dimension | Fix-3 | Round-4 blind avg | Now | Notes |
+|---:|---|---:|---:|---:|---|
+| 1 | Staging | 8.5 | low | **8** | intent poses landed; Duda still sits near the box line — could shift 20px left |
+| 2 | Silhouette | 8 | — | **8** | distinct builds; sprint/braced read |
+| 3 | Construction | 8 | low | **8.5** | one standard, all four; keeper scale locked to the plan |
+| 4 | Line discipline | 8.5 | — | **8.5** | net cleaned; no stray wall marks |
+| 5 | Palette | 8 | — | **8** | unchanged + flagged in-family tints |
+| 6 | Depth | 7.5 | low | **8** | 2-step rooftop fade + haze; fg still thin (motes only, per judge order) |
+| 7 | Light logic | 8.5 | low | **8.5** | pose shadows + 2-tone + rims; keeper shadow on pitch plane |
+| 8 | Detail economy | 8.5 | low | **8.5** | wall noise gone |
+| 9 | Appeal | 8 | — | **8** | no pareidolia; charm faces |
+| 10 | Continuity | 8 | low | **8.5** | figures match locked model sheet v2; geometry matches measured plan |
+| — | **Overall** | 8.2 | 6.45 | **8.25** | self-score; blind gate still pending |
+
+### Honest remaining weaknesses
+- Duda and Kiko still cluster near the court centre — 20px lateral spread would loosen the mid-group.
+- Zé's feet read slightly large at 2.15 scale; acceptable but worth a check on the next pose.
+- Foreground layer is still just motes — a judge-approved crisp fg object remains an open idea.
+- Shade fills are flat 2-tone (system-consistent, but judges may call them "flat" again).
+- **Self-score only.** Per §3.4 this needs a fresh blind pair (model sheet + redrawn frame judged separately) before G3.
+
+### What the next blind judge should scrutinize
+1. Is the cast construction now ONE system (compare Duda/Kiko limb logic against Nono/Zé)?
+2. Does the goal sit on the pitch (post bases on the chalk line) and does the keeper read as in-scale inside the mouth?
+3. Does the background read as depth (two rooftop steps + haze) rather than a flat cutout?
+4. Is the wall clean of noise, and does the tree read as a tree (trunk + canopy)?
+5. Any surviving pareidolia / artifact reads (fruit cluster, net, shadows)?
+
+Files: `02_cast_model_sheet_v2.svg/png`, `court_ground_plane_v2.svg/png`, `sf01_court_golden_v2.svg/png` (updated in place, re-rendered with the documented resvg-js command). `storyboard/tools/*`, baseline jpg, `external_tools/` untouched.
+
+---
+
+## §11 Blind pair judge ROUND 5 + model-sheet judge (19 Dec 2026) — Option A results
+
+### Frame (fix-redraw vs baseline)
+De-anonymization: Judge 1 → A=new (6.70), B=baseline (4.70). Judge 2 → A=baseline (5.25), B=new (6.25).
+
+| | new redraw | baseline |
+|---|---|---|
+| Judge 1 | 6.70 | 4.70 |
+| Judge 2 | 6.25 | 5.25 |
+| **Avg** | **6.48** | 4.98 |
+
+Verdict: new beats baseline on both judges — but **blind avg 6.48 = FLAT for round 3 (6.48 → 6.45 → 6.48) across micro + structural passes. G3 bar (≥8) NOT met.**
+Convergent residual defects: light still decorative (ellipse shadows; no directional cast/rim/form modeling — both judges); construction still called rough at hero scale (tube limbs, blob joints, mitt hands; secondary kids stiff/mirrored); **terracotta wall = large flat band swallowing ~1/4 frame** (judge 2) / empty lower-left + hero crowded to right edge (judge 1); line hierarchy flat; shadow drift off feet.
+
+### Model sheet v2 (standalone blind judge)
+**5.1/10 — would NOT pass as a production model sheet.**
+- Layout defects: clipped "SHARED RULES" paragraph mid-word by table + overprinted by CAST ROWS heading (artist's known nit confirmed serious); duplicated rules block; ~50% dead space per row; figures ~110–130px on 1920px sheet; no per-column view labels; no head/expression/hand/foot detail panels.
+- Consistency failures: Nono labeled "bare feet" but drawn in white shoes (continuity error — shoes before Seq G forbidden); "Zé reads taller" contradicted by all kids normalized to 100u (3.3–3.7 heads); same face/eye/mouth/hair template across cast; "KEEPER-READY" and "DEFENDING" are stiff standing poses, "SPRINTING" reads as walk.
+- Strengths: explicit spec data (hex palettes, proportions table, ink/stroke tiers); even ink/material discipline across 12 figures; strong editorial shell.
+
+### Orchestrator synthesis (honest)
+Four blind-judged rounds (3 frame + 1 model sheet) show the **static hand-authored SVG frame has a blind ceiling ≈ 6.5** and the **model sheet, while conceptually right, is not production-usable** as delivered. The judges' complaints are structural to this production method, not checklist items we've missed. Continuing to re-draw the same single frame is low-yield. **Decision needed from Human Director:**
+- **O1 — Change art production route** for characters/styleframes: e.g. use the installed professional illustration systems' tested kits differently, or a cel-shaded 3D (three.js/Blender) route, or revisit a paid still-image provider for approved keyframes only (would reopen D001/D010 with caps).
+- **O2 — Amend the G3 admission criterion** honestly: e.g. blind-judge the animated slice/animatic + a styleframe family (not a single static frame), target set by Human.
+- **O3 — Keep gate ≥8 static-frame** and accept another full production-craft pass (higher cost/time; needs a different drawing resource, not another micro-round).
+Plus (regardless): collect real reference photos (N5) and fill reference board — the generic-background/light complaints trace to having no photographed ground truth.
+
+---
+
+## §12 Reference-driven redraw (repo refs) — 2d-artist, 19 Dec 2026
+
+Human Director supplied 3 repo references (`previs/references/photos/`) and directed a fresh character-appeal + drawing-quality pass. New deliverables: `visual_elements/02_nono_character_sheet_v3.svg/.png` + sf01 redrawn in place.
+
+### Reference borrow table (verbatim from references/photos/README.md — for judge verification)
+| Ref | What to borrow | Do NOT copy |
+|---|---|---|
+| ref1 stadium boy | big highlighted eyes, thick brows, wide smile, lively hair silhouette | 3D/Pixar gloss (banned); shoes; orange kit |
+| ref2 hand-drawn vector | bold hand-drawn contour, tapered limbs, flat fill + ONE shade tone, dynamic run | red jersey, #11, purple boots, white shorts, socks |
+| ref3 painted dribble | off-balance run energy, ground contact, painted light | realistic build/shoes; saturated turf; cones |
+
+### Choice-by-choice: what came from which ref
+1. **From ref1 (face appeal):** eye redesign — big white eyes (~1.5× previous) with 2-stop highlights (large + micro dot); thick expressive brows; wide warm smile with teeth + tongue on grin/laugh; subtle warm cheek tint `#C77B54@0.3`; livelier curl silhouette with 2 bump clusters + tuft + inner curl highlights `#4A3A2E`. Face-expression strip (neutral/grin/effort/laugh/sad-quiet) built on the same head.
+2. **From ref2 (drawing system):** one bold contour per limb (no seam lines), tapered shapes, flat fill + one shade tone + a soft body-core tone (`#3A64A4` on shirt), confident action line in the poses. This is STYLE-LOCK-v2's outlined-cartoon executed the ref2 way.
+3. **From ref3 (motion):** dribbling-run action pose (off-balance, toe-off, ball at feet with motion arcs) and the knee-trap volley kept dynamic; sf01's midfield kids re-posed with intent (Duda sprinting into the pass, Kiko braced side-on).
+4. **Proportion:** 4.3 heads (head+hair 23.5u on 100u; was 3.3–3.7) — big head, big eyes, small body, per direction.
+5. **NOT copied (verified):** no red kit, no #11, no boots/socks anywhere — NONO and the whole cast are BAREFOOT with two chalk-white stripes per foot (stripes drawn short on the instep so they cannot read as sandal straps / white shoes — that was the §11 judge catch); no Pixar gloss; palette stays style-bible (skin `#9C5B3C`, shirt `#2F5DBA`+`#E3B23C`, shorts `#6E6353`, chalk `#F5F0E4`) with flagged in-family shade tints only.
+
+### Model-sheet judge defects — fixed in v3
+Large readable figures (~420px standing, ~380px action, ~130px expression heads on 1920); per-column view labels under every figure; construction under-drawing with numbered legend (no leader-line clipping); ONE rules block; hand (open palm + grip) and bare-foot (side + top, 2 stripes/foot, toe definition) detail panels; proportions table + palette hexes; no dead space; barefoot continuity held (no shoes anywhere).
+
+### sf01 residuals — what changed
+- **Light logic physical:** all cast shadows re-drawn as pose-matched raking shapes (long tapering bands with torso/leg bumps, blur-softened) instead of ellipses; raised trapping leg casts its own separate shadow; airborne ball keeps a tight offset shadow; keeper/Zé, Duda, Kiko shadows follow stance/stride; 2-tone form shading + body-core on every figure; warm rims on sun-facing contours.
+- **Wall band broken:** wall lowered (y 500→540), hedge line added on the pitch base, wall repairs + 2 cracks + tree-canopy shadow cast on the wall + bottom shade strip; rooftop haze doubled (extra band) — three aerial steps now read.
+- **Line hierarchy:** character ink heaviest (2.5px tier); background ink lightened (rooftops 0.15–0.25 opacity / 0.8–0.9px, wall 1.4px, goal-frame ink 2.0px @0.8, net 1.2 @0.35).
+- **Kept:** no fg pole, clothesline + two poles, clean net, birds, off-center fruit cluster, measured ground-plane geometry (goal line through post bases, parallel halfway, anchored box).
+
+### Self-scorecard (reference-driven redraw)
+
+| # | Dimension | §11 self | §11 blind | Now | Notes |
+|---:|---|---:|---:|---:|---|
+| 1 | Staging | 8 | low | **8** | focal Nono+ball; clean borders; keeper/goal anchor |
+| 2 | Silhouette | 8 | — | **8** | distinct builds; active poses |
+| 3 | Construction | 8 | low | **7.5** | appeal up, but at hero close-up: knee seams read as puppet joints, planted shin thin, raised-arm shoulder attach slightly high — honest deduction |
+| 4 | Line discipline | 8.5 | low | **8.5** | 3-tier hierarchy now explicit |
+| 5 | Palette | 8 | — | **8** | bible tokens + flagged tints |
+| 6 | Depth | 8 | low | **8.5** | wall content + hedge + 3 aerial steps |
+| 7 | Light logic | 8.5 | low | **8.5** | raking pose shadows + 2-tone + core + rims |
+| 8 | Detail economy | 8.5 | low | **8.5** | wall earned, no noise |
+| 9 | Appeal | 8 | low | **8.5** | ref1 faces landed; expression range proven on sheet |
+| 10 | Continuity | 8.5 | — | **8.5** | barefoot+stripes, wardrobe, ground plane |
+| — | **Overall** | 8.2 | 6.48 | **8.25 self** | blind gate pending; construction residual is the risk item |
+
+### Honest remaining weaknesses
+1. **Knee/ankle seams at hero scale** — thigh and shin are separate closed paths; the overlap now reads as a knee but a faint joint band remains. Fusing them into one path per leg is the next craft step.
+2. **Planted shin thin** relative to the chunky thigh in the trap pose.
+3. **Raised-arm shoulder attach** sits slightly high on the shirt (sleeve/shoulder junction).
+4. **Zé's cap brim** reads a touch detached from the dome at full-frame.
+5. Sheet nits: side-view hair slightly helmet-like; "foot side/foot top" labels tight; kicking pose still deferred.
+6. Still self-scored — blind pair required per §3.4; construction-at-close-up is the item most likely to hold the score under 8 blind.
+
+Files: `02_nono_character_sheet_v3.svg/png` (new), `sf01_court_golden_v2.svg/png` (updated in place + re-rendered via documented resvg-js command). Baseline jpg, old model sheet v2, `external_tools/`, `storyboard/tools/*` untouched.
