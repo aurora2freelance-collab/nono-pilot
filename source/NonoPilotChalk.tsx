@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Easing,
+  Sequence,
   interpolate,
   staticFile,
   useCurrentFrame,
@@ -48,9 +49,12 @@ const C = {
   paperLight: '#F7EFDC',
   terracotta: '#B85C38',
   ochre: '#D89A4A',
-  concrete: '#9B978C',
+  concrete: '#8C887E',
   concreteDark: '#726F67',
-  chalk: '#F8F3E7',
+  chalk: '#F5F0E4',
+  chalkDim: '#DFD7C2',
+  skinD: '#7E452C',
+  inkSoft: '#4A3A2E',
   cobalt: '#2F5D8A',
   yellow: '#E3B23C',
   leather: '#6B4630',
@@ -73,6 +77,144 @@ const rnd = (i: number) => {
 };
 
 // =============================================================================
+// CHALK MACRO INSERT — the beat the scene is named for, staged at signed sf03
+// scale. Foot geometry ported from storyboard/tools/anatomy.py `foot_top`
+// (top view: heel up, toes down; w=150, h=230).
+// =============================================================================
+const FOOT_OUTLINE =
+  'M -42.3 -57.5 Q -45.9 -25.99 -37.22 -69 Q -38.92 -110.06 0 -112.01 Q 38.92 -110.06 37.22 -69 Q 47.7 -2.3 45 78.2 Q 60.39 78.2 -58.04 93.43 Q -52.42 112.55 -47.92 126.5 Q -41.17 132.35 -31.72 125.6 Q -26.32 114.8 -24.97 96.8 Q -29.75 125.99 -25.49 139.2 Q -19.1 144.73 -10.16 138.34 Q -5.05 128.12 -3.77 111.08 Q -6.91 131.2 -3.01 143.29 Q 2.84 148.36 11.03 142.51 Q 15.71 133.15 16.88 117.55 Q 15.14 124.64 18.5 135.06 Q 23.54 139.42 30.59 134.38 Q 34.63 126.32 35.63 112.88 Q 35.15 109.94 37.91 118.5 Q 42.05 122.08 47.85 117.94 Q 51.16 111.32 51.99 100.28 Q 52.4 94.07 45.9 6.9 Q -45 -53.36 -42.3 -57.5 Z';
+const FOOT_SEPS = [
+  'M -39.82 99.05 Q -34.52 110.45 -28.9 112.36',
+  'M -17.83 113.21 Q -12.21 120.35 -6.13 118.72',
+  'M 4.01 119.5 Q 9.56 120.53 15.81 113.89',
+  'M 24.55 114.56 Q 29.74 111.02 35.71 101.11',
+];
+const FOOT_MODEL = 'M -18 6.9 Q -4.5 69 20.7 87.4 Q 29.7 71.3 22.5 -2.3 Z';
+const FOOT_PADS: [number, number, number, number][] = [
+  [-43.42, 113.68, 10.35, 6.75],
+  [-21.23, 127.06, 9.8, 6.39],
+  [0.89, 132.18, 8.97, 5.85],
+  [21.86, 125.48, 7.73, 5.04],
+  [40.67, 110.63, 6.35, 4.14],
+];
+
+const FootTop: React.FC<{ x: number; y: number; s?: number; rot?: number; flip?: boolean }> = ({
+  x,
+  y,
+  s = 1,
+  rot = 0,
+  flip,
+}) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s}) rotate(${flip ? -rot : rot})`}>
+    <ellipse cx="0" cy="126" rx="98" ry="30" fill={C.shadow} opacity="0.2" />
+    <path d={FOOT_OUTLINE} fill={C.skin} stroke={C.ink} strokeWidth={5 / s} strokeLinejoin="round" />
+    {FOOT_SEPS.map((d, i) => (
+      <path key={`sep-${i}`} d={d} fill="none" stroke={C.skinD} strokeWidth={2.2 / s} strokeLinecap="round" opacity="0.26" />
+    ))}
+    <path d={FOOT_MODEL} fill={C.skinLight} opacity="0.18" />
+    {FOOT_PADS.map(([cx, cy, rx, ry], i) => (
+      <ellipse key={`pad-${i}`} cx={cx} cy={cy} rx={rx} ry={ry} fill={C.skinLight} opacity="0.24" />
+    ))}
+  </g>
+);
+
+// two thick stripes per foot across the instep (sf03: stripe ≈154×25 px)
+const CHALK_WINS: [number, number][] = [
+  [2, 16],
+  [16, 28],
+  [28, 40],
+  [40, 54],
+];
+const STRIPE_A: [number, number] = [-55, 30];
+const STRIPE_B: [number, number] = [88, 36];
+const STRIPE_C: [number, number] = [-55, 64];
+const STRIPE_D: [number, number] = [88, 70];
+const STRIPE_PATHS = [
+  `M ${STRIPE_A[0]} ${STRIPE_A[1]} Q 10 22 ${STRIPE_B[0]} ${STRIPE_B[1]}`,
+  `M ${STRIPE_C[0]} ${STRIPE_C[1]} Q 10 56 ${STRIPE_D[0]} ${STRIPE_D[1]}`,
+];
+
+const ChalkMacro: React.FC = () => {
+  const f = useCurrentFrame();
+  const zoom = interpolate(f, [0, 61], [1, 1.035], clamp);
+  const dust = interpolate(f, [0, 30, 58], [0.25, 1, 0.35], clamp);
+  return (
+    <AbsoluteFill style={{ backgroundColor: C.concreteDark }}>
+      <svg viewBox="0 0 1920 1080" width="100%" height="100%" style={{ display: 'block', position: 'absolute', inset: 0 }}>
+        <rect width="1920" height="1080" fill="url(#ground)" />
+        <rect width="1920" height="1080" fill="url(#keyFall)" opacity="0.9" />
+        <rect width="1920" height="1080" fill="url(#sun)" opacity="0.14" />
+        {/* concrete speckle */}
+        {Array.from({ length: 30 }).map((_, i) => (
+          <circle
+            key={`mspec-${i}`}
+            cx={120 + rnd(i + 500) * 1680}
+            cy={60 + rnd(i + 540) * 960}
+            r={1.6 + rnd(i + 580) * 2.6}
+            fill={i % 3 === 0 ? C.inkSoft : C.chalkDim}
+            opacity={0.14 + rnd(i + 620) * 0.16}
+          />
+        ))}
+        <g transform={`scale(${zoom})`} style={{ transformOrigin: '50% 55%' }}>
+          {/* the two bare feet, big toes toward centre, slight outward splay */}
+          <FootTop x={848} y={430} s={1.12} rot={-7} />
+          <FootTop x={1072} y={430} s={1.12} rot={7} flip />
+          {/* stripes drawn in sequence across each instep */}
+          {[0, 1].map((foot) =>
+            [0, 1].map((s) => {
+              const order = foot * 2 + s;
+              const [a, b] = CHALK_WINS[order];
+              const p = interpolate(f, [a, b], [0, 1], { ...clamp, easing: easeInOut });
+              const A = s === 0 ? STRIPE_A : STRIPE_C;
+              const B = s === 0 ? STRIPE_B : STRIPE_D;
+              const fx = foot === 0 ? 848 : 1072;
+              const mir = foot === 1 ? -1 : 1;
+              const tipX = fx + (A[0] + (B[0] - A[0]) * p) * mir;
+              const tipY = 430 + A[1] + (B[1] - A[1]) * p;
+              return (
+                <g key={`stripe-${order}`}>
+                  <path
+                    d={STRIPE_PATHS[s]}
+                    transform={`translate(${fx} 470) scale(${mir} 1)`}
+                    stroke={C.chalk}
+                    strokeWidth="24"
+                    strokeLinecap="round"
+                    fill="none"
+                    strokeDasharray="150"
+                    strokeDashoffset={150 * (1 - p)}
+                    opacity="0.92"
+                  />
+                  {/* chalk stick + dust at the tip while drawing */}
+                  {p > 0.02 && p < 0.99 ? (
+                    <g>
+                      {Array.from({ length: 7 }).map((_, i) => (
+                        <circle
+                          key={`mdust-${order}-${i}`}
+                          cx={tipX + (rnd(i + order * 9) - 0.5) * 70}
+                          cy={tipY + (rnd(i + order * 21) - 0.6) * 46}
+                          r={2.5 + rnd(i + order * 33) * 5}
+                          fill={C.chalk}
+                          opacity={0.5 * dust}
+                        />
+                      ))}
+                      <g transform={`translate(${tipX} ${tipY}) rotate(-58)`} opacity="0.96">
+                        <rect x={-7} y={-66} width={14} height={68} rx={6} fill={C.chalk} stroke="#B9AE93" strokeWidth={2} />
+                        <ellipse cx={0} cy={2} rx={9} ry={5} fill={C.chalkDim} opacity={0.6} />
+                      </g>
+                    </g>
+                  ) : null}
+                </g>
+              );
+            }),
+          )}
+        </g>
+        <rect width="1920" height="1080" fill="none" filter="url(#grain)" opacity="0.16" />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// =============================================================================
 // SCENE
 // =============================================================================
 const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> = ({
@@ -89,14 +231,11 @@ const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> 
   const sunGlow = interpolate(frame, [0, 60, 201], [0.55, 0.82, 0.68], clamp);
   const sunY = interpolate(frame, [0, 201], [360, 350], clamp);
 
-  // Nono slide-in from left to centre, then a planted idle:
-  // walk amp decays to 0 (no scissoring feet at rest), bob dies out, weight squash on landing.
-  const nonoX = interpolate(frame, [0, 42], [-260, 700], { ...clamp, easing: easeOut });
-  const walkAmp = interpolate(frame, [42, 72], [1, 0], clamp);
-  const legSwing = Math.sin(frame / 3.2) * 24 * walkAmp;
-  const armSwing = Math.sin(frame / 3.2 + Math.PI) * 20 * walkAmp;
-  const runBob = Math.sin(frame / 3.8) * 10 * interpolate(frame, [42, 58], [1, 0], clamp);
-  const settleY = interpolate(frame, [42, 58, 72], [0, 14, 0], { ...clamp, easing: easeOut });
+  // composed at frame 0 (brand §6 hook rule): Nono holds centre; breathing micro-motion only.
+  const nonoX = 700;
+  const legSwing = Math.sin(frame / 3.2) * 3;
+  const armSwing = Math.sin(frame / 3.2 + Math.PI) * 3;
+  const runBob = Math.sin(frame / 3.8) * 2.5;
 
   // ball rolls in from right to near Nono — spin stops with the roll (no spinning-in-place)
   const ballX = interpolate(frame, [0, 56], [1600, 1215], { ...clamp, easing: easeOut });
@@ -133,15 +272,24 @@ const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> 
         <svg viewBox="0 0 1920 1080" width="100%" height="100%" style={{ display: 'block' }}>
           <defs>
             <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={C.paperLight} />
-              <stop offset="52%" stopColor="#EFD9B4" />
-              <stop offset="100%" stopColor={C.ochre} stopOpacity="0.72" />
+              {/* signed golden sky — storyboard/tools/stylekit.py SKY['golden'] */}
+              <stop offset="0%" stopColor="#E8D3AC" />
+              <stop offset="38%" stopColor="#F2C888" />
+              <stop offset="74%" stopColor="#EEAB6C" />
+              <stop offset="100%" stopColor="#D98A5A" />
             </linearGradient>
             <radialGradient id="sun" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FFF3CF" stopOpacity="0.98" />
-              <stop offset="42%" stopColor="#F3C36D" stopOpacity="0.72" />
+              {/* stylekit sun: amber core → amber_l → ochre falloff */}
+              <stop offset="0%" stopColor="#FFE4AC" stopOpacity="0.95" />
+              <stop offset="42%" stopColor="#F2C477" stopOpacity="0.55" />
               <stop offset="100%" stopColor={C.ochre} stopOpacity="0" />
             </radialGradient>
+            {/* key falloff: warm sun sits frame-right, court falls off to the left */}
+            <linearGradient id="keyFall" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stopColor="#2A211A" stopOpacity="0" />
+              <stop offset="55%" stopColor="#2A211A" stopOpacity="0.10" />
+              <stop offset="100%" stopColor="#2A211A" stopOpacity="0.26" />
+            </linearGradient>
             <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#C9BBA1" />
               <stop offset="48%" stopColor={C.concrete} />
@@ -161,15 +309,8 @@ const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> 
               />
               <feBlend in="SourceGraphic" in2="n" mode="multiply" />
             </filter>
-            <filter id="softPaper" x="-5%" y="-5%" width="110%" height="110%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="t" />
-              <feColorMatrix in="t" type="saturate" values="0" />
-              <feColorMatrix
-                in="t"
-                type="matrix"
-                values="0 0 0 0 0.80  0 0 0 0 0.68  0 0 0 0 0.48  0 0 0 0.11 0"
-              />
-              <feBlend in="SourceGraphic" in2="t" mode="multiply" />
+            <filter id="blur10" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="10" />
             </filter>
             <filter id="roughen">
               <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="11" result="noise" />
@@ -177,14 +318,21 @@ const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> 
             </filter>
           </defs>
 
-          {/* sky + warm haze */}
+          {/* sky + warm haze + signed sun core */}
           <rect width="1920" height="1080" fill="url(#sky)" />
-          <circle cx="1380" cy={sunY} r="340" fill="url(#sun)" opacity={sunGlow} />
-          <circle cx="1380" cy={sunY} r="96" fill="#F8D993" opacity="0.82" />
-          <rect width="1920" height="1080" fill="none" filter="url(#softPaper)" opacity="0.3" />
+          <circle cx="1380" cy={sunY} r="300" fill="url(#sun)" opacity={Math.min(1, 0.95 * sunGlow)} />
+          <circle cx="1380" cy={sunY} r="96" fill="#FFE4AC" opacity="0.8" />
+          <circle cx="1380" cy={sunY} r="58" fill="#FFFDF2" opacity="0.95" />
+          {/* gouache cloud bands — stylekit sky_layer recipe (paper_l strokes, blurred) */}
+          <g filter="url(#blur10)" fill="none" strokeLinecap="round">
+            <path d="M120 84 q 62 -20 128 -5 q 34 -10 68 3 q 22 7 44 2" stroke={C.paperLight} strokeWidth="20" opacity="0.17" />
+            <path d="M560 128 q 74 -16 150 -2 q 38 -9 76 4 q 24 7 48 2" stroke={C.paperLight} strokeWidth="25" opacity="0.15" />
+            <path d="M1020 96 q 66 -18 136 -3 q 34 -10 70 3 q 22 7 44 2" stroke={C.paperLight} strokeWidth="30" opacity="0.14" />
+            <path d="M300 176 q 70 -14 142 -2 q 36 -8 72 3 q 22 6 45 2" stroke={C.paperLight} strokeWidth="35" opacity="0.12" />
+          </g>
 
-          {/* distant bairro rooftops */}
-          <g opacity="0.86" filter="url(#roughen)">
+          {/* distant bairro rooftops — multiplane drift (slowest band) */}
+          <g opacity="0.86" filter="url(#roughen)" transform={`translate(${-8 * (frame / 201)} 0)`}>
             <path
               d="M0 590 L0 500 L130 470 L230 505 L360 455 L480 500 L590 462 L700 503 L850 448 L965 492 L1090 455 L1210 500 L1330 460 L1460 502 L1590 466 L1720 508 L1830 478 L1920 502 L1920 640 L0 640 Z"
               fill={C.terracotta}
@@ -209,15 +357,29 @@ const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> 
             />
           </g>
 
-          {/* power lines + little tree */}
-          <g stroke={C.ink} strokeOpacity="0.48" strokeWidth="4" fill="none">
+          {/* wall brush strokes — per-material texture on the wall band (ink_soft arcs) */}
+          <g stroke={C.inkSoft} strokeOpacity="0.35" strokeWidth="2" fill="none" strokeLinecap="round">
+            <path d="M140 596 q 70 -16 150 -5" />
+            <path d="M420 640 q 80 -12 160 -2" />
+            <path d="M760 610 q 66 -14 138 -4" />
+            <path d="M1080 655 q 76 -12 154 -3" />
+            <path d="M1380 606 q 70 -14 146 -4" />
+            <path d="M1650 648 q 66 -12 136 -3" />
+            <path d="M300 712 q 90 -10 180 -2" />
+            <path d="M900 726 q 84 -10 168 -2" />
+          </g>
+
+          {/* power lines (mid band) + little tree (near band, fastest drift) */}
+          <g stroke={C.ink} strokeOpacity="0.48" strokeWidth="4" fill="none" transform={`translate(${-4 * (frame / 201)} 0)`}>
             <path d="M0 286 Q540 236 1040 300 T1920 262" />
             <path d="M0 332 Q600 282 1100 344 T1920 310" strokeWidth="2.5" />
             <path d="M0 250 Q540 194 1040 258 T1920 222" strokeWidth="2" />
             <line x1="320" y1="238" x2="320" y2="760" strokeWidth="7" />
             <line x1="1640" y1="250" x2="1640" y2="790" strokeWidth="7" />
           </g>
-          <g>
+          <g transform={`translate(${-14 * (frame / 201)} 0)`}>
+            {/* tree shadow — skewed away from the frame-right key */}
+            <polygon points="1690,762 1850,762 1540,830 1300,838" fill={C.shadow} opacity="0.16" />
             <path d="M1770 760 Q1740 650 1778 560" stroke={C.leather} strokeWidth="18" fill="none" strokeLinecap="round" />
             <ellipse cx="1770" cy="520" rx="120" ry="82" fill={C.bottle} opacity="0.85" />
             <ellipse cx="1715" cy="552" rx="92" ry="64" fill="#2F5640" opacity="0.85" />
@@ -226,6 +388,8 @@ const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> 
 
           {/* ground / concrete court */}
           <path d="M0 790 L1920 790 L1920 1080 L0 1080 Z" fill="url(#ground)" />
+          {/* directional key falloff (sun frame-right) */}
+          <rect x="0" y="790" width="1920" height="290" fill="url(#keyFall)" />
           <path d="M0 790 L1920 790" stroke={C.ink} strokeOpacity="0.28" strokeWidth="4" />
           {/* faded court lines */}
           <g stroke={C.chalk} strokeOpacity="0.7" fill="none" strokeLinejoin="round">
@@ -233,12 +397,32 @@ const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> 
             <path d="M560 1080 L690 804" strokeWidth="6" strokeOpacity="0.38" />
             <path d="M1260 1080 L1230 804" strokeWidth="6" strokeOpacity="0.38" />
             <path d="M960 940 C1085 940 1085 1035 960 1035 C835 1035 835 940 960 940 Z" strokeWidth="7" strokeOpacity="0.62" />
-            <path d="M650 790 L650 660 L1270 660 L1270 790" strokeWidth="12" strokeOpacity="0.64" />
-            <line x1="650" y1="660" x2="1270" y2="660" strokeWidth="17" stroke="#F2E6CE" strokeOpacity="0.12" />
+            {/* goal re-seated on the floor plane: base at y≈836/822, posts converge toward the far touchline */}
+            <path d="M652 836 L674 676 L1238 672 L1250 822" strokeWidth="13" strokeOpacity="0.72" />
+            <line x1="674" y1="676" x2="1238" y2="672" strokeWidth="18" stroke="#F2E6CE" strokeOpacity="0.14" />
           </g>
-          <g stroke={C.ink} strokeWidth="5" strokeOpacity="0.3" fill="none">
+          {/* goal shadow — skewed quad pointing down-left from the key */}
+          <polygon points="660,838 1252,838 1010,882 400,888" fill={C.shadow} opacity="0.16" />
+          <g stroke={C.ink} strokeWidth="5" strokeOpacity="0.45" fill="none">
             <path d="M540 1058 L690 912 M640 1072 L850 908 M1210 1060 L1130 900 M1440 1062 L1260 904" />
             <path d="M430 842 l42 -12 M1510 930 l62 14 M1040 1030 l46 6" />
+          </g>
+          {/* concrete speckle — per-material tooth (stylekit concrete recipe) */}
+          <g>
+            {Array.from({ length: 34 }).map((_, i) => {
+              const sx = 200 + rnd(i + 300) * 1520;
+              const sy = 806 + rnd(i + 340) * 250;
+              return (
+                <circle
+                  key={`spec-${i}`}
+                  cx={sx}
+                  cy={sy}
+                  r={1.6 + rnd(i + 380) * 2.4}
+                  fill={i % 3 === 0 ? C.inkSoft : C.chalkDim}
+                  opacity={0.16 + rnd(i + 420) * 0.18}
+                />
+              );
+            })}
           </g>
 
           {/* dust in air */}
@@ -251,7 +435,8 @@ const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> 
 
           {/* ball */}
           <g transform={`translate(${ballX} ${886 - ballBounce})`}>
-            <ellipse cx="3" cy="72" rx="50" ry="13" fill={C.shadow} opacity="0.28" />
+            {/* cast shadow — skewed away from the frame-right key */}
+            <polygon points="-45,56 45,56 -62,86 -190,86" fill={C.shadow} opacity="0.2" />
             <g transform={`rotate(${ballSpin} 0 0)`}>
               <circle r="43" fill="#E9DFC7" stroke={C.ink} strokeWidth="4" />
               <path d="M-22 -31 L0 -19 L22 -31 M-37 6 L-17 -4 L-23 -25 M37 6 L17 -4 L23 -25 M-12 36 L0 18 L12 36" fill="none" stroke={C.ink} strokeWidth="4" />
@@ -260,23 +445,24 @@ const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> 
           </g>
 
           {/* NONO character, code-drawn simplified vector */}
-          <g transform={`translate(${nonoX} ${680 + runBob + settleY})`}>
-            <ellipse cx="8" cy="242" rx="112" ry="22" fill={C.shadow} opacity="0.26" />
+          <g transform={`translate(${nonoX} ${680 + runBob})`}>
+            {/* cast shadow — skewed away from the frame-right key */}
+            <polygon points="-70,246 70,246 -50,338 -318,338" fill={C.shadow} opacity="0.2" />
 
             {/* legs */}
             <g transform={`rotate(${legSwing} 0 160)`} style={{ transformOrigin: '0px 160px' }}>
               <path d="M-34 150 L-66 226 L-28 236 L4 158 Z" fill={C.skin} stroke={C.ink} strokeWidth="4" strokeLinejoin="round" />
               <path d="M-73 222 Q-96 228 -89 241 Q-68 249 -48 238 L-27 232 Z" fill={C.skinLight} stroke={C.ink} strokeWidth="4" strokeLinejoin="round" />
-              {/* chalk stripe pair on left foot */}
-              <path d="M-82 225 Q-70 220 -53 224" stroke={C.chalk} strokeWidth="9" strokeLinecap="round" fill="none" strokeDasharray="30" strokeDashoffset={34 * stripeProg(0)} />
-              <path d="M-78 234 Q-67 231 -52 235" stroke={C.chalk} strokeWidth="8" strokeLinecap="round" fill="none" strokeDasharray="28" strokeDashoffset={32 * stripeProg(1)} />
+              {/* chalk stripe pair on left foot — across the instep, not capping the toe */}
+              <path d="M-92 224 Q-62 218 -32 225" stroke={C.chalk} strokeWidth="6" strokeLinecap="round" fill="none" strokeDasharray="30" strokeDashoffset={34 * stripeProg(0)} opacity="0.86" filter="url(#roughen)" />
+              <path d="M-90 235 Q-62 230 -34 236" stroke={C.chalk} strokeWidth="6" strokeLinecap="round" fill="none" strokeDasharray="28" strokeDashoffset={32 * stripeProg(1)} opacity="0.86" filter="url(#roughen)" />
             </g>
             <g transform={`rotate(${-legSwing} 0 160)`} style={{ transformOrigin: '0px 160px' }}>
               <path d="M28 150 L58 224 L20 238 L-6 158 Z" fill={C.skin} stroke={C.ink} strokeWidth="4" strokeLinejoin="round" />
               <path d="M66 220 Q91 228 82 241 Q58 249 38 238 L18 232 Z" fill={C.skinLight} stroke={C.ink} strokeWidth="4" strokeLinejoin="round" />
-              {/* chalk stripe pair on right foot */}
-              <path d="M48 224 Q62 219 78 224" stroke={C.chalk} strokeWidth="9" strokeLinecap="round" fill="none" strokeDasharray="30" strokeDashoffset={34 * stripeProg(2)} />
-              <path d="M54 234 Q68 230 82 235" stroke={C.chalk} strokeWidth="8" strokeLinecap="round" fill="none" strokeDasharray="28" strokeDashoffset={32 * stripeProg(3)} />
+              {/* chalk stripe pair on right foot — across the instep, not capping the toe */}
+              <path d="M24 225 Q54 219 86 224" stroke={C.chalk} strokeWidth="6" strokeLinecap="round" fill="none" strokeDasharray="30" strokeDashoffset={34 * stripeProg(2)} opacity="0.86" filter="url(#roughen)" />
+              <path d="M22 236 Q52 231 84 235" stroke={C.chalk} strokeWidth="6" strokeLinecap="round" fill="none" strokeDasharray="28" strokeDashoffset={32 * stripeProg(3)} opacity="0.86" filter="url(#roughen)" />
             </g>
 
             {/* shorts */}
@@ -365,6 +551,11 @@ const NonoPilotChalk: React.FC<{ watermark?: boolean; previsGuides?: boolean }> 
           <rect width="1920" height="1080" fill="url(#sun)" opacity={0.08 + warmBand * 0.04} />
         </svg>
       </div>
+
+      {/* chalk macro insert — sf03-scale close-up of the motif (3.2s–5.27s) */}
+      <Sequence from={96} durationInFrames={62} layout="none">
+        <ChalkMacro />
+      </Sequence>
 
       {/* pilot chrome — previs only, gated off for any delivery cut */}
       {previsGuides ? (

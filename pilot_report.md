@@ -55,6 +55,20 @@ Following the QA/agent audit of the pilot master, the TSX was reworked and re-re
 5. **Fonts deterministic:** title/subtitle/captions now use `@remotion/google-fonts` (Spectral/Inter) instead of system `Georgia`.
 6. **Duration 8 s → 6.7 s (201 frames):** removes the 1.84 s dead tail (remaining silences: 0.31 s lead-in, 0.80 s inter-cue pause — ambience/beat to fill in the audio pass).
 
+### Step-2 art-direction pass (19 Dec 2026, zero-cost)
+
+Porting the signed art (`storyboard/tools/stylekit.py`, `art/style_bible.md`) into the TSX per the `artistic-director` measured audit:
+
+1. **Signed golden sky + real key:** `SKY['golden']` stops (`#E8D3AC/#F2C888/#EEAB6C/#D98A5A`), stylekit sun core (`#FFE4AC` bloom + `#FFFDF2` disc), and a right→left key-falloff gradient on the court — the sun now measurably keys the frame instead of sitting Δ−2 luma off the sky.
+2. **Wash removed, per-material texture:** full-screen `softPaper` rect deleted (grain kept at 0.16); added 4 blurred gouache cloud bands (stylekit recipe), `ink_soft` wall brush arcs, concrete speckle, crack polylines raised to 0.45.
+3. **Directional cast shadows:** symmetric ellipses on Nono/ball replaced with skewed quads pointing down-left; goal + tree shadows added (length ≈1.5× object height).
+4. **Goal re-seated on the floor plane:** base y≈836/822 with posts converging toward the far touchline (was pasted onto the horizon); Nono occludes the left post.
+5. **Chalk motif at sf03 scale:** wide-scene stripes moved to the instep (6 px, 0.86 op, roughened) and a **macro insert added (3.2–5.27 s, 2.07 s hold)** — two bare feet from above (geometry ported from `anatomy.py foot_top`, ~26% frame height, big toes inward, slight splay) with two 24 px stripes per foot drawn sequentially by an on-screen chalk stick + dust, so the motif reads at phone scale.
+6. **Composed frame 0 (brand §6):** Nono holds centre from frame 0 (entrance removed; breathing micro-motion only); multiplane drift added on the rooftop/power-line/tree bands.
+7. **Palette tokens aligned:** chalk `#F8F3E7 → #F5F0E4`, concrete `#9B978C → #8C887E` (style bible §2).
+
+**New master:** 1920×1080, 30 fps, 201 frames / 6.72 s, **4.57 MB**, I = −14.5 LUFS, sample peak −3.9 dBFS; 3 silence zones (0.31 s lead-in, 0.80 s inter-cue, 0.54 s tail).
+
 ## 4. What this proves
 
 - Local TTS → Remotion TSX → MP4 pipeline works end-to-end on this machine with **zero paid provider dependency**.
