@@ -1,0 +1,929 @@
+#!/usr/bin/env python3
+"""NONO - visual elements 02 - scratch build test v1.
+
+Built from the drawing method (references/drawing-method):
+  stage 0 read -> gesture -> block-in -> construction -> masses -> contour -> ink -> fill -> correct.
+
+Coordinate system: every view is its own group
+    <g transform="translate(tx gy) scale(1 -1)">
+so inside a view y is UP and y=0 is the ground line. All lengths are delivered px.
+The sheet is 1920x1080. Figure height 500 px = 4.3 head units (head unit u = 116.3 px).
+
+Marks are written one by one with their own numbers; the helpers only interpolate
+(catmull through points I placed) or offset a polyline I placed (sliver / limb), never
+generate a form I did not choose.
+"""
+
+import math
+
+# ----------------------------------------------------------------------------
+# palette (style bible tokens; shirt locked to the bible's worn cobalt)
+# ----------------------------------------------------------------------------
+INK = "#2A211A"
+PAPER = "#EDE0C4"
+SKIN = "#9C5B3C"
+SKIN_D = "#6E3A24"
+SKIN_L = "#BB7A52"
+HAIR = "#2E2019"
+HAIR_L = "#5A3B2A"
+SHIRT = "#2F5D8A"
+SHIRT_D = "#22466A"
+SHIRT_L = "#4C7CA8"
+TRIM = "#E3B23C"
+TRIM_D = "#B6862B"
+SHORTS = "#6E6353"
+SHORTS_D = "#524A3F"
+SHORTS_L = "#8B7E6D"
+CHALK = "#F5F0E4"
+WHITE = "#FBF7EC"
+MOUTH = "#6B2A20"
+TONGUE = "#B96A52"
+BALL = "#D8C39A"
+BALL_D = "#A88C60"
+
+# ink tiers at sheet scale: silhouette > part > detail (2.4x span)
+W_OUT = 4.4
+W_MID = 3.0
+W_DET = 1.8
+
+
+def f(n):
+    s = f"{n:.2f}".rstrip("0").rstrip(".")
+    return "0" if s in ("-0", "") else s
+
+
+# ----------------------------------------------------------------------------
+# path helpers: catmull-rom through my points -> cubic bezier
+# ----------------------------------------------------------------------------
+def catmull(pts, closed=False, tension=1.0):
+    n = len(pts)
+    if n < 2:
+        return ""
+
+    def p(i):
+        if closed:
+            return pts[i % n]
+        return pts[max(0, min(n - 1, i))]
+
+    out = [f"M{f(pts[0][0])},{f(pts[0][1])}"]
+    rng = range(n) if closed else range(n - 1)
+    for i in rng:
+        p0, p1, p2, p3 = p(i - 1), p(i), p(i + 1), p(i + 2)
+        c1 = (
+            p1[0] + (p2[0] - p0[0]) / 6 * tension,
+            p1[1] + (p2[1] - p0[1]) / 6 * tension,
+        )
+        c2 = (
+            p2[0] - (p3[0] - p1[0]) / 6 * tension,
+            p2[1] - (p3[1] - p1[1]) / 6 * tension,
+        )
+        out.append(
+            f"C{f(c1[0])},{f(c1[1])} {f(c2[0])},{f(c2[1])} {f(p2[0])},{f(p2[1])}"
+        )
+    if closed:
+        out.append("Z")
+    return "".join(out)
+
+
+def poly(pts, closed=False):
+    s = "M" + " L".join(f"{f(x)},{f(y)}" for x, y in pts)
+    return s + (" Z" if closed else "")
+
+
+def dpath(pts, closed=False, smooth=True):
+    return catmull(pts, closed) if smooth else poly(pts, closed)
+
+
+def shape(pts, fill, w=W_OUT, closed=True, smooth=True, stroke=INK, op=None):
+    d = dpath(pts, closed, smooth)
+    st = (
+        (
+            f' stroke="{stroke}" stroke-width="{f(w)}" stroke-linejoin="round" '
+            f'stroke-linecap="round"'
+        )
+        if w
+        else ""
+    )
+    o = f' opacity="{f(op)}"' if op is not None else ""
+    return f'<path d="{d}" fill="{fill}"{st}{o}/>'
+
+
+def shape_d(d, fill, w=W_OUT, stroke=INK):
+    st = (
+        (
+            f' stroke="{stroke}" stroke-width="{f(w)}" stroke-linejoin="round" '
+            f'stroke-linecap="round"'
+        )
+        if w
+        else ""
+    )
+    return f'<path d="{d}" fill="{fill}"{st}/>'
+
+
+def union(ds, fill, w=W_OUT):
+    """Same-colour adjoining forms: one ink silhouette, then the fills. No seam."""
+    ink = "".join(shape_d(d, INK, 2 * w) for d in ds)
+    fl = "".join(f'<path d="{d}" fill="{fill}"/>' for d in ds)
+    return ink + fl
+
+
+def line(pts, w=W_DET, col=INK, smooth=True):
+    d = dpath(pts, False, smooth)
+    return (
+        f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{f(w)}" '
+        f'stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def ell(cx, cy, rx, ry, fill, w=W_MID, rot=0, stroke=INK, op=None):
+    st = f' stroke="{stroke}" stroke-width="{f(w)}"' if w else ""
+    tf = f' transform="rotate({f(rot)} {f(cx)} {f(cy)})"' if rot else ""
+    o = f' opacity="{f(op)}"' if op is not None else ""
+    return f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="{fill}"{st}{tf}{o}/>'
+
+
+def resample(pts, step=2.0):
+    out = [pts[0]]
+    for a, b in zip(pts, pts[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        dist = math.hypot(dx, dy)
+        k = max(1, int(dist / step))
+        for i in range(1, k + 1):
+            out.append((a[0] + dx * i / k, a[1] + dy * i / k))
+    return out
+
+
+def sliver(pts, w=1.8, col=INK, power=0.7):
+    """A tapered mark: swells to w at the middle, ends in two points."""
+    rs = resample(pts, 2.0)
+    n = len(rs)
+    if n < 3:
+        return ""
+    left, right = [], []
+    for i, (x, y) in enumerate(rs):
+        t = i / (n - 1)
+        ww = w * (math.sin(math.pi * t) ** power)
+        a = rs[max(0, i - 1)]
+        b = rs[min(n - 1, i + 1)]
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        m = math.hypot(dx, dy) or 1
+        nx, ny = -dy / m, dx / m
+        left.append((x + nx * ww / 2, y + ny * ww / 2))
+        right.append((x - nx * ww / 2, y - ny * ww / 2))
+    d = dpath(left + right[::-1], True, False)
+    return f'<path d="{d}" fill="{col}"/>'
+
+
+def limb_d(pts, ws):
+    """Offset polyline with a per-station width -> closed d string."""
+    seg = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])]
+    total = sum(seg) or 1
+    rs, acc = [], 0.0
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        k = max(1, int(seg[i] / 1.5))
+        for j in range(k):
+            u = j / k
+            rs.append(
+                (
+                    a[0] + (b[0] - a[0]) * u,
+                    a[1] + (b[1] - a[1]) * u,
+                    (acc + seg[i] * u) / total,
+                )
+            )
+        acc += seg[i]
+    rs.append((pts[-1][0], pts[-1][1], 1.0))
+
+    def wid(t):
+        x = t * (len(ws) - 1)
+        i = min(int(x), len(ws) - 2)
+        u = x - i
+        return ws[i] * (1 - u) + ws[i + 1] * u
+
+    left, right = [], []
+    for i, (x, y, t) in enumerate(rs):
+        a = rs[max(0, i - 1)]
+        b = rs[min(len(rs) - 1, i + 1)]
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        m = math.hypot(dx, dy) or 1
+        nx, ny = -dy / m, dx / m
+        w = wid(t) / 2
+        left.append((x + nx * w, y + ny * w))
+        right.append((x - nx * w, y - ny * w))
+    return dpath(left + right[::-1], True, False)
+
+
+def limb(pts, ws, fill, w=W_MID):
+    return shape_d(limb_d(pts, ws), fill, w)
+
+
+# ----------------------------------------------------------------------------
+# view container
+# ----------------------------------------------------------------------------
+class View:
+    def __init__(self, tx, gy, name=""):
+        self.tx, self.gy, self.name = tx, gy, name
+        self.items = []
+
+    def add(self, *s):
+        self.items.extend(s)
+
+    def svg(self):
+        inner = "".join(self.items)
+        return (
+            f'<g id="{self.name}" transform="translate({f(self.tx)} {f(self.gy)}) '
+            f'scale(1 -1)">{inner}</g>'
+        )
+
+
+TEXTS = []  # (x, y, size, text, anchor, weight) for the collision lint
+TEXTS_SVG = []
+
+
+def text(
+    x, y, s, size=14, col=INK, anchor="start", weight="normal", family="Ubuntu", op=None
+):
+    TEXTS.append((x, y, size, s, anchor, weight))
+    o = f' opacity="{f(op)}"' if op is not None else ""
+    svg = (
+        f'<text x="{f(x)}" y="{f(y)}" font-family="{family}" font-size="{f(size)}" '
+        f'font-weight="{weight}" fill="{col}" text-anchor="{anchor}"{o}>{s}</text>'
+    )
+    TEXTS_SVG.append(svg)
+    return svg
+
+
+# ============================================================================
+# FRONT VIEW  (500 px tall, ground y=0, y up)
+# head unit: chin 384 -> hair top 500 = 116 px
+# ============================================================================
+def head_front(v, cx=0):
+    face = [
+        (cx + 0, 384),
+        (cx - 11, 386),
+        (cx - 24, 392),
+        (cx - 32, 402),
+        (cx - 38, 416),
+        (cx - 40, 431),
+        (cx - 39, 447),
+        (cx - 35, 461),
+        (cx - 28, 473),
+        (cx - 15, 483),
+        (cx + 0, 487),
+        (cx + 15, 483),
+        (cx + 28, 473),
+        (cx + 35, 461),
+        (cx + 39, 447),
+        (cx + 40, 431),
+        (cx + 38, 416),
+        (cx + 32, 402),
+        (cx + 24, 392),
+        (cx + 11, 386),
+    ]
+    # ears behind the cheek edge
+    v.add(ell(cx - 39, 431, 7.0, 11.0, SKIN, W_MID, rot=-8))
+    v.add(ell(cx + 39, 431, 7.0, 11.0, SKIN, W_MID, rot=8))
+    v.add(line([(cx - 42, 435), (cx - 38, 431), (cx - 41, 425)], W_DET))
+    v.add(line([(cx + 42, 435), (cx + 38, 431), (cx + 41, 425)], W_DET))
+    # face
+    v.add(shape(face, SKIN, W_OUT))
+    # shade: key top-right, so the left side and under-forms darken
+    v.add(
+        sliver(
+            [(cx - 36, 450), (cx - 37.5, 436), (cx - 35, 419), (cx - 30, 404)],
+            3.6,
+            SKIN_D,
+        )
+    )
+    v.add(sliver([(cx - 13, 390), (cx - 3, 388.5), (cx + 7, 390)], 2.2, SKIN_D))
+    # ---- hair: dome + curl lobes unioned, then interior curls
+    dome = [
+        (cx - 46, 458),
+        (cx - 49, 469),
+        (cx - 46, 480),
+        (cx - 38, 488),
+        (cx - 26, 493),
+        (cx - 12, 496),
+        (cx + 3, 496),
+        (cx + 17, 493),
+        (cx + 30, 488),
+        (cx + 41, 481),
+        (cx + 47, 470),
+        (cx + 46, 460),
+        (cx + 38, 466),
+        (cx + 30, 462),
+        (cx + 21, 467),
+        (cx + 12, 463),
+        (cx + 3, 468),
+        (cx - 7, 464),
+        (cx - 16, 469),
+        (cx - 25, 465),
+        (cx - 34, 469),
+        (cx - 42, 465),
+    ]
+    curls = [
+        (cx - 45, 468, 7.5),
+        (cx - 39, 479, 8.5),
+        (cx - 27, 488, 9),
+        (cx - 12, 491.5, 8.5),
+        (cx + 3, 491, 9),
+        (cx + 17, 490, 8.5),
+        (cx + 30, 486, 8),
+        (cx + 41, 477, 8),
+        (cx + 45, 465, 7),
+    ]
+    ds = [dpath(dome, True)]
+    for x, y, r in curls:
+        ds.append(
+            f"M{f(x - r)},{f(y)}a{f(r)},{f(r)} 0 1,0 {f(2 * r)},0a{f(r)},{f(r)} 0 1,0 {f(-2 * r)},0Z"
+        )
+    v.add(union(ds, HAIR, W_OUT))
+    for pts in [
+        [(cx - 38, 468), (cx - 33, 472), (cx - 29, 469)],
+        [(cx - 26, 479), (cx - 20, 483), (cx - 15, 480)],
+        [(cx - 8, 489), (cx - 1, 492), (cx + 6, 489)],
+        [(cx + 12, 483), (cx + 19, 486), (cx + 25, 482)],
+        [(cx + 30, 473), (cx + 36, 476), (cx + 39, 471)],
+    ]:
+        v.add(sliver(pts, 2.0, HAIR_L))
+    v.add(sliver([(cx - 20, 492), (cx - 12, 495)], 2.2, "#C9A87A"))
+    v.add(sliver([(cx + 22, 486), (cx + 29, 482)], 2.0, "#C9A87A"))
+    # shadow of the hairline on the forehead
+    v.add(
+        sliver(
+            [
+                (cx - 33, 467),
+                (cx - 16, 464),
+                (cx + 2, 468),
+                (cx + 20, 463),
+                (cx + 36, 466),
+            ],
+            2.0,
+            SKIN_D,
+        )
+    )
+    # ---- brows (thick tapered, one higher)
+    v.add(sliver([(cx - 30, 450), (cx - 20, 454.5), (cx - 8.5, 452)], 5.0))
+    v.add(sliver([(cx + 8.5, 455.5), (cx + 20, 457), (cx + 30, 451.5)], 4.6))
+
+    def eye(ex, ey, flip=1, w=1.0):
+        white = [
+            (ex - 9.2 * w, ey + 1),
+            (ex - 8.2 * w, ey + 8.2),
+            (ex - 3 * w, ey + 11.8),
+            (ex + 3 * w, ey + 11.4),
+            (ex + 8.6 * w, ey + 7.6),
+            (ex + 9.6 * w, ey + 0.5),
+            (ex + 8.0 * w, ey - 7.2),
+            (ex + 3 * w, ey - 10.0),
+            (ex - 3 * w, ey - 9.8),
+            (ex - 8.0 * w, ey - 6.6),
+        ]
+        return "".join(
+            [
+                shape(white, WHITE, W_MID),
+                ell(ex + 0.4 * flip, ey - 0.4, 7.3, 8.0, "#4A2E1E", 0),
+                ell(ex + 0.4 * flip, ey - 0.6, 3.6, 3.9, INK, 0),
+                ell(ex + 2.8 * flip, ey + 3.6, 2.2, 2.3, WHITE, 0),
+                ell(ex - 2.6 * flip, ey - 3.2, 0.9, 0.9, WHITE, 0),
+                sliver(
+                    [
+                        (ex - 8.6, ey + 6.9),
+                        (ex - 2, ey + 11.4),
+                        (ex + 5, ey + 11.0),
+                        (ex + 9.2, ey + 7.1),
+                    ],
+                    2.8,
+                ),
+                sliver(
+                    [(ex - 7.8, ey - 7.6), (ex - 1, ey - 10.2), (ex + 5, ey - 9.2)], 1.3
+                ),
+            ]
+        )
+
+    v.add(eye(cx - 19.5, 437, flip=-1, w=1.03))
+    v.add(eye(cx + 19.5, 436, flip=1))
+    # ---- nose: bridge, ball, wings, nostrils
+    v.add(sliver([(cx - 1.5, 447), (cx - 2.6, 431), (cx - 2, 421)], 1.6, SKIN_D))
+    v.add(
+        line(
+            [
+                (cx - 8, 419.5),
+                (cx - 6.2, 414.5),
+                (cx - 1, 412.8),
+                (cx + 4.2, 414.2),
+                (cx + 8, 418.5),
+            ],
+            W_DET,
+        )
+    )
+    v.add(line([(cx - 8, 419.5), (cx - 9.8, 416.5), (cx - 7.8, 413)], W_DET))
+    v.add(line([(cx + 8, 418.5), (cx + 9.8, 415.8), (cx + 7.6, 412.5)], W_DET))
+    v.add(ell(cx - 4.7, 415.8, 1.7, 0.95, INK, 0))
+    v.add(ell(cx + 4.7, 415.8, 1.7, 0.95, INK, 0))
+    v.add(sliver([(cx - 2, 419.5), (cx + 1, 418.6)], 1.4, SKIN_L))
+    # ---- mouth: warm closed smile with corner nodes and a lower-lip pillow
+    v.add(
+        sliver(
+            [
+                (cx - 12, 405.4),
+                (cx - 5.5, 401.4),
+                (cx + 0.5, 400.3),
+                (cx + 6.5, 401.6),
+                (cx + 12.5, 405.8),
+            ],
+            3.3,
+            INK,
+        )
+    )
+    v.add(ell(cx - 12.4, 405.7, 1.2, 1.2, INK, 0))
+    v.add(ell(cx + 12.9, 406.1, 1.2, 1.2, INK, 0))
+    v.add(sliver([(cx - 7.5, 396.6), (cx, 394.5), (cx + 7.5, 397)], 2.5, SKIN_L))
+    v.add(sliver([(cx - 4, 390.5), (cx + 1, 389.5)], 1.5, SKIN_D))
+    v.add(sliver([(cx - 13, 403.5), (cx - 15, 407)], 1.2, SKIN_D))
+    v.add(sliver([(cx + 13, 404), (cx + 15.5, 407.5)], 1.2, SKIN_D))
+    v.add(sliver([(cx - 28, 429), (cx - 24, 421), (cx - 19, 416)], 1.5, SKIN_D))
+
+
+def neck_front(v, cx=0):
+    v.add(
+        shape(
+            [
+                (cx - 15, 398),
+                (cx - 15.5, 386),
+                (cx - 18, 374),
+                (cx - 12, 368),
+                (cx + 12, 368),
+                (cx + 18, 374),
+                (cx + 15.5, 386),
+                (cx + 15, 398),
+            ],
+            SKIN,
+            W_MID,
+        )
+    )
+    v.add(sliver([(cx - 12, 394), (cx - 9, 385), (cx - 10, 375)], 2.4, SKIN_D))
+    v.add(sliver([(cx + 8, 392), (cx + 11, 380), (cx + 10, 372)], 1.2, SKIN_L))
+
+
+# ---- feet -------------------------------------------------------------------
+FOOT_L_BASE = [
+    (-14, 31),
+    (-12, 23),
+    (-10, 15),
+    (-9, 9),
+    (-31, 7),
+    (-33.5, 12),
+    (-34, 17),
+    (-32.5, 23),
+    (-29.5, 28),
+    (-25.5, 31),
+    (-19, 32),
+]
+FOOT_L_TOES = [
+    (-11.5, 4.6, 5.0, 4.3),
+    (-17.2, 4.0, 3.7, 3.4),
+    (-22.2, 4.2, 3.4, 3.2),
+    (-26.7, 4.6, 3.0, 3.0),
+    (-30.8, 5.8, 2.7, 2.7),
+]
+FOOT_R_BASE = [
+    (14, 31),
+    (12, 23),
+    (10, 15),
+    (9, 9),
+    (31.5, 7.4),
+    (34, 12.4),
+    (34.5, 17.4),
+    (32.8, 23.4),
+    (29.8, 28.4),
+    (25.8, 31.4),
+    (19, 32.4),
+]
+FOOT_R_TOES = [
+    (12.0, 4.8, 5.0, 4.4),
+    (17.8, 4.2, 3.7, 3.5),
+    (22.8, 4.4, 3.4, 3.3),
+    (27.3, 4.8, 3.0, 3.0),
+    (31.4, 6.0, 2.7, 2.7),
+]
+
+
+def circle_d(x, y, rx, ry):
+    return (
+        f"M{f(x - rx)},{f(y)}a{f(rx)},{f(ry)} 0 1,0 {f(2 * rx)},0"
+        f"a{f(rx)},{f(ry)} 0 1,0 {f(-2 * rx)},0Z"
+    )
+
+
+def legs_front(v):
+    # his right leg (viewer left) + his left leg, each unioned with its foot
+    leg_l = limb_d(
+        [
+            (-20, 240),
+            (-20.5, 205),
+            (-21, 165),
+            (-21, 132),
+            (-22, 102),
+            (-21, 62),
+            (-20, 30),
+        ],
+        [27, 25, 21, 17.5, 21.5, 14, 10.5],
+    )
+    leg_r = limb_d(
+        [(20, 238), (20.5, 203), (21, 163), (21, 136), (22, 106), (21.5, 64), (21, 30)],
+        [26, 24, 20.5, 17, 21, 13.5, 10.5],
+    )
+    v.add(shape_d(leg_l, SKIN, W_MID))
+    v.add(shape_d(leg_r, SKIN, W_MID))
+    v.add(
+        union(
+            [dpath(FOOT_L_BASE, False)] + [circle_d(*t) for t in FOOT_L_TOES],
+            SKIN,
+            W_DET,
+        )
+    )
+    v.add(
+        union(
+            [dpath(FOOT_R_BASE, False)] + [circle_d(*t) for t in FOOT_R_TOES],
+            SKIN,
+            W_DET,
+        )
+    )
+    # knee caps, scar, shin highlights, shade
+    v.add(line([(-27.5, 140), (-21, 136), (-15.5, 140)], 1.4, SKIN_D))
+    v.add(line([(15.5, 144), (21, 140), (27.5, 144)], 1.4, SKIN_D))
+    v.add(sliver([(-24, 128), (-21, 126.5)], 1.6, "#E8DCC0"))
+    v.add(sliver([(-16, 102), (-15, 82), (-16, 56)], 2.0, SKIN_L))
+    v.add(sliver([(16, 106), (15, 84), (16, 60)], 2.0, SKIN_L))
+    v.add(sliver([(-27, 152), (-28, 117), (-27, 77), (-25, 42)], 2.2, SKIN_D))
+    v.add(sliver([(27, 157), (28, 122), (27, 80), (25.5, 44)], 2.0, SKIN_D))
+    # ankle bones
+    v.add(ell(-26.2, 28.5, 2.1, 1.7, SKIN_L, 0))
+    v.add(ell(26.2, 29.0, 2.1, 1.7, SKIN_L, 0))
+    # foot details: toe separations, nails, arch shade, two chalk stripes each
+    for x, y in [(-14.4, 5.6), (-19.6, 5.8), (-24.4, 6.0), (-28.8, 7.0)]:
+        v.add(sliver([(x, y), (x + 0.5, y + 3.4)], 1.2))
+    for x, y in [(14.8, 5.8), (20.2, 6.0), (25.0, 6.2), (29.4, 7.2)]:
+        v.add(sliver([(x, y), (x - 0.5, y + 3.4)], 1.2))
+    v.add(ell(-11.4, 5.4, 2.4, 1.8, SKIN_L, 0))
+    v.add(ell(11.9, 5.6, 2.4, 1.8, SKIN_L, 0))
+    v.add(sliver([(-10.5, 12), (-11.5, 18), (-11, 24)], 1.8, SKIN_D))
+    v.add(sliver([(11.0, 12.5), (12.0, 18.5), (11.5, 24.5)], 1.8, SKIN_D))
+    v.add(
+        sliver(
+            [(-30.8, 13.4), (-26.5, 15.1), (-21.5, 15.7), (-16.8, 15.0), (-13.2, 13.8)],
+            2.6,
+            CHALK,
+        )
+    )
+    v.add(
+        sliver(
+            [(-29.6, 19.4), (-26.0, 20.9), (-21.0, 21.5), (-16.4, 20.8), (-14.4, 19.8)],
+            2.4,
+            CHALK,
+        )
+    )
+    v.add(
+        sliver(
+            [(31.2, 13.8), (26.9, 15.5), (21.9, 16.1), (17.2, 15.4), (13.6, 14.2)],
+            2.6,
+            CHALK,
+        )
+    )
+    v.add(
+        sliver(
+            [(30.0, 19.8), (26.4, 21.3), (21.4, 21.9), (16.8, 21.2), (14.8, 20.2)],
+            2.4,
+            CHALK,
+        )
+    )
+    for x, y in [(-27.4, 17.0), (-16.2, 17.6), (27.8, 17.4), (16.6, 18.0)]:
+        v.add(ell(x, y, 0.8, 0.6, CHALK, 0))
+
+
+def _stitches(v, a, b, n=5):
+    for i in range(1, n + 1):
+        t = i / (n + 1)
+        x = a[0] + (b[0] - a[0]) * t
+        y = a[1] + (b[1] - a[1]) * t
+        v.add(
+            line([(x - 1.4, y - 1.1), (x + 1.4, y + 1.1)], 0.9, SHORTS_D, smooth=False)
+        )
+
+
+def shorts_front(v):
+    body = [
+        (-37, 244),
+        (-40, 228),
+        (-41, 208),
+        (-40, 188),
+        (-38, 165),
+        (-35, 144),
+        (-24, 140.5),
+        (-14, 145),
+        (-8, 158),
+        (-4, 170),
+        (0, 176),
+        (4, 170),
+        (9, 156),
+        (15, 146),
+        (24, 143.5),
+        (36, 141),
+        (39, 162),
+        (41, 188),
+        (41.5, 212),
+        (40.5, 231),
+        (37, 244),
+    ]
+    v.add(shape(body, SHORTS, W_OUT))
+    # leg-opening hems as cross-contours (two openings, different heights)
+    v.add(line([(-35, 144), (-28, 139.6), (-20, 138.4), (-13.6, 142)], W_MID))
+    v.add(line([(36, 141), (29, 138.2), (21, 139.0), (14.6, 144.6)], W_MID))
+    v.add(
+        sliver([(-34, 146.5), (-26, 142.5), (-18, 141.6), (-13, 144.6)], 1.6, SHORTS_D)
+    )
+    v.add(sliver([(35, 143.6), (28, 141.0), (21, 141.8), (15.4, 146.8)], 1.6, SHORTS_D))
+    # patches with stitch dashes
+    v.add(
+        shape(
+            [(-31, 176), (-17, 172), (-14, 183), (-28, 188)],
+            SHORTS_L,
+            W_DET,
+            smooth=False,
+        )
+    )
+    for a, b in [
+        ((-30, 174), (-18, 170.6)),
+        ((-31, 177), (-15, 185.4)),
+        ((-17.6, 172.4), (-13.6, 182)),
+    ]:
+        _stitches(v, a, b)
+    v.add(
+        shape(
+            [(17, 158), (29, 154.5), (31, 164), (19, 167.5)],
+            SHORTS_D,
+            W_DET,
+            smooth=False,
+        )
+    )
+    for a, b in [((18, 156.8), (29.6, 153.4)), ((30.4, 163.6), (18.6, 166.6))]:
+        _stitches(v, a, b)
+    # side seams and folds
+    v.add(sliver([(-39, 220), (-38, 195), (-36.5, 170), (-34.5, 150)], 1.5, SHORTS_D))
+    v.add(sliver([(40, 222), (39, 198), (37.5, 172), (35.5, 148)], 1.4, SHORTS_D))
+    v.add(sliver([(1, 176), (-6, 166), (-10, 152)], 1.7, SHORTS_D))
+    v.add(sliver([(1, 176), (9, 165), (13, 151)], 1.5, SHORTS_D))
+    v.add(sliver([(-37, 215), (-31, 205), (-30, 192)], 1.6, SHORTS_D))
+    v.add(sliver([(38, 218), (33, 207), (32, 194)], 1.5, SHORTS_D))
+    v.add(sliver([(-36, 232), (-28, 228), (-20, 230)], 1.4, SHORTS_D))
+
+
+# ---- hands ------------------------------------------------------------------
+def hand_left_front(v):
+    """His right hand (viewer's left), hanging. Back visible; thumb is medial (+x)."""
+    arm = limb_d(
+        [(-49, 344), (-53, 318), (-55.5, 292), (-58, 278), (-56.5, 252), (-55.5, 232)],
+        [18.5, 16, 14, 13, 11.5, 10],
+    )
+    v.add(shape_d(arm, SKIN, W_OUT))
+    # palm + one finger band with a scalloped lower edge (open at the wrist)
+    hand = [
+        (-64.8, 233),
+        (-66.0, 224),
+        (-65.6, 214),
+        (-64.6, 206),
+        (-63.8, 196),
+        (-62.2, 199),
+        (-60.6, 190),
+        (-58.6, 194),
+        (-56.2, 186),
+        (-54.2, 191),
+        (-51.6, 189),
+        (-49.6, 196.5),
+        (-48.2, 209),
+        (-47.6, 221),
+        (-48.4, 233),
+    ]
+    v.add(shape(hand, SKIN, W_DET, closed=False))
+    # thumb: two segments, root left open so it grows out of the palm
+    v.add(
+        shape(
+            [
+                (-48.6, 224),
+                (-45.0, 221),
+                (-42.6, 214),
+                (-42.8, 207),
+                (-45.2, 203.6),
+                (-47.6, 206.5),
+                (-48.4, 213),
+            ],
+            SKIN,
+            W_DET,
+            closed=False,
+        )
+    )
+    v.add(sliver([(-46.2, 218.0), (-44.4, 212.0), (-44.9, 206.4)], 1.1, SKIN_D))
+    v.add(sliver([(-46.4, 205.0), (-45.2, 206.8)], 1.2, SKIN_L))
+    # finger separations, knuckle shade, wrist crease
+    for x, y in [(-62.2, 199.8), (-58.6, 196.6), (-54.2, 195.2)]:
+        v.add(sliver([(x, y), (x + 0.3, y - 5.6)], 1.1))
+    v.add(sliver([(-61.0, 205.5), (-57.5, 204.0), (-53.0, 205.0)], 1.0, SKIN_D))
+    v.add(line([(-63.2, 229.5), (-56.0, 228.0), (-49.4, 229.8)], 1.1, SKIN_D))
+
+
+def hand_right_front(v):
+    """His left hand (viewer's right), hanging. Back visible; thumb is medial (-x)."""
+    arm = limb_d(
+        [(49, 342), (53, 316), (55.5, 290), (58, 276), (56.5, 250), (55.5, 230)],
+        [18.5, 16, 14, 13, 11.5, 10],
+    )
+    v.add(shape_d(arm, SKIN, W_OUT))
+    hand = [
+        (64.8, 231),
+        (66.0, 222),
+        (65.6, 212),
+        (64.6, 204),
+        (63.8, 194),
+        (62.2, 197),
+        (60.6, 188),
+        (58.6, 192),
+        (56.2, 184),
+        (54.2, 189),
+        (51.6, 187),
+        (49.6, 194.5),
+        (48.2, 207),
+        (47.6, 219),
+        (48.4, 231),
+    ]
+    v.add(shape(hand, SKIN, W_DET, closed=False))
+    v.add(
+        shape(
+            [
+                (48.6, 222),
+                (45.0, 219),
+                (42.6, 212),
+                (42.8, 205),
+                (45.2, 201.6),
+                (47.6, 204.5),
+                (48.4, 211),
+            ],
+            SKIN,
+            W_DET,
+            closed=False,
+        )
+    )
+    v.add(sliver([(46.2, 216.0), (44.4, 210.0), (44.9, 204.4)], 1.1, SKIN_D))
+    v.add(sliver([(46.4, 203.0), (45.2, 204.8)], 1.2, SKIN_L))
+    for x, y in [(62.2, 197.8), (58.6, 194.6), (54.2, 193.2)]:
+        v.add(sliver([(x, y), (x - 0.3, y - 5.6)], 1.1))
+    v.add(sliver([(61.0, 203.5), (57.5, 202.0), (53.0, 203.0)], 1.0, SKIN_D))
+    v.add(line([(63.2, 227.5), (56.0, 226.0), (49.4, 227.8)], 1.1, SKIN_D))
+
+
+def shirt_front(v):
+    body = [
+        (-9, 371),
+        (-30, 368),
+        (-47, 362),
+        (-60, 350),
+        (-69, 334),
+        (-70, 318),
+        (-53, 312),
+        (-47, 304),
+        (-45, 290),
+        (-44, 272),
+        (-39, 252),
+        (-40, 230),
+        (-43, 212),
+        (-30, 208),
+        (-14, 206),
+        (0, 205),
+        (14, 207),
+        (30, 209),
+        (43, 214),
+        (40, 232),
+        (39, 254),
+        (43, 274),
+        (44, 292),
+        (45, 304),
+        (53, 310),
+        (70, 316),
+        (69, 332),
+        (60, 348),
+        (48, 360),
+        (30, 366),
+        (9, 371),
+        (0, 362),
+    ]
+    v.add(shape(body, SHIRT, W_OUT))
+    v.add(
+        sliver(
+            [(-48, 358), (-49, 330), (-48, 300), (-45, 270), (-42, 240)], 2.6, SHIRT_D
+        )
+    )
+    v.add(sliver([(-64, 330), (-56, 324), (-49, 313)], 2.2, SHIRT_D))
+    v.add(sliver([(-38, 250), (-30, 244), (-20, 246)], 1.6, SHIRT_D))
+    v.add(sliver([(46, 306), (40, 290), (36, 274)], 1.6, SHIRT_D))
+    v.add(sliver([(-36, 356), (-26, 352), (-16, 354)], 2.0, SHIRT_L))
+    v.add(sliver([(10, 344), (22, 342), (33, 346)], 1.8, SHIRT_L))
+    v.add(sliver([(-12, 226), (0, 224), (10, 227)], 1.6, SHIRT_L))
+    v.add(sliver([(-45, 308), (-38, 292), (-33, 276)], 1.8, SHIRT_D))
+    v.add(sliver([(-34, 214), (-24, 210), (-14, 212)], 1.5, SHIRT_D))
+    v.add(sliver([(14, 210), (24, 207), (34, 210)], 1.4, SHIRT_D))
+    # collar band (mustard trim)
+    v.add(
+        shape(
+            [
+                (-14, 373),
+                (-7, 368),
+                (0, 365.5),
+                (7, 368),
+                (14, 373),
+                (13, 366.5),
+                (6, 361.5),
+                (0, 359.5),
+                (-6, 361.5),
+                (-13, 366.5),
+            ],
+            TRIM,
+            W_MID,
+        )
+    )
+    v.add(sliver([(-11, 369.5), (0, 363.5), (11, 369)], 1.3, TRIM_D))
+    # sleeve cuff bands
+    v.add(
+        shape(
+            [(-69.6, 320.5), (-53.2, 314.6), (-53.2, 309.0), (-69.0, 314.6)],
+            TRIM,
+            W_MID,
+            smooth=False,
+        )
+    )
+    v.add(
+        shape(
+            [(69.6, 318.5), (53.2, 312.6), (53.2, 307.0), (69.0, 312.6)],
+            TRIM,
+            W_MID,
+            smooth=False,
+        )
+    )
+    # small chest patch
+    v.add(
+        shape(
+            [(-24, 306), (-12, 303), (-10.5, 313), (-22.5, 316)],
+            TRIM,
+            W_DET,
+            smooth=False,
+        )
+    )
+    v.add(line([(-22, 305), (-13, 302.6)], 0.9, TRIM_D, smooth=False))
+    v.add(line([(-21.6, 314.4), (-11.4, 312)], 0.9, TRIM_D, smooth=False))
+    # a faded repair on the hem
+    v.add(
+        shape(
+            [(24, 212), (36, 214), (35, 220), (23, 218)], SHIRT_D, W_DET, smooth=False
+        )
+    )
+
+
+def build_front(v):
+    v.add(ell(-20, 2, 42, 7, "#B08A5E", 0, op=0.30))
+    v.add(ell(21, 2, 40, 7, "#B08A5E", 0, op=0.30))
+    legs_front(v)
+    shorts_front(v)
+    hand_left_front(v)
+    hand_right_front(v)
+    neck_front(v)
+    shirt_front(v)
+    head_front(v)
+
+
+# ============================================================================
+# SHEET
+# ============================================================================
+def sheet(body):
+    texts = "\n".join(TEXTS_SVG)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="3" seed="11" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 0.55 0"/>
+  </filter>
+</defs>
+<rect width="1920" height="1080" fill="{PAPER}"/>
+{body}
+<rect width="1920" height="1080" filter="url(#grain)" opacity="0.16"/>
+{texts}
+</svg>
+'''
+
+
+if __name__ == "__main__":
+    v = View(290, 800, "front")
+    build_front(v)
+    body = v.svg()
+    text(290, 838, "FRONT  ·  500 px  ·  4.3 heads", 15, anchor="middle")
+    out = sheet(body)
+    with open("02_nono_scratch_test_v1.svg", "w") as fh:
+        fh.write(out)
+    print("wrote svg", len(out))

@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+"""NONO - visual elements 02 - scratch build test v1.
+
+Built from the drawing method (references/drawing-method):
+  stage 0 read -> gesture -> block-in -> construction -> masses -> contour -> ink -> fill -> correct.
+
+Coordinate system: every view is its own group
+    <g transform="translate(tx gy) scale(1 -1)">
+so inside a view y is UP and y=0 is the ground line. All lengths are delivered px.
+The sheet is 1920x1080. Figure height 500 px = 4.3 head units (head unit u = 116.3 px).
+
+Marks are written one by one with their own numbers; the helpers only interpolate
+(catmull through points I placed) or offset a polyline I placed (sliver), never
+generate a form I did not choose.
+"""
+
+import math
+
+# ----------------------------------------------------------------------------
+# palette (style bible tokens; shirt locked to the bible's worn cobalt)
+# ----------------------------------------------------------------------------
+INK = "#2A211A"
+PAPER = "#EDE0C4"
+SKIN = "#9C5B3C"
+SKIN_D = "#7A422A"
+SKIN_L = "#BB7A52"
+HAIR = "#2E2019"
+HAIR_L = "#5A3B2A"
+SHIRT = "#2F5D8A"
+SHIRT_D = "#22466A"
+SHIRT_L = "#4C7CA8"
+TRIM = "#E3B23C"
+TRIM_D = "#B6862B"
+SHORTS = "#6E6353"
+SHORTS_D = "#524A3F"
+SHORTS_L = "#8B7E6D"
+CHALK = "#F5F0E4"
+WHITE = "#FBF7EC"
+MOUTH = "#6B2A20"
+TONGUE = "#B96A52"
+BALL = "#D8C39A"
+BALL_D = "#A88C60"
+
+# ink tiers at sheet scale: silhouette > part > detail (2.4x span)
+W_OUT = 4.4
+W_MID = 3.0
+W_DET = 1.8
+
+
+def f(n):
+    s = f"{n:.2f}".rstrip("0").rstrip(".")
+    return "0" if s in ("-0", "") else s
+
+
+# ----------------------------------------------------------------------------
+# path helpers: catmull-rom through my points -> cubic bezier
+# ----------------------------------------------------------------------------
+def catmull(pts, closed=False, tension=1.0):
+    n = len(pts)
+    if n < 2:
+        return ""
+
+    def p(i):
+        if closed:
+            return pts[i % n]
+        return pts[max(0, min(n - 1, i))]
+
+    out = [f"M{f(pts[0][0])},{f(pts[0][1])}"]
+    rng = range(n) if closed else range(n - 1)
+    for i in rng:
+        p0, p1, p2, p3 = p(i - 1), p(i), p(i + 1), p(i + 2)
+        c1 = (
+            p1[0] + (p2[0] - p0[0]) / 6 * tension,
+            p1[1] + (p2[1] - p0[1]) / 6 * tension,
+        )
+        c2 = (
+            p2[0] - (p3[0] - p1[0]) / 6 * tension,
+            p2[1] - (p3[1] - p1[1]) / 6 * tension,
+        )
+        out.append(
+            f"C{f(c1[0])},{f(c1[1])} {f(c2[0])},{f(c2[1])} {f(p2[0])},{f(p2[1])}"
+        )
+    if closed:
+        out.append("Z")
+    return "".join(out)
+
+
+def poly(pts, closed=False):
+    s = "M" + " L".join(f"{f(x)},{f(y)}" for x, y in pts)
+    return s + (" Z" if closed else "")
+
+
+def dpath(pts, closed=False, smooth=True):
+    return catmull(pts, closed) if smooth else poly(pts, closed)
+
+
+def shape(pts, fill, w=W_OUT, closed=True, smooth=True, stroke=INK, op=None):
+    d = dpath(pts, closed, smooth)
+    st = (
+        (
+            f' stroke="{stroke}" stroke-width="{f(w)}" stroke-linejoin="round" '
+            f'stroke-linecap="round"'
+        )
+        if w
+        else ""
+    )
+    o = f' opacity="{f(op)}"' if op is not None else ""
+    return f'<path d="{d}" fill="{fill}"{st}{o}/>'
+
+
+def shape_d(d, fill, w=W_OUT, stroke=INK):
+    st = (
+        (
+            f' stroke="{stroke}" stroke-width="{f(w)}" stroke-linejoin="round" '
+            f'stroke-linecap="round"'
+        )
+        if w
+        else ""
+    )
+    return f'<path d="{d}" fill="{fill}"{st}/>'
+
+
+def union(ds, fill, w=W_OUT):
+    """Same-colour adjoining forms: one ink silhouette, then the fills. No seam."""
+    ink = "".join(shape_d(d, INK, 2 * w) for d in ds)
+    fl = "".join(f'<path d="{d}" fill="{fill}"/>' for d in ds)
+    return ink + fl
+
+
+def line(pts, w=W_DET, col=INK, smooth=True):
+    d = dpath(pts, False, smooth)
+    return (
+        f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{f(w)}" '
+        f'stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def ell(cx, cy, rx, ry, fill, w=W_MID, rot=0, stroke=INK, op=None):
+    st = f' stroke="{stroke}" stroke-width="{f(w)}"' if w else ""
+    tf = f' transform="rotate({f(rot)} {f(cx)} {f(cy)})"' if rot else ""
+    o = f' opacity="{f(op)}"' if op is not None else ""
+    return f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="{fill}"{st}{tf}{o}/>'
+
+
+def resample(pts, step=2.0):
+    out = [pts[0]]
+    for a, b in zip(pts, pts[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        dist = math.hypot(dx, dy)
+        k = max(1, int(dist / step))
+        for i in range(1, k + 1):
+            out.append((a[0] + dx * i / k, a[1] + dy * i / k))
+    return out
+
+
+def sliver(pts, w=1.8, col=INK, power=0.7):
+    """A tapered mark: swells to w at the middle, ends in two points."""
+    rs = resample(pts, 2.0)
+    n = len(rs)
+    if n < 3:
+        return ""
+    left, right = [], []
+    for i, (x, y) in enumerate(rs):
+        t = i / (n - 1)
+        ww = w * (math.sin(math.pi * t) ** power)
+        a = rs[max(0, i - 1)]
+        b = rs[min(n - 1, i + 1)]
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        m = math.hypot(dx, dy) or 1
+        nx, ny = -dy / m, dx / m
+        left.append((x + nx * ww / 2, y + ny * ww / 2))
+        right.append((x - nx * ww / 2, y - ny * ww / 2))
+    d = dpath(left + right[::-1], True, False)
+    return f'<path d="{d}" fill="{col}"/>'
+
+
+# ----------------------------------------------------------------------------
+# view container
+# ----------------------------------------------------------------------------
+class View:
+    def __init__(self, tx, gy, name=""):
+        self.tx, self.gy, self.name = tx, gy, name
+        self.items = []
+
+    def add(self, *s):
+        self.items.extend(s)
+
+    def svg(self):
+        inner = "".join(self.items)
+        return (
+            f'<g id="{self.name}" transform="translate({f(self.tx)} {f(self.gy)}) '
+            f'scale(1 -1)">{inner}</g>'
+        )
+
+
+TEXTS = []  # (x, y, size, text, anchor, weight) for the collision lint
+
+
+def text(
+    x, y, s, size=14, col=INK, anchor="start", weight="normal", family="Ubuntu", op=None
+):
+    TEXTS.append((x, y, size, s, anchor, weight))
+    o = f' opacity="{f(op)}"' if op is not None else ""
+    return (
+        f'<text x="{f(x)}" y="{f(y)}" font-family="{family}" font-size="{f(size)}" '
+        f'font-weight="{weight}" fill="{col}" text-anchor="{anchor}"{o}>{s}</text>'
+    )
+
+
+# ----------------------------------------------------------------------------
+# FRONT VIEW
+# ----------------------------------------------------------------------------
+def head_front(v, cx=0, cy_ground=0):
+    """Head of the front view. Local coords, ground-relative; hair top ~500."""
+    # ---- face: cranium ball + facial wedge + mandible, as one skin contour
+    face = [
+        (cx + 0, 381),
+        (cx - 9, 383),
+        (cx - 18, 389),
+        (cx - 27, 400),
+        (cx - 33, 414),
+        (cx - 36, 430),
+        (cx - 35, 448),
+        (cx - 32, 464),
+        (cx - 24, 480),
+        (cx - 13, 491),
+        (cx + 0, 494),
+        (cx + 13, 491),
+        (cx + 24, 480),
+        (cx + 32, 464),
+        (cx + 35, 448),
+        (cx + 36, 430),
+        (cx + 33, 414),
+        (cx + 27, 400),
+        (cx + 18, 389),
+        (cx + 9, 383),
+    ]
+    # neck first (behind the jaw)
+    v.add(
+        shape(
+            [
+                (cx - 15, 398),
+                (cx - 16, 382),
+                (cx - 20, 368),
+                (cx - 12, 362),
+                (cx + 12, 362),
+                (cx + 20, 368),
+                (cx + 16, 382),
+                (cx + 15, 398),
+            ],
+            SKIN,
+            W_MID,
+        )
+    )
+    # ears behind the cheek
+    v.add(ell(cx - 35, 432, 6.5, 11, SKIN, W_MID, rot=-8))
+    v.add(ell(cx + 35, 432, 6.5, 11, SKIN, W_MID, rot=8))
+    v.add(line([(cx - 38, 436), (cx - 34, 432), (cx - 37, 427)], W_DET))
+    v.add(line([(cx + 38, 436), (cx + 34, 432), (cx + 37, 427)], W_DET))
+    # face flat
+    v.add(shape(face, SKIN, W_OUT))
+    # shade sliver down the light-away side (key top-right)
+    v.add(
+        sliver(
+            [(cx - 34, 452), (cx - 35, 438), (cx - 32, 418), (cx - 26, 403)],
+            3.2,
+            SKIN_D,
+        )
+    )
+    v.add(sliver([(cx - 12, 388), (cx - 2, 386.5), (cx + 8, 388)], 2.2, SKIN_D))
+    # ---- hair cap: dome + curl lobes, one union
+    dome = [
+        (cx - 46, 452),
+        (cx - 48, 466),
+        (cx - 44, 480),
+        (cx - 36, 491),
+        (cx - 24, 499),
+        (cx - 10, 504),
+        (cx + 5, 504),
+        (cx + 19, 501),
+        (cx + 32, 495),
+        (cx + 42, 485),
+        (cx + 47, 470),
+        (cx + 46, 453),
+        (cx + 38, 456),
+        (cx + 30, 452),
+        (cx + 21, 457),
+        (cx + 12, 453),
+        (cx + 3, 458),
+        (cx - 7, 454),
+        (cx - 16, 459),
+        (cx - 25, 455),
+        (cx - 34, 459),
+        (cx - 42, 455),
+    ]
+    curls = [
+        (cx - 45, 470, 8),
+        (cx - 39, 484, 9),
+        (cx - 27, 496, 9.5),
+        (cx - 12, 503, 9),
+        (cx + 3, 504, 9.5),
+        (cx + 17, 500, 9),
+        (cx + 30, 493, 8.5),
+        (cx + 41, 482, 8.5),
+        (cx + 45, 466, 7.5),
+    ]
+    ds = [dpath(dome, True)]
+    for x, y, r in curls:
+        ds.append(
+            f"M{f(x - r)},{f(y)}a{f(r)},{f(r)} 0 1,0 {f(2 * r)},0a{f(r)},{f(r)} 0 1,0 {f(-2 * r)},0Z"
+        )
+    v.add(union(ds, HAIR, W_OUT))
+    # interior curls (detail) and two cream highlights
+    for pts in [
+        [(cx - 38, 470), (cx - 33, 474), (cx - 29, 471)],
+        [(cx - 26, 485), (cx - 20, 489), (cx - 15, 486)],
+        [(cx - 8, 495), (cx - 1, 498), (cx + 6, 495)],
+        [(cx + 12, 489), (cx + 19, 492), (cx + 25, 488)],
+        [(cx + 30, 477), (cx + 36, 480), (cx + 39, 475)],
+    ]:
+        v.add(sliver(pts, 2.0, HAIR_L))
+    v.add(sliver([(cx - 20, 500), (cx - 12, 503)], 2.2, "#C9A87A"))
+    v.add(sliver([(cx + 22, 492), (cx + 29, 488)], 2.0, "#C9A87A"))
+    # hairline shadow on the forehead
+    v.add(
+        sliver(
+            [
+                (cx - 33, 459),
+                (cx - 16, 456),
+                (cx + 2, 459),
+                (cx + 20, 455),
+                (cx + 36, 458),
+            ],
+            2.4,
+            SKIN_D,
+        )
+    )
+    # ---- brows: thick tapered slivers, one higher
+    v.add(sliver([(cx - 28, 452), (cx - 19, 456.5), (cx - 8, 454)], 5.0))
+    v.add(sliver([(cx + 8, 457), (cx + 19, 458.5), (cx + 28, 453)], 4.6))
+
+    # ---- eyes
+    def eye(ex, ey, flip=1, w=1.0):
+        white = [
+            (ex - 8.6 * w, ey + 1),
+            (ex - 7.6 * w, ey + 7.5),
+            (ex - 3 * w, ey + 11),
+            (ex + 3 * w, ey + 10.6),
+            (ex + 8 * w, ey + 7),
+            (ex + 9 * w, ey + 0.5),
+            (ex + 7.4 * w, ey - 6.5),
+            (ex + 3 * w, ey - 9.4),
+            (ex - 3 * w, ey - 9.2),
+            (ex - 7.4 * w, ey - 6),
+        ]
+        out = [shape(white, WHITE, W_MID)]
+        out.append(ell(ex + 0.4 * flip, ey - 0.6, 6.7, 7.4, "#4A2E1E", 0))
+        out.append(ell(ex + 0.4 * flip, ey - 0.8, 3.3, 3.6, INK, 0))
+        out.append(ell(ex + 2.5 * flip, ey + 3.2, 2.0, 2.1, WHITE, 0))
+        out.append(
+            sliver(
+                [
+                    (ex - 8, ey + 6.5),
+                    (ex - 2, ey + 10.6),
+                    (ex + 5, ey + 10.2),
+                    (ex + 8.6, ey + 6.6),
+                ],
+                2.6,
+            )
+        )
+        out.append(
+            sliver([(ex - 7.2, ey - 7), (ex - 1, ey - 9.6), (ex + 5, ey - 8.6)], 1.3)
+        )
+        return "".join(out)
+
+    v.add(eye(cx - 17, 436, flip=-1))
+    v.add(eye(cx + 17, 435, flip=1, w=0.97))
+    # ---- nose: bridge, ball, two wings, two nostrils
+    v.add(sliver([(cx - 1.5, 447), (cx - 2.5, 432), (cx - 2, 421)], 1.6, SKIN_D))
+    v.add(
+        shape(
+            [
+                (cx - 7, 421),
+                (cx - 6, 415),
+                (cx - 1, 412),
+                (cx + 4, 414.5),
+                (cx + 7, 419),
+                (cx + 6, 423),
+                (cx + 1, 424.5),
+                (cx - 4, 424),
+            ],
+            SKIN_L,
+            W_DET,
+        )
+    )
+    v.add(line([(cx - 7.5, 419), (cx - 9.5, 416), (cx - 7.5, 412)], W_DET))
+    v.add(line([(cx + 7.5, 419), (cx + 9.5, 416), (cx + 7.5, 412)], W_DET))
+    v.add(ell(cx - 4.4, 415.6, 1.9, 1.1, INK, 0))
+    v.add(ell(cx + 4.4, 415.6, 1.9, 1.1, INK, 0))
+    # ---- mouth: warm closed smile, corner nodes, lower-lip pillow
+    v.add(
+        sliver(
+            [
+                (cx - 10.5, 404),
+                (cx - 5, 400.8),
+                (cx + 0.5, 399.8),
+                (cx + 6, 401),
+                (cx + 11, 404.6),
+            ],
+            3.4,
+            INK,
+        )
+    )
+    v.add(sliver([(cx - 7, 395.6), (cx, 393.4), (cx + 7, 396)], 2.6, SKIN_L))
+    v.add(sliver([(cx - 3, 390), (cx + 1, 389)], 1.6, SKIN_D))
+    # chin boss + smile creases
+    v.add(sliver([(cx - 11, 402.5), (cx - 13.5, 406)], 1.2, SKIN_D))
+    v.add(sliver([(cx + 11, 403), (cx + 13.5, 406.5)], 1.2, SKIN_D))
+    # cheek shade under the eyes on the shadow side
+    v.add(sliver([(cx - 26, 428), (cx - 22, 420), (cx - 17, 415)], 1.5, SKIN_D))
+
+
+# ----------------------------------------------------------------------------
+def build_front(v):
+    head_front(v, 0, 0)
+
+
+# ----------------------------------------------------------------------------
+# SHEET
+# ----------------------------------------------------------------------------
+def sheet(body):
+    texts = "\n".join(TEXTS)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="3" seed="11" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 0.55 0"/>
+  </filter>
+</defs>
+<rect width="1920" height="1080" fill="{PAPER}"/>
+{body}
+<rect width="1920" height="1080" filter="url(#grain)" opacity="0.16"/>
+{texts}
+</svg>
+'''
+
+
+if __name__ == "__main__":
+    v = View(290, 800, "front")
+    build_front(v)
+    out = sheet(v.svg())
+    with open("02_nono_scratch_test_v1.svg", "w") as fh:
+        fh.write(out)
+    print("wrote svg", len(out))
