@@ -169,7 +169,10 @@
 <path d="M-8.4 -6.8 C-7.83 -7.03 -6.13 -8.13 -5 -8.2 C-3.87 -8.27 -2.17 -7.37 -1.6 -7.2" fill="none" stroke="#2A211A" stroke-width="2.27" stroke-linecap="round"/>
 <path d="M1.6 -7.4 C2.17 -7.53 3.87 -8.28 5 -8.2 C6.13 -8.12 7.83 -7.12 8.4 -6.9" fill="none" stroke="#2A211A" stroke-width="2.27" stroke-linecap="round"/>
 </g>
-</g></g><ellipse cx="1120" cy="942" rx="22.400000000000002" ry="4.2" fill="#33395C" opacity="0.28"/><ellipse cx="1076.6" cy="945.53" rx="43.4" ry="3.92" fill="#33395C" opacity="0.23800000000000002" transform="rotate(-2.5 1076.6 942)" filter="url(#blur3)"/><g transform="translate(1120 942) scale(1.4)">
+</g></g><g transform="translate(310 666.4) scale(1 1)">
+<path d="M-18.9,-1 Q-18.9,-11.100000000000001 0,-11.100000000000001 Q16.064999999999998,-11.100000000000001 17.387999999999998,-2 Q9.45,2.4 0,1.6 Q-11.339999999999998,2.2 -18.9,-1 Z" fill="#3F6B4F" stroke="#2A211A" stroke-width="3.5999999999999996" stroke-linejoin="round"/>
+<path d="M10.395,-3.4 Q30.24,-5 32.129999999999995,-0.8 Q25.515,3 9.45,2 Z" fill="#35563F" stroke="#2A211A" stroke-width="3.0599999999999996" stroke-linejoin="round"/>
+<circle cx="0" cy="-6.882000000000001" r="3.1500000000000004" fill="#35563F" stroke="#2A211A" stroke-width="1.6500000000000001"/></g><ellipse cx="1120" cy="942" rx="22.400000000000002" ry="4.2" fill="#33395C" opacity="0.28"/><ellipse cx="1076.6" cy="945.53" rx="43.4" ry="3.92" fill="#33395C" opacity="0.23800000000000002" transform="rotate(-2.5 1076.6 942)" filter="url(#blur3)"/><g transform="translate(1120 942) scale(1.4)">
 <g filter="url(#wob)">
 <path d="M-19.24 -56.68 C-19.24 -56.22 -19.21 -54.83 -19.19 -53.91 C-19.18 -52.99 -19.15 -51.6 -19.14 -51.14 A1.95 1.95 0 0 0 -15.26 -50.86 C-15.18 -51.31 -14.96 -52.68 -14.81 -53.59 C-14.66 -54.5 -14.43 -55.87 -14.36 -56.32 A2.45 2.45 0 0 0 -19.24 -56.68 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="1.79" stroke-linejoin="round"/>
 <path d="M-15.67 -72.41 C-15.98 -71.15 -16.93 -67.36 -17.53 -64.83 C-18.14 -62.29 -19.01 -58.48 -19.3 -57.22 A2.6 2.6 0 0 0 -14.3 -55.78 C-13.88 -57.02 -12.59 -60.71 -11.77 -63.17 C-10.94 -65.64 -9.73 -69.35 -9.33 -70.59 A3.3 3.3 0 0 0 -15.67 -72.41 Z" fill="#9C5B3C" stroke="#2A211A" stroke-width="1.79" stroke-linejoin="round"/>

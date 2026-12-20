@@ -675,3 +675,20 @@ Judge 1: Family **7.1** · Animatic **7.6** · Judge 2: Family **7.1** · Animat
 5. Animatic mechanics: tighten final freeze hold to ~2–3s; s02/s03 near-identical back-to-back; s47 collage = the single allowed stylization or pull back.
 
 **G3 sign packet → Human Director** (set scores + conditions + open decisions: voice/score plan, C2 festival budget).
+
+---
+
+## §22b Critical fixes (pre-G3-approve) — 20 Dec 2026
+
+Human Director: "fix critical before approve." The usage-limited subagent was replaced by direct orchestrator fixes in `tools/build_family.mjs` (backup `build_family.mjs.bak`); all 12 frames re-rendered.
+
+| # | Critical (§22) | Fix | Evidence |
+|---|---|---|---|
+| 1 | Shoe-pair separation + motif payoff (the plot item) | Held pair drawn as dark worn leather boots (studs profile) with 2 chalk side stripes + 3-dot tag; cheap pair as pale bulky canvas sneakers + 1-dot tag; in s53 Nono now WEARS the held boots (dark leather, chalk stripes) instead of bare striped feet | `_qa/crit_fix_s35_pairs.png`, `_qa/crit_fix_s53_boots.png`, contact v2 |
+| 2 | Keeper cap missing everywhere | `capOn()` overlay (green dome + brim + button) applied to Zé in s01, s26 (+ s45 keeper available); readable at mid-shot | `_qa/crit_fix_s26_cap.png`, `_qa/crit_fix_s01_cap.png` |
+| 3 | Father ≈ shopkeeper duplication | Seu Manoel added behind the stall counter: grey curls, grey-green shirt, apron + patch (distinct from Sr. Paulo's dark curls/olive shirt) | `_qa/crit_fix_s35_pairs.png` |
+| 4 | s05 chalk-macro unreadable | Rebuilt: two bare feet at macro scale (skin, 5 toes, chalk stripes), shin stubs, hand + chalk mid-stroke with dust burst, chalk stub on ground; no table/furniture read | `_qa/crit_fix_s05_macro.png` |
+
+**Honest residuals:** s05 is now legible but not beautiful (foot forms are simple); the s35 shoes read as stylized lumps at distance; the cap is small in the s01 wide; the bare-feet-vs-shoes ambiguity in wide shots is reduced but not eliminated (feet are skin-toned with instep stripes only).
+
+Contact sheet v2: `_qa/family_contact_sheet_v2.jpg` (viewed).
