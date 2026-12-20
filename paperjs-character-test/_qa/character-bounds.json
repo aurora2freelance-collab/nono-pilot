@@ -1,0 +1,22 @@
+{
+  "bounds": {
+    "x": 292,
+    "y": 257,
+    "width": 843,
+    "height": 1104
+  },
+  "artboard": {
+    "width": 1200,
+    "height": 1600
+  },
+  "margins": {
+    "left": 292,
+    "right": 65,
+    "top": 257,
+    "bottom": 239
+  },
+  "feetBaseline": 1360,
+  "heightPx": 1104,
+  "heightOfArtboard": 0.69,
+  "insideArtboard": true
+}

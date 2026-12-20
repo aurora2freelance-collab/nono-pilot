@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jot — Paper.js character inspection</title>
+  <style>
+    :root {
+      --ink: #1E1B1B; --paper: #F7F2E8; --ochre: #C08A3E; --rust: #8C321B;
+      --moss: #23584A; --blue: #1A5A9B; --blush: #E8A79B; --line: rgba(30,27,27,.16);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh; background: var(--paper); color: var(--ink);
+      font: 16px/1.55 "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      padding: clamp(24px, 5vw, 72px);
+      background-image: radial-gradient(rgba(30,27,27,.05) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    header { max-width: 1080px; margin: 0 auto 40px; border-bottom: 2px solid var(--ink); padding-bottom: 20px; }
+    .kicker { font: 600 11px/1.4 ui-monospace, "SF Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--rust); margin: 0 0 10px; }
+    h1 { margin: 0; font-size: clamp(34px, 6vw, 64px); line-height: .95; letter-spacing: -.02em; }
+    h1 em { color: var(--blue); font-style: normal; }
+    .sub { margin: 12px 0 0; max-width: 62ch; color: rgba(30,27,27,.72); }
+    .lock { display: inline-flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; font: 600 11px/1 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .lock span { border: 1px solid var(--ink); border-radius: 999px; padding: 7px 12px; background: #fff8; }
+    main { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+    a.card { display: flex; flex-direction: column; justify-content: space-between; min-height: 290px; padding: 26px; text-decoration: none; color: inherit; border: 2px solid var(--ink); border-radius: 18px; background: #fffdf7; box-shadow: 6px 6px 0 var(--ink); transition: transform .16s ease, box-shadow .16s ease; }
+    a.card:hover, a.card:focus-visible { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); outline: none; }
+    a.card:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
+    .card .num { font: 700 12px/1 ui-monospace, monospace; letter-spacing: .16em; color: var(--rust); }
+    .card h2 { margin: 10px 0 8px; font-size: 30px; line-height: 1; letter-spacing: -.01em; }
+    .card p { margin: 0; color: rgba(30,27,27,.7); font-size: 15px; }
+    .card .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; font: 600 11px/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .card .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); }
+    .card.canvas .dot { background: var(--ochre); }
+    .card.stage .dot { background: var(--moss); }
+    .meta { max-width: 1080px; margin: 34px auto 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font: 500 12px/1.6 ui-monospace, monospace; color: rgba(30,27,27,.62); }
+    .meta a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    footer { max-width: 1080px; margin: 44px auto 0; padding-top: 16px; border-top: 1px solid var(--line); font: 500 11px/1.6 ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: rgba(30,27,27,.5); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">Animation-studio · Paper.js capability test · manual inspection</p>
+    <h1>Jot, the field-note <em>wren</em></h1>
+    <p class="sub">One character drawn entirely in code with Paper.js vector paths, then lifted into a 2.5D Three.js stage. Inspect the canvas drawing and the layered stage side by side.</p>
+    <div class="lock"><span>illustration-outlined-cartoon</span><span>vector only</span><span>no AI images</span><span>local render</span></div>
+  </header>
+
+  <main>
+    <a class="card canvas" href="canvas.html">
+      <div>
+        <span class="num">01</span>
+        <h2>Paper.js canvas</h2>
+        <p>The source drawing: named vector groups per body part, boolean-united silhouette, ink underlay and flat fills on an HTML canvas.</p>
+      </div>
+      <div class="foot"><span>Canvas view</span><span class="dot"></span></div>
+    </a>
+    <a class="card stage" href="stage.html">
+      <div>
+        <span class="num">02</span>
+        <h2>2.5D stage</h2>
+        <p>Registered 2× PNG layers on unlit planes with depth offsets, a warm key, a contact shadow and a damped ±8° orbit.</p>
+      </div>
+      <div class="foot"><span>Three.js view</span><span class="dot"></span></div>
+    </a>
+  </main>
+
+  <div class="meta">
+    <span>Art direction: <a href="ART-DIRECTION.md">ART-DIRECTION.md</a></span>
+    <span>Stage notes: <a href="STAGE.md">STAGE.md</a></span>
+    <span>Vector master: <a href="jot-master.svg">jot-master.svg</a></span>
+    <span>Layer manifest: <a href="layers/manifest.json">layers/manifest.json</a></span>
+    <span>Build notes: <a href="README.md">README.md</a></span>
+  </div>
+
+  <footer>
+    <span>AI Animation Shorts Studio · local-only pipeline</span>
+    <span>Palette locked by artistic director · 19 Dec 2026 standard</span>
+  </footer>
+</body>
+</html>

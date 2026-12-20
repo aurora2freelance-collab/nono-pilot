@@ -1,0 +1,64 @@
+{
+  "character": "Jot",
+  "master": {
+    "width": 1200,
+    "height": 1600
+  },
+  "scale": 2,
+  "anchor": {
+    "x": 0.5,
+    "y": 1.0
+  },
+  "layers": [
+    {
+      "name": "tail",
+      "file": "tail.png",
+      "z": 0
+    },
+    {
+      "name": "wing-far",
+      "file": "wing-far.png",
+      "z": 0.05
+    },
+    {
+      "name": "body",
+      "file": "body.png",
+      "z": 0.1
+    },
+    {
+      "name": "breast",
+      "file": "breast.png",
+      "z": 0.2
+    },
+    {
+      "name": "head",
+      "file": "head.png",
+      "z": 0.3
+    },
+    {
+      "name": "eye",
+      "file": "eye.png",
+      "z": 0.5
+    },
+    {
+      "name": "brow",
+      "file": "brow.png",
+      "z": 0.55
+    },
+    {
+      "name": "pencil",
+      "file": "pencil.png",
+      "z": 0.62
+    },
+    {
+      "name": "wing-near",
+      "file": "wing-near.png",
+      "z": 0.68
+    },
+    {
+      "name": "decor",
+      "file": "decor.png",
+      "z": 0.9
+    }
+  ]
+}

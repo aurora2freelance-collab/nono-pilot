@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jot - the field-note wren · Paper.js character test</title>
+<style>
+  :root {
+    --ink: #1E1B1B;
+    --paper: #F7F2E8;
+    --ochre: #C08A3E;
+    --rust: #8C321B;
+    --moss: #23584A;
+    --blue: #1A5A9B;
+    --blush: #E8A79B;
+    --surround: #171514;
+    --panel: #211E1C;
+    --rule: #3A3531;
+    --dim: #A79E93;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--surround);
+    color: var(--paper);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 24px 10px;
+  }
+  .eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ochre);
+  }
+  h1 {
+    font-family: Spectral, Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(18px, 2.4vw, 26px);
+    margin: 0;
+    letter-spacing: .01em;
+  }
+  h1 span { color: var(--dim); }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 20px;
+    padding: 8px 24px 24px;
+    min-height: 0;
+  }
+  @media (max-width: 820px) {
+    main { grid-template-columns: 1fr; }
+    aside { order: -1; }
+  }
+  .stage-wrap {
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sheet {
+    /* the paper IS the 1200x1600 artboard: 3:4, as large as the stage allows */
+    aspect-ratio: 3 / 4;
+    height: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    background: var(--paper);
+    padding: 0;
+    line-height: 0;
+    box-shadow: 0 0 0 1px var(--rule), 0 24px 60px rgba(0,0,0,.45);
+  }
+  .sheet.dark { background: #2A2724; }
+  canvas#stage {
+    /* fills the sheet; Paper owns the backing store (CSS size x DPR) */
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  aside {
+    border-left: 1px solid var(--rule);
+    padding-left: 18px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--dim);
+    overflow: auto;
+  }
+  aside h2 {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--paper);
+    margin: 4px 0 8px;
+    font-weight: 500;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  button {
+    background: var(--panel);
+    color: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  button[aria-pressed="true"] { background: var(--ochre); color: var(--ink); border-color: var(--ochre); }
+  button:hover { border-color: var(--ochre); }
+  label.layer {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--dim);
+    cursor: pointer;
+    padding: 1px 0;
+  }
+  label.layer input { accent-color: var(--ochre); width: 12px; height: 12px; }
+  label.layer .z { margin-left: auto; color: #6d665e; }
+  .swatches { display: flex; gap: 5px; margin: 6px 0 14px; }
+  .swatches i { width: 16px; height: 16px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+  .note { font-size: 11px; color: #6d665e; margin-top: 14px; }
+  .legend { margin-bottom: 16px; }
+  .legend div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; border-bottom: 1px dotted #2f2b28; }
+  .legend b { font-weight: 500; color: var(--paper); }
+  .legend span { font-family: ui-monospace, monospace; font-size: 10.5px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="eyebrow">Paper.js · Character Test</span>
+  <h1>Jot <span>- the field-note wren</span></h1>
+</header>
+<main>
+  <div class="stage-wrap">
+    <div class="sheet" id="sheet">
+      <canvas id="stage" width="1200" height="1600"></canvas>
+    </div>
+  </div>
+  <aside>
+    <h2>View</h2>
+    <div class="row" id="modes">
+      <button data-mode="all" aria-pressed="true">All</button>
+      <button data-mode="ink" aria-pressed="false">Ink</button>
+      <button data-mode="fill" aria-pressed="false">Fill</button>
+    </div>
+    <div class="row">
+      <button id="baseline" aria-pressed="false">Baseline</button>
+      <button id="backdrop" aria-pressed="false">Dark sheet</button>
+    </div>
+
+    <h2>Layers <small style="color:#6d665e">(back → front)</small></h2>
+    <div id="layers"></div>
+
+    <h2>Palette</h2>
+    <div class="swatches" id="swatches"></div>
+
+    <h2>Construction</h2>
+    <div class="legend">
+      <div><b>head + body + legs</b><span>one union ink contour</span></div>
+      <div><b>tail</b><span>2 rust bands</span></div>
+      <div><b>wing-near</b><span>4 primaries + notches</span></div>
+      <div><b>breast</b><span>paper patch, 5 specks</span></div>
+      <div><b>eye</b><span>moss ring, big pupil</span></div>
+      <div><b>pencil</b><span>held under the wing</span></div>
+      <div><b>decor</b><span>8 marks, top-right</span></div>
+    </div>
+    <p class="note">Master 1200 × 1600, feet on y = 1360. Layers export at 2× from <code>build.mjs</code>.</p>
+  </aside>
+</main>
+
+<script src="./vendor/paper-full.min.js"></script>
+<script type="module">
+  import { build, PALETTE, LAYER_SPEC, MASTER } from './src/character.mjs'
+
+  const paper = window.paper
+  const canvas = document.getElementById('stage')
+  const sheet = document.getElementById('sheet')
+  paper.setup(canvas)
+
+  // fit the whole 1200x1600 master artboard inside the sheet's CSS box.
+  // Measured on the sheet, not the canvas: Paper writes inline width/height
+  // onto the canvas, so the canvas can never report the available space.
+  const MARGIN = 0.92
+  const fitView = () => {
+    const rect = sheet.getBoundingClientRect()
+    const w = Math.max(1, Math.round(rect.width))
+    const h = Math.max(1, Math.round(rect.height))
+    paper.view.viewSize = new paper.Size(w, h)
+    paper.view.zoom = Math.min(w / MASTER.width, h / MASTER.height) * MARGIN
+    paper.view.center = new paper.Point(MASTER.width / 2, MASTER.height / 2)
+  }
+  fitView()
+
+  let fitRaf = 0
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(fitRaf)
+    fitRaf = requestAnimationFrame(fitView)
+  })
+
+  const { root, layers } = build(paper, { baseline: true })
+  paper.view.update()
+
+  // layer list + toggles
+  const list = document.getElementById('layers')
+  const boxes = new Map()
+  for (const spec of LAYER_SPEC) {
+    const label = document.createElement('label')
+    label.className = 'layer'
+    const box = document.createElement('input')
+    box.type = 'checkbox'
+    box.checked = true
+    box.addEventListener('change', () => {
+      const group = layers.get(spec.name)
+      if (group) group.visible = box.checked
+      paper.view.update()
+    })
+    boxes.set(spec.name, box)
+    const name = document.createElement('span')
+    name.textContent = spec.name
+    const z = document.createElement('span')
+    z.className = 'z'
+    z.textContent = spec.z.toFixed(2)
+    label.append(box, name, z)
+    list.append(label)
+  }
+
+  // palette swatches
+  const sw = document.getElementById('swatches')
+  for (const [name, hex] of Object.entries(PALETTE)) {
+    const dot = document.createElement('i')
+    dot.style.background = hex
+    dot.title = `${name} ${hex}`
+    sw.append(dot)
+  }
+
+  // ink / fill modes
+  const clipGroups = root.getItems({ recursive: true })
+    .filter(item => item.data && item.data.role === 'clip')
+  let mode = 'all'
+  const applyMode = () => {
+    for (const item of root.getItems({ recursive: true })) {
+      const role = item.data && item.data.role
+      item.visible = mode === 'all'
+        || (mode === 'ink' && role !== 'fill')
+        || (mode === 'fill' && role !== 'ink')
+    }
+    // in ink mode the underlays are shown whole (no cut at overlaps)
+    for (const group of clipGroups) group.clipped = mode !== 'ink'
+    for (const [name, box] of boxes) {
+      const group = layers.get(name)
+      if (group) group.visible = box.checked
+    }
+    // the baseline guide is not a display layer: keep it on its own toggle
+    const guide = layers.get('sheet/baseline')
+    if (guide) guide.visible = document.getElementById('baseline').getAttribute('aria-pressed') === 'true'
+    paper.view.update()
+  }
+  for (const btn of document.querySelectorAll('#modes button')) {
+    btn.addEventListener('click', () => {
+      mode = btn.dataset.mode
+      for (const b of document.querySelectorAll('#modes button')) b.setAttribute('aria-pressed', String(b === btn))
+      applyMode()
+    })
+  }
+
+  // baseline guide
+  const baselineBtn = document.getElementById('baseline')
+  baselineBtn.addEventListener('click', () => {
+    const guide = layers.get('sheet/baseline')
+    if (!guide) return
+    guide.visible = !guide.visible
+    baselineBtn.setAttribute('aria-pressed', String(guide.visible))
+    paper.view.update()
+  })
+
+  // dark / paper sheet behind the transparent canvas
+  const backdropBtn = document.getElementById('backdrop')
+  backdropBtn.addEventListener('click', () => {
+    const dark = document.getElementById('sheet').classList.toggle('dark')
+    backdropBtn.setAttribute('aria-pressed', String(dark))
+  })
+</script>
+</body>
+</html>

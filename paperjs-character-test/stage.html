@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jot — 2.5D Inspection Stage</title>
+  <meta name="description" content="Paper.js character test: a no-build Three.js inspection stage for the layered 2.5D character Jot the field-note wren." />
+
+  <!-- Native import map: everything is served relative to this folder, no CDN, no bundler. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ink: #1E1B1B;
+      --paper: #F7F2E8;
+      --floor: #EFE7D8;
+      --rule: #D7CCB9;
+      --rust: #8C321B;
+      --moss: #23584A;
+      --serif: "Spectral", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      outline: none;
+    }
+
+    .hud {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      width: min(380px, calc(100vw - 48px));
+      padding: 16px 18px 14px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    h1 .sub {
+      color: rgba(30, 27, 27, 0.62);
+      font-size: 17px;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .meta {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(30, 27, 27, 0.72);
+    }
+
+    .meta .sep { margin: 0 8px; }
+
+    .status {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--rust);
+    }
+
+    .legend {
+      position: fixed;
+      top: 50%;
+      right: 24px;
+      transform: translateY(-50%);
+      width: 196px;
+      max-height: 70vh;
+      overflow: auto;
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+    }
+
+    .legend-title {
+      margin: 0 0 8px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    #legend-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 3px;
+    }
+
+    #legend-list li {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    #legend-list .rule { height: 1px; background: var(--ink); }
+    #legend-list .z { color: rgba(30, 27, 27, 0.55); }
+
+    .controls {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    kbd {
+      font-family: var(--mono);
+      font-size: 9px;
+      border: 1px solid currentColor;
+      padding: 1px 4px;
+      margin-left: 6px;
+    }
+
+    .hint {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: rgba(30, 27, 27, 0.6);
+    }
+
+    @media (max-width: 720px) {
+      .hud { top: 12px; left: 12px; width: calc(100vw - 24px); padding: 12px 14px 10px; }
+      h1 { font-size: 20px; }
+      h1 .sub { font-size: 14px; }
+      .legend { right: 12px; width: 156px; max-height: 46vh; }
+      .controls { left: 12px; bottom: 12px; }
+      .hint { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="3D inspection stage showing the layered character Jot"></canvas>
+
+  <header class="hud">
+    <p class="eyebrow">Paper.js · Character Test</p>
+    <h1><span id="hud-name">Jot</span> <span class="sub">— the field-note wren</span></h1>
+    <p class="meta">
+      <span id="hud-count">…</span><span class="sep">·</span><span id="hud-source">loading</span>
+    </p>
+    <p class="status" id="hud-status" hidden></p>
+  </header>
+
+  <aside class="legend" id="legend" hidden aria-label="Layer stack, back to front">
+    <p class="legend-title">Layers · back to front</p>
+    <ol id="legend-list"></ol>
+  </aside>
+
+  <footer class="controls">
+    <button id="explode" type="button" aria-pressed="false">Exploded view<kbd>E</kbd></button>
+    <p class="hint">Move pointer to orbit (±8°) · Scroll to zoom</p>
+  </footer>
+
+  <noscript>
+    <p style="position: fixed; inset: 24px auto auto 24px; font-family: monospace;">
+      This inspection stage needs JavaScript and WebGL.
+    </p>
+  </noscript>
+
+  <script type="module" src="./src/stage.js"></script>
+</body>
+</html>

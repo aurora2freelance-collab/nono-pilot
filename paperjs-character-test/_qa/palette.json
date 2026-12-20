@@ -1,0 +1,44 @@
+{
+  "palette": [
+    "#1E1B1B",
+    "#F7F2E8",
+    "#C08A3E",
+    "#8C321B",
+    "#23584A",
+    "#1A5A9B",
+    "#E8A79B"
+  ],
+  "used": [
+    {
+      "hex": "#1E1B1B",
+      "count": 57
+    },
+    {
+      "hex": "#C08A3E",
+      "count": 7
+    },
+    {
+      "hex": "#8C321B",
+      "count": 8
+    },
+    {
+      "hex": "#F7F2E8",
+      "count": 5
+    },
+    {
+      "hex": "#E8A79B",
+      "count": 2
+    },
+    {
+      "hex": "#23584A",
+      "count": 2
+    },
+    {
+      "hex": "#1A5A9B",
+      "count": 2
+    }
+  ],
+  "offPalette": [],
+  "hasPureBlack": false,
+  "swatches": 7
+}

@@ -1,0 +1,9 @@
+{
+  "comparedPixels": 7680000,
+  "maxChannelDiff": 78,
+  "meanChannelDiff": 0.0024,
+  "channelsOver8": 2329,
+  "fractionOver8": 0.000076,
+  "pass": true,
+  "note": "residual differences are antialiasing at layer overlaps (stacked alpha compositing vs one pass)"
+}

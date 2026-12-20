@@ -1,0 +1,20 @@
+{
+  "name": "paperjs-character-test",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "happy-dom": "^21.0.4",
+    "paper": "^1.0.0-rc.5",
+    "three": "^0.187.0"
+  }
+}
