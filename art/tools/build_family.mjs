@@ -183,6 +183,18 @@ function shoeCheap(x, y, k = 1, flip = 1) {
 </g>`;
 }
 const tag = (x, y, rot = 8, k = 1) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><rect x="-14" y="-9" width="28" height="18" rx="2" fill="#F5EFE0" stroke="${INK}" stroke-width="1.8"/><circle cx="-8" cy="0" r="2" fill="none" stroke="${INK}" stroke-width="1.2"/></g>`;
+const tagDots = (x, y, rot = 8, k = 1, n = 1) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><rect x="-14" y="-9" width="28" height="18" rx="2" fill="#F5EFE0" stroke="${INK}" stroke-width="1.8"/>${Array.from({length:n},(_,n2)=>`<circle cx="${-8 + n2*7}" cy="0" r="2" fill="none" stroke="${INK}" stroke-width="1.2"/>`).join('')}</g>`;
+
+// explicit keeper cap (readable at mid-shot scale): green dome + brim over the head
+function capOn(x, y, h, dir = 1) {
+  const s = h / 100, hy = y - 88.4 * s;
+  const rx = 12.6 * s, ry = 7.4 * s, sw = Math.max(1.6, 2.4 * s);
+  return `<g transform="translate(${x} ${hy}) scale(${dir} 1)">
+<path d="M${-rx},${-1} Q${-rx},${-ry} 0,${-ry} Q${rx * 0.85},${-ry} ${rx * 0.92},${-2} Q${rx * 0.5},${2.4} 0,${1.6} Q${-rx * 0.6},${2.2} ${-rx},${-1} Z" fill="#3F6B4F" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>
+<path d="M${rx * 0.55},${-3.4} Q${rx * 1.6},${-5} ${rx * 1.7},${-0.8} Q${rx * 1.35},${3} ${rx * 0.5},${2} Z" fill="#35563F" stroke="${INK}" stroke-width="${sw * 0.85}" stroke-linejoin="round"/>
+<circle cx="0" cy="${-ry * 0.62}" r="${Math.max(1.6, 2.1 * s)}" fill="#35563F" stroke="${INK}" stroke-width="${Math.max(1, 1.1 * s)}"/></g>`;
+}
+
 function chalkStub(x, y, a = -40, k = 1) {
   return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><rect x="-16" y="-5" width="32" height="10" rx="4" fill="${CHALK}" stroke="${INK}" stroke-width="2"/><path d="M-16,-2 L-16,3" stroke="#D9CDB2" stroke-width="2.4" stroke-linecap="round"/></g>`;
 }
@@ -417,7 +429,7 @@ frames.fam_A_s01 = () => {
   s += radio(1478, 528, 0.72, 2);
   // keeper in goal (small)
   s += figShadow(310, 799, 150, 0.26);
-  s += pose({ view: '34', kid: 'ze', h: 150, x: 310, y: 799, J: { shL: [-13.5, -71.5], elL: [-22.6, -64.8], wrL: [-27, -56.4], handAL: 60, shR: [13.5, -71.5], elR: [22.6, -64.8], wrR: [27, -56.4], handAR: -60 }, mouth: 'grin' });
+  s += pose({ view: '34', kid: 'ze', h: 150, x: 310, y: 799, J: { shL: [-13.5, -71.5], elL: [-22.6, -64.8], wrL: [-27, -56.4], handAL: 60, shR: [13.5, -71.5], elR: [22.6, -64.8], wrR: [27, -56.4], handAR: -60 }, mouth: 'grin' }) + capOn(310, 799, 150);
   // kids small mid-court: Nono + Duda + Kiko
   s += figShadow(1120, 942, 140, 0.28);
   s += pose({ view: '34', kid: 'nono', h: 140, x: 1120, y: 942, mouth: 'grin' });
@@ -484,47 +496,59 @@ frames.fam_A_s05 = () => {
   s += `<rect x="0" y="0" width="1920" height="1080" fill="url(#sunWash)" opacity="0.8"/>`;
   s += `<g filter="url(#wobLite)" fill="${L.wearCol}" opacity="0.5"><ellipse cx="380" cy="240" rx="330" ry="60"/><ellipse cx="1560" cy="820" rx="360" ry="70"/><ellipse cx="900" cy="1020" rx="420" ry="60"/></g>`;
   s += `<g filter="url(#wobLite)" stroke="${INK}" stroke-width="2.4" opacity="0.28" fill="none" stroke-linecap="round">
-<path d="M160,760 L260,800 L240,880 L360,920"/><path d="M1560,180 L1660,220 L1640,290"/><path d="M700,120 L780,160 L760,220 L860,250"/><path d="M1180,960 L1260,1000"/>
-<path d="M180,380 L210,392 L200,410"/></g>`;
-  s += `<g stroke="${INK}" stroke-width="1.8" opacity="0.3" fill="none"><path d="M560,300 L620,330 M660,280 L700,300 M1240,340 L1300,370"/></g>`;
-  // chalk dust smears on the concrete
-  s += `<g fill="${CHALK}" opacity="0.3" filter="url(#blur5)"><ellipse cx="700" cy="880" rx="90" ry="16"/><ellipse cx="1210" cy="700" rx="60" ry="12"/><ellipse cx="420" cy="620" rx="70" ry="12"/></g>`;
-  const pxm = { o: 0.131, f: 0.105, d: 0.079 }; // 2.5/2/1.5 px @ h=1900 (scale 19)
-  // LEFT foot: flat, front view, two finished stripes — shin enters from top
-  s += `<g transform="translate(560 880) scale(19)"><g filter="url(#wob)">` +
-    leg({ hip: [-5, -130], knee: [-8, -64], ank: [0, 0], footA: -4, s: 19, px: pxm, stripes: true, foot: 'front', k: KIDS.nono }) +
-    '</g></g>';
-  // RIGHT foot: lifted heel, side view, being striped now
-  s += `<g transform="translate(1290 780) scale(19)"><g filter="url(#wob)">` +
-    leg({ hip: [8, -128], knee: [2, -62], ank: [2, 0], footA: -58, s: 19, px: pxm, stripes: false, foot: 'side', k: KIDS.nono }) +
-    '</g></g>';
-  // spare chalk stub lying between the feet
-  s += chalkStub(920, 1000, 80, 2.4);
-  // fresh stripe mid-draw on the lifted foot's instep (rotated into foot space, partial + brighter)
-  s += `<path d="M1132,806 L1196,834 L1186,856 L1122,828 Z" fill="${CHALK}" stroke="${INK}" stroke-width="2.6" opacity="0.95"/>`;
-  // RIGHT hand + chalk at the instep (arm enters from lower right)
-  s += `<g transform="translate(1500 760) scale(10)"><g filter="url(#wob)">` +
-    arm({ sh: [30, 42], el: [8, 26], wr: [-26, 8], handA: -125, s: 10, px: { o: 0.25, f: 0.2, d: 0.15 }, k: KIDS.nono }) +
-    '</g></g>';
-  s += chalkStub(1236, 842, -125, 1.5);
-  // LEFT hand steadying the lifted foot under the sole (forearm from bottom edge)
-  s += `<path d="M1330,1080 L1276,1000" stroke="${INK}" stroke-width="64" stroke-linecap="round"/>
-<path d="M1330,1080 L1276,1000" stroke="${KIDS.nono.skin}" stroke-width="56" stroke-linecap="round"/>
-<g transform="translate(1268 982) rotate(-40)"><path d="M-26,14 Q-32,-6 -12,-15 Q10,-24 22,-8 Q34,4 24,16 Q10,28 -8,25 Z" fill="${KIDS.nono.skin}" stroke="${INK}" stroke-width="3.4"/>
-<path d="M-16,-10 Q2,-18 16,-8" stroke="${INK}" stroke-width="2.4" fill="none" opacity="0.6"/>
-<path d="M-8,10 L-9,20 M4,12 L4,22" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/></g>`;
-  // chalk dust burst at the stroke + settled bits
-  s += `<g fill="${CHALK}" filter="url(#blur3)" opacity="0.9"><circle cx="1252" cy="862" r="8"/><circle cx="1282" cy="844" r="5.5"/><circle cx="1230" cy="836" r="4"/><circle cx="1302" cy="868" r="3.5"/><circle cx="1244" cy="822" r="3"/></g>`;
-  s += `<g fill="${CHALK}" opacity="0.55"><circle cx="1180" cy="918" r="3.4"/><circle cx="1204" cy="940" r="2.6"/><circle cx="1158" cy="936" r="2.2"/><circle cx="1222" cy="962" r="2.6"/></g>`;
-  // contact shadows (raking, down-left) + lifted-foot soft ground shadow
-  s += `<ellipse cx="480" cy="1000" rx="150" ry="20" fill="${SHAD}" opacity="0.26" filter="url(#blur5)"/>`;
-  s += `<ellipse cx="380" cy="1024" rx="260" ry="24" fill="${SHAD}" opacity="0.2" filter="url(#blur8)"/>`;
-  s += `<ellipse cx="1160" cy="1010" rx="180" ry="24" fill="${SHAD}" opacity="0.24" filter="url(#blur5)"/>`;
-  s += `<ellipse cx="1030" cy="1034" rx="300" ry="26" fill="${SHAD}" opacity="0.16" filter="url(#blur8)"/>`;
-  // shorts hem between the legs at top (he sits on the ground) — spans both legs
-  s += `<path d="M480,0 L500,150 L1450,138 L1430,0 Z" fill="${KIDS.nono.shorts}" stroke="${INK}" stroke-width="4" opacity="0.96"/>
-<path d="M480,0 L500,150 L940,144 L928,0 Z" fill="${KIDS.nono.shortsShade}" opacity="0.9"/>
-<path d="M1150,6 L1260,4 L1268,64 L1154,68 Z" fill="${KIDS.nono.patch}" stroke="${INK}" stroke-width="3" opacity="0.85"/>`;
+<path d="M160,760 L260,800 L240,880 L360,920"/><path d="M1560,180 L1660,220 L1640,290"/><path d="M1180,960 L1260,1000"/></g>`;
+  s += `<g fill="${CHALK}" opacity="0.3" filter="url(#blur5)"><ellipse cx="700" cy="980" rx="90" ry="16"/><ellipse cx="1210" cy="760" rx="60" ry="12"/><ellipse cx="420" cy="620" rx="70" ry="12"/></g>`;
+
+  const SK = KIDS.nono.skin, SKD = KIDS.nono.shade, KSW = 5.2;
+  // bare foot seen from above-outside: heel left, 5 toes at the right edge, chalk stripes
+  const bigFoot = (x, y, rot, flip, state) => {
+    let g = `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${flip} 1)">`;
+    // tapered shin entering from the top edge behind the foot
+    g += `<path d="M-96,-210 Q-64,-120 -52,-40 L16,-34 Q6,-120 32,-210 Z" fill="${SK}" stroke="${INK}" stroke-width="${KSW}"/>`;
+    // foot body
+    g += `<path d="M-150,-26 Q-178,-20 -182,8 Q-186,36 -154,46 Q-118,56 -74,50 Q-14,60 46,46 Q96,36 126,12 Q144,-2 134,-24 Q122,-48 88,-56 Q34,-68 -28,-60 Q-96,-56 -132,-46 Q-152,-40 -150,-26 Z" fill="${SK}" stroke="${INK}" stroke-width="${KSW}" stroke-linejoin="round"/>`;
+    g += `<path d="M-150,-26 Q-178,-20 -182,8 Q-186,36 -154,46 Q-120,54 -80,50 Q-120,26 -128,-6 Q-132,-32 -110,-46" fill="${SKD}" opacity="0.5" stroke="none"/>`;
+    g += `<path d="M-118,-44 Q-86,-16 -78,42" fill="none" stroke="${INK}" stroke-width="2.6" opacity="0.4"/>`;
+    // toes: big toe bottom → pinky top
+    const toes = [[150, 24, 28, 22], [164, -4, 22, 18], [162, -28, 19, 15], [152, -48, 16, 13], [134, -64, 14, 11]];
+    for (const [tx, ty, rx, ry] of toes) {
+      g += `<ellipse cx="${tx}" cy="${ty}" rx="${rx}" ry="${ry}" fill="${SK}" stroke="${INK}" stroke-width="${KSW * 0.8}"/>`;
+      g += `<ellipse cx="${tx + 3}" cy="${ty - 3}" rx="${rx * 0.32}" ry="${ry * 0.3}" fill="#F0C9A8" opacity="0.8" stroke="none"/>`;
+    }
+    if (state === 'done') {
+      g += `<path d="M-64,-52 Q-58,-18 -66,14 Q-70,34 -62,50" fill="none" stroke="${CHALK}" stroke-width="15" stroke-linecap="round" opacity="0.96"/>
+<path d="M-28,-56 Q-22,-20 -30,12 Q-34,32 -26,48" fill="none" stroke="${CHALK}" stroke-width="15" stroke-linecap="round" opacity="0.96"/>`;
+    } else {
+      g += `<path d="M-64,-52 Q-58,-18 -66,10" fill="none" stroke="${CHALK}" stroke-width="15" stroke-linecap="round" opacity="0.96"/>
+<path d="M-28,-56 Q-24,-34 -26,-14" fill="none" stroke="${CHALK}" stroke-width="15" stroke-linecap="round" opacity="0.9"/>`;
+      g += `<g fill="${CHALK}" opacity="0.85" filter="url(#blur3)"><circle cx="-30" cy="-18" r="13"/><circle cx="-12" cy="-30" r="8"/><circle cx="-44" cy="-6" r="6"/></g>`;
+    }
+    g += '</g>';
+    return g;
+  };
+
+  // LEFT: resting foot, both stripes finished
+  s += `<ellipse cx="620" cy="880" rx="230" ry="34" fill="${SHAD}" opacity="0.24" filter="url(#blur8)"/>`;
+  s += bigFoot(640, 800, -6, 1, 'done');
+
+  // RIGHT: foot turned, being striped now
+  s += `<ellipse cx="1330" cy="900" rx="240" ry="36" fill="${SHAD}" opacity="0.24" filter="url(#blur8)"/>`;
+  s += bigFoot(1350, 820, 14, -1, 'mid');
+
+  // chalk stub on the ground between the feet
+  s += chalkStub(980, 1010, 84, 2.6);
+
+  // hand + chalk at the end of the stroke being drawn (arm enters from lower right)
+  s += `<path d="M1780,1080 L1580,950" stroke="${INK}" stroke-width="74" stroke-linecap="round"/>
+<path d="M1780,1080 L1580,950" stroke="${SK}" stroke-width="64" stroke-linecap="round"/>
+<g transform="translate(1530 892) rotate(-138)">
+<path d="M-34,18 Q-44,-8 -16,-20 Q14,-32 30,-10 Q46,8 32,24 Q14,40 -12,34 Z" fill="${SK}" stroke="${INK}" stroke-width="4.2"/>
+<path d="M-20,-14 Q6,-26 24,-8" stroke="${INK}" stroke-width="2.8" fill="none" opacity="0.6"/>
+<path d="M-12,14 L-14,28 M4,16 L4,30" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+</g>`;
+  s += chalkStub(1462, 830, -38, 1.8);
+  s += `<g fill="${CHALK}" filter="url(#blur3)" opacity="0.9"><circle cx="1392" cy="842" r="9"/><circle cx="1420" cy="820" r="6"/><circle cx="1370" cy="814" r="4.5"/></g>`;
+  s += `<g fill="${CHALK}" opacity="0.55"><circle cx="1300" cy="960" r="3.4"/><circle cx="1324" cy="982" r="2.6"/><circle cx="1278" cy="978" r="2.2"/></g>`;
   s += finish(L);
   return svgDoc(s, defs(L));
 };
@@ -779,6 +803,7 @@ frames.fam_D_s26 = () => {
     view: 'front', kid: 'ze', h: 170, x: 310, y: 799, mouth: 'sad', tilt: 7,
     J: { shL: [-12.5, -71.5], elL: [-15, -58], wrL: [-13, -44], handAL: 70, shR: [12.5, -71.5], elR: [15, -58], wrR: [13, -44], handAR: -70 },
   });
+  s += capOn(310, 799, 170);
   s += figShadow(1010, 902, 240, 0.34) + cast(1010, 902, 190, 8, 0.3);
   s += pose({
     view: '34', kid: 'duda', h: 240, x: 1010, y: 902, mouth: 'sad', tilt: 8,
@@ -847,10 +872,14 @@ frames.fam_E_s35 = () => {
   s += `<ellipse cx="480" cy="700" rx="160" ry="26" fill="#F2D9A8" opacity="0.18" filter="url(#blur14)"/>`;
   // cheap pair on counter left, with tag
   s += `<ellipse cx="520" cy="746" rx="120" ry="12" fill="#5E4630" opacity="0.3" filter="url(#blur3)"/>`;
-  s += shoeCheap(470, 726, 1.15) + shoeCheap(580, 716, 1.05) + tag(660, 700, 10, 1.1);
+  // CHEAP pair (declined): pale bulky canvas sneakers, 1-dot tag
+  s += `<ellipse cx="470" cy="742" rx="190" ry="14" fill="#5E4630" opacity="0.28" filter="url(#blur3)"/>`;
+  s += shoeCheap(340, 716, 1.9, 1) + shoeCheap(500, 700, 1.75, -1) + tagDots(640, 690, 10, 1.4, 1);
   // held pair's cloth + tag on the right (the pair now in Nono's arms came from here)
-  s += `<path d="M1320,700 L1560,694 L1580,736 L1310,744 Z" fill="#C8B58E" stroke="${INK}" stroke-width="2"/>`;
-  s += tag(1440, 712, -6, 1.1);
+  s += `<path d="M1240,706 L1610,696 L1636,760 L1224,770 Z" fill="#C8B58E" stroke="${INK}" stroke-width="2.4"/>`;
+  // HELD pair (the loved ones): dark worn leather boots with studs, 3-dot tag
+  s += `<ellipse cx="1420" cy="748" rx="200" ry="14" fill="#5E4630" opacity="0.3" filter="url(#blur3)"/>`;
+  s += shoeLeather(1300, 700, 1.9, 1) + shoeLeather(1462, 686, 1.75, -1) + tagDots(1600, 700, -6, 1.4, 3);
   // small radio on the counter far right
   s += radio(1760, 600, 0.7, 0);
   // Nono center behind counter: holding the leather pair close to chest, head turned to cheap pair, gentle head-shake
@@ -859,6 +888,13 @@ frames.fam_E_s35 = () => {
     view: 'front', kid: 'nono', h: 430, x: 960, y: 920, mouth: 'sad', tilt: 6,
     J: { hipL: [-6.4, -48], kneeL: [-7.4, -27.5], ankL: [-5.7, -8.4], footAL: 0, hipR: [6.4, -48], kneeR: [7.4, -27.5], ankR: [5.7, -8.4], footAR: 0, shL: [-12.5, -71.5], elL: [-19, -58], wrL: [-11, -46], handAL: 105, shR: [12.5, -71.5], elR: [19, -58], wrR: [11, -46], handAR: -105 },
   });
+  // Seu Manoel (shopkeeper) behind counter right: grey curls + apron = distinct from Sr. Paulo
+  const MANOEL = { ...PAULO, skin: '#A9744F', shade: '#8A5B3C', shirt: '#8A8F7E', shirtShade: '#6E7364', core: '#7A8072', hair: '#8A8578', hairHi: '#B8B2A4' };
+  s += pose({ view: 'front', kid: MANOEL, h: 470, x: 1700, y: 950, mouth: 'smile', tilt: -3,
+    J: { shL: [-12.5, -71.5], elL: [-16, -58], wrL: [-14, -46], handAL: 85, shR: [12.5, -71.5], elR: [16, -58], wrR: [14, -46], handAR: -85 } });
+  s += `<path d="M1640,880 L1760,876 L1768,1000 L1634,1004 Z" fill="#D8CCB0" stroke="${INK}" stroke-width="2.6"/>
+<path d="M1646,884 L1662,930 M1752,880 L1740,930" stroke="${INK}" stroke-width="2" opacity="0.5"/>
+<rect x="1676" y="936" width="56" height="34" fill="${'#C4B894'}" stroke="${INK}" stroke-width="2"/>`;
   // counter front face (over his legs): warm worn wood
   s += `<path d="M40,760 L1880,740 L1900,1080 L20,1080 Z" fill="#8A6A44" stroke="${INK}" stroke-width="3.4"/>`;
   s += `<path d="M40,760 L1880,740 L1884,772 L36,792 Z" fill="#9C7A50" stroke="${INK}" stroke-width="2.4"/>`;
@@ -932,6 +968,11 @@ frames.fam_G_s53 = () => {
     view: '34', kid: 'nono', h: 340, x: 860, y: 1010, mouth: 'grin', tilt: 4,
     J: { hipL: [-6.4, -48], kneeL: [-14, -30], ankL: [-18, -8.4], footAL: 24, hipR: [6.4, -48], kneeR: [15, -32], ankR: [20, -8.4], footAR: -28, shL: [-12.5, -71.5], elL: [-22, -62], wrL: [-26, -50], handAL: 130, shR: [12.5, -71.5], elR: [22, -62], wrR: [27, -50], handAR: -130 },
   });
+  // THE HELD BOOTS (earned, dark leather + 2 chalk stripes on their sides) on Nono's feet
+  // ankL=(-18,-8.4) ankR=(20,-8.4) at s=3.4 -> (798.8, 981.4) / (928, 981.4)
+  s += shoeLeather(800, 978, 1.25, 1) + shoeLeather(930, 980, 1.25, -1);
+  s += `<g stroke="${CHALK}" stroke-width="3.4" stroke-linecap="round" opacity="0.95">
+<path d="M784,970 L812,962 M788,980 L816,972"/><path d="M916,972 L944,964 M920,982 L948,974"/></g>`;
   // motion arcs (rhythm read)
   s += arc(760, 870, 100, -20, 1, 0.6) + arc(960, 850, 90, -16, 1, 0.5);
   s += arc(700, 960, 80, -8, 1, 0.45);
